@@ -21,6 +21,7 @@ func setup_6v6(player_team: Array[Battler], enemy_team: Array[Battler], ai_flags
 	ctx.difficulty = AIFlags.Difficulty.EXPERT
 	ctx.trainer_ai_flags = ai_flags
 	ctx.battlers = [parties[0][0], parties[1][0], null, null]
+	ctx.parties = parties
 
 	ai = CFRUAI.new(ctx)
 	_emit("6v6 Battle Started: %s vs %s!" % [parties[0][0].species_name, parties[1][0].species_name])
@@ -93,7 +94,7 @@ func _use_move(atk_bank: int, def_bank: int, move: MoveData) -> void:
 	var slot: int = ctx.find_move_slot(move, atk_bank)
 	if slot < BattleContext.MAX_MOVES and atk.pp[slot] > 0:
 		atk.pp[slot] -= 1
-	ctx.global_last_used_move = move
+	ctx.record_used_move(atk_bank, move)
 
 	if move.category == BattleContext.MoveSplit.STATUS:
 		_emit("%s used %s!" % [atk.species_name, move.move_name])
@@ -151,6 +152,9 @@ func _switch_mon(bank: int, new_party_idx: int) -> void:
 	next_mon.stat_stages = [6, 6, 6, 6, 6, 6, 6]
 	active_party_idx[bank] = new_party_idx
 	ctx.battlers[bank] = next_mon
+	ctx.last_used_moves[bank] = null
+	ctx.last_resulting_moves[bank] = null
+	ctx.used_move_keys[bank] = {}
 	ctx.clear_cached_ai_data()
 	_emit("Side %d sent out %s!" % [bank, next_mon.species_name])
 
@@ -176,7 +180,7 @@ func _apply_end_of_turn_effects() -> void:
 
 func _handle_faint_replacements() -> void:
 	for bank: int in [0, 1]:
-		if not ctx.is_alive(bank) and _has_alive_reserve(bank):
+		while not ctx.is_alive(bank) and _has_alive_reserve(bank):
 			var pick: int = ai.pick_replacement_after_faint(bank)
 			if pick < 0 or parties[bank][pick].hp <= 0:
 				pick = _first_alive_reserve(bank)

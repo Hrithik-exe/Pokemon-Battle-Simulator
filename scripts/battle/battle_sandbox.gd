@@ -89,7 +89,7 @@ func _ready() -> void:
 	engine.setup_6v6(player_team, boss_team, boss_flags)
 
 	# Run up to 60 turns automatically in the Output log
-	var max_turns: int = 60
+	var max_turns: int = 500
 	while max_turns > 0 and engine.run_next_turn():
 		max_turns -= 1
 
