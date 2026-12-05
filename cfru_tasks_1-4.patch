@@ -1,0 +1,818 @@
+diff --git a/scripts/battle/ai_switching.gd b/scripts/battle/ai_switching.gd
+new file mode 100644
+index 0000000..5353227
+--- /dev/null
++++ b/scripts/battle/ai_switching.gd
+@@ -0,0 +1,126 @@
++class_name AISwitching
++extends RefCounted
++
++const SWITCH_MARGIN: float = 0.15
++const COOLDOWN_TURNS: int = 2
++
++var ctx: BattleContext
++var _last_switch: Array[int] = [-9, -9]
++
++
++func _init(c: BattleContext) -> void:
++	ctx = c
++	ctx.hook_should_switch = should_switch
++	ctx.hook_pick_switch_target = pick_target
++
++
++func _fraction(src: Battler, dst: Battler, moves_of: Battler) -> float:
++	var best: float = 0.0
++	for mv: MoveData in moves_of.moves:
++		if mv == null or mv.power <= 0 or mv.category == BattleContext.MoveSplit.STATUS:
++			continue
++		best = maxf(best, float(DamageCalc.calculate(src, dst, mv, ctx)) / maxf(1.0, float(dst.hp)))
++	return minf(best, 1.5)
++
++
++func _neutral(b: Battler, f: Callable) -> float:
++	var saved: Array[int] = b.stat_stages.duplicate()
++	b.stat_stages.assign([6, 6, 6, 6, 6, 6, 6])
++	var r: float = f.call()
++	b.stat_stages.assign(saved)
++	return r
++
++
++func _hazard_frac(side: int, c: Battler) -> float:
++	if c.held_item == BattleContext.Item.HEAVY_DUTY_BOOTS or c.ability == BattleContext.Ability.MAGIC_GUARD:
++		return 0.0
++	var f: float = 0.0
++	if ctx.stealth_rock[side] > 0:
++		f += 0.125 * TypeChart.get_effectiveness(&"rock", c.types)
++	if ctx.spikes[side] > 0 and not (&"flying" in c.types or c.ability == BattleContext.Ability.LEVITATE):
++		f += 0.0625 * (1 + ctx.spikes[side])
++	return f
++
++
++func score(c: Battler, foe: Battler, side: int, entering: bool) -> float:
++	var off: float = 0.0
++	var dfn: float = 0.0
++	var spd: float = 0.0
++	var body: Callable = func() -> float:
++		off = _fraction(c, foe, c)
++		dfn = _fraction(foe, c, foe)
++		spd = 0.2 if c.effective_speed() > foe.effective_speed() else -0.1
++		return 0.0
++	if entering:
++		_neutral(c, body)
++	else:
++		body.call()
++	var s: float = off - 1.2 * dfn + spd
++	if off >= 1.0 and spd > 0.0:
++		s += 0.5
++	if entering:
++		s -= _hazard_frac(side, c) * 2.0
++		if c.hp * 1.0 / c.max_hp < 0.35:
++			s -= 0.4
++	return s
++
++
++func _bad_lock(m: Battler, foe: Battler) -> bool:
++	var lm: MoveData = m.choice_lock
++	if lm == null:
++		return false
++	if lm.category == BattleContext.MoveSplit.STATUS or lm.power <= 0:
++		return true
++	return float(DamageCalc.calculate(m, foe, lm, ctx)) / maxf(1.0, float(foe.hp)) < 0.25
++
++
++func _debuffed(m: Battler) -> bool:
++	var phys: bool = m.attack >= m.sp_attack
++	return m.stat_stages[0 if phys else 3] <= 3 or m.stat_stages[2] <= 3
++
++
++func pick_target(bank: int) -> int:
++	var foe_bank: int = ctx.foe(bank)
++	var foe: Battler = ctx.battlers[foe_bank]
++	if foe == null or foe.hp <= 0:
++		foe = ctx.battlers[foe_bank]
++	var best: int = -1
++	var best_s: float = -INF
++	var party: Array = ctx.parties[ctx.side(bank)]
++	for i: int in party.size():
++		var c: Battler = party[i]
++		if c == null or c.hp <= 0 or c == ctx.battlers[bank]:
++			continue
++		var s: float = score(c, foe, ctx.side(bank), true)
++		if s > best_s:
++			best_s = s
++			best = i
++	return best
++
++
++func should_switch(bank: int) -> bool:
++	var m: Battler = ctx.battlers[bank]
++	var foe_bank: int = ctx.foe(bank)
++	if m == null or m.hp <= 0 or not ctx.is_alive(foe_bank) or m.must_recharge or m.is_semi_invulnerable:
++		return false
++	if ctx.random_turn_number - _last_switch[bank] < COOLDOWN_TURNS or ctx.is_trapped(bank, true):
++		return false
++	var foe: Battler = ctx.battlers[foe_bank]
++	var idx: int = pick_target(bank)
++	if idx < 0:
++		return false
++	var cur_off: float = _fraction(m, foe, m)
++	var cur_def: float = _fraction(foe, m, foe)
++	var outsped: bool = m.effective_speed() < foe.effective_speed()
++	var locked: bool = _bad_lock(m, foe)
++	var reason: bool = locked or _debuffed(m) or cur_off == 0.0 \
++		or (cur_def >= 1.0 and (outsped or cur_off < 1.0)) \
++		or (cur_def >= 0.5 and cur_off < 0.25)
++	if not reason:
++		return false
++	var cand: float = score(ctx.parties[ctx.side(bank)][idx], foe, ctx.side(bank), true)
++	var cur: float = score(m, foe, ctx.side(bank), false) - (0.6 if locked else 0.0) - (0.4 if cur_off == 0.0 else 0.0)
++	if cand > cur + SWITCH_MARGIN:
++		_last_switch[bank] = ctx.random_turn_number
++		return true
++	return false
+diff --git a/scripts/battle/battle_context.gd b/scripts/battle/battle_context.gd
+index dd9f43c..0b3b5fc 100644
+--- a/scripts/battle/battle_context.gd
++++ b/scripts/battle/battle_context.gd
+@@ -53,6 +53,7 @@ const GENDERLESS: int = 255
+ const MON_MALE: int = 0
+ const MON_FEMALE: int = 254
+ const ITEM_NONE: int = 0
++enum Item { NONE, CHOICE_BAND, CHOICE_SPECS, CHOICE_SCARF, LIFE_ORB, LEFTOVERS, FOCUS_SASH, ASSAULT_VEST, HEAVY_DUTY_BOOTS, EVIOLITE, ROCKY_HELMET, EXPERT_BELT, TYPE_BOOST, LUM_BERRY, CHESTO_BERRY, PECHA_BERRY, RAWST_BERRY, CHERI_BERRY, ASPEAR_BERRY, PERSIM_BERRY, MEGA_STONE }
+ const TYPE_BLANK: StringName = &"blank"
+ const BATTLE_LINK: int = 1 << 14
+ const CHECK_REGULAR_PROTECTION: int = 1 << 0
+@@ -413,6 +414,9 @@ var hook_should_use_gimmick: Callable = Callable() # (bank:int, target:int, move
+ 
+ # ---- field / battle state (Phase 2)
+ var weather: int = 0
++var weather_timer: int = 0
++var parties: Array = [[], []]
++var mega_used: Array[bool] = [false, false]
+ var terrain: int = TERRAIN_NONE
+ var trick_room_timer: int = 0
+ var gravity_active: bool = false
+@@ -520,7 +524,27 @@ func b_pp(bank: int, slot: int) -> int:
+ 
+ 
+ func b_speed(bank: int) -> int: # SpeedCalc
+-	return battlers[bank].effective_speed()
++	var b: Battler = battlers[bank]
++	var spd: float = b.effective_speed()
++	if b.held_item == Item.CHOICE_SCARF:
++		spd *= 1.5
++	if weather_has_effect():
++		var w: int = weather
++		match b.ability:
++			Ability.SWIFT_SWIM:
++				spd *= 2.0 if (w & WEATHER_RAIN_ANY) != 0 else 1.0
++			Ability.CHLOROPHYLL:
++				spd *= 2.0 if (w & WEATHER_SUN_ANY) != 0 else 1.0
++			Ability.SAND_RUSH:
++				spd *= 2.0 if (w & WEATHER_SANDSTORM_ANY) != 0 else 1.0
++			Ability.SLUSH_RUSH:
++				spd *= 2.0 if (w & WEATHER_HAIL_ANY) != 0 else 1.0
++	return maxi(1, int(spd))
++
++
++func can_mega(bank: int) -> bool:
++	var b: Battler = battlers[bank]
++	return b != null and b.hp > 0 and not b.is_mega and not b.mega.is_empty() and b.held_item == Item.MEGA_STONE and not mega_used[side(bank)]
+ 
+ 
+ func b_species(bank: int) -> int:
+@@ -1256,6 +1280,16 @@ func _ensure_defaults() -> void:
+ 	if _defaults_built:
+ 		return
+ 	_defaults_built = true
++	_tag_add(_item_tags, &"choice", [Item.CHOICE_BAND, Item.CHOICE_SPECS, Item.CHOICE_SCARF])
++	_tag_add(_item_tags, &"choice_band", [Item.CHOICE_BAND])
++	_tag_add(_item_tags, &"choice_specs", [Item.CHOICE_SPECS])
++	_tag_add(_item_tags, &"choice_scarf", [Item.CHOICE_SCARF])
++	_tag_add(_item_tags, &"assault_vest", [Item.ASSAULT_VEST])
++	_tag_add(_item_tags, &"leftovers", [Item.LEFTOVERS])
++	_tag_add(_item_tags, &"life_orb", [Item.LIFE_ORB])
++	_tag_add(_item_tags, &"focus_sash", [Item.FOCUS_SASH])
++	_tag_add(_item_tags, &"rocky_helmet", [Item.ROCKY_HELMET])
++	_tag_add(_item_tags, &"heavy_duty_boots", [Item.HEAVY_DUTY_BOOTS])
+ 	_tag_add(_ability_tags, &"mold_breaker", [Ability.MOLD_BREAKER, Ability.TERAVOLT, Ability.TURBOBLAZE])
+ 	_tag_add(_ability_tags, &"breakable", [
+ 		Ability.LEVITATE, Ability.VOLT_ABSORB, Ability.WATER_ABSORB, Ability.FLASH_FIRE, Ability.SAP_SIPPER,
+diff --git a/scripts/battle/battle_engine.gd b/scripts/battle/battle_engine.gd
+index 4177a02..633ee92 100644
+--- a/scripts/battle/battle_engine.gd
++++ b/scripts/battle/battle_engine.gd
+@@ -22,8 +22,15 @@ func setup_6v6(player_team: Array[Battler], enemy_team: Array[Battler], ai_flags
+ 	ctx.trainer_ai_flags = ai_flags
+ 	ctx.battlers = [parties[0][0], parties[1][0], null, null]
+ 
++	for party: Array in parties:
++		for m: Battler in party:
++			if m.item_effect == 0:
++				m.item_effect = m.held_item
++	ctx.parties = parties
+ 	ai = CFRUAI.new(ctx)
+ 	_emit("6v6 Battle Started: %s vs %s!" % [parties[0][0].species_name, parties[1][0].species_name])
++	_enter(0)
++	_enter(1)
+ 
+ 
+ func run_next_turn(player_action: AIMaster.Decision = null) -> bool:
+@@ -39,12 +46,25 @@ func run_next_turn(player_action: AIMaster.Decision = null) -> bool:
+ 	var p_decision: AIMaster.Decision = player_action if player_action != null else ai.choose_action(0)
+ 	var e_decision: AIMaster.Decision = ai.choose_action(1)
+ 
++	for bank: int in [0, 1]:
++		var dd: AIMaster.Decision = p_decision if bank == 0 else e_decision
++		var lm: MoveData = ctx.battlers[bank].choice_lock
++		if dd.kind == AIMaster.Decision.Kind.MOVE and lm != null:
++			var ls: int = ctx.find_move_slot(lm, bank)
++			if ls < BattleContext.MAX_MOVES and ctx.battlers[bank].pp[ls] > 0:
++				dd.move_slot = ls
++
+ 	# 1. Handle voluntary switches first (switches always happen before attacks)
+ 	if p_decision.kind == AIMaster.Decision.Kind.SWITCH:
+ 		_switch_mon(0, p_decision.switch_party_index)
+ 	if e_decision.kind == AIMaster.Decision.Kind.SWITCH:
+ 		_switch_mon(1, e_decision.switch_party_index)
+ 
++	for bank: int in [0, 1]:
++		var md: AIMaster.Decision = p_decision if bank == 0 else e_decision
++		if md.kind == AIMaster.Decision.Kind.MOVE and md.use_gimmick and ctx.can_mega(bank):
++			_mega(bank)
++
+ 	# 2. Execute attacks in speed/priority order
+ 	var p_attacking: bool = p_decision.kind == AIMaster.Decision.Kind.MOVE and ctx.is_alive(0)
+ 	var e_attacking: bool = e_decision.kind == AIMaster.Decision.Kind.MOVE and ctx.is_alive(1)
+@@ -87,31 +107,149 @@ func _goes_first(bank_a: int, move_a: MoveData, bank_b: int, move_b: MoveData) -
+ func _use_move(atk_bank: int, def_bank: int, move: MoveData) -> void:
+ 	if move == null or not ctx.is_alive(atk_bank) or not ctx.is_alive(def_bank):
+ 		return
+-
+ 	var atk: Battler = ctx.battlers[atk_bank]
+ 	var def: Battler = ctx.battlers[def_bank]
+ 	var slot: int = ctx.find_move_slot(move, atk_bank)
+ 	if slot < BattleContext.MAX_MOVES and atk.pp[slot] > 0:
+ 		atk.pp[slot] -= 1
+ 	ctx.global_last_used_move = move
++	if ctx.item_effect_is(atk.held_item, &"choice"):
++		atk.choice_lock = move
+ 
+ 	if move.category == BattleContext.MoveSplit.STATUS:
+ 		_emit("%s used %s!" % [atk.species_name, move.move_name])
+ 		_apply_status_move(atk_bank, def_bank, move)
++		_berry(def)
+ 		return
+ 
+-	var dmg: int = ctx.get_final_damage(move, atk_bank, def_bank, 1)
++	var dab: int = DamageCalc.def_ability(atk, def, ctx)
++	if move.power > 0 and DamageCalc.absorbs(dab, move.type):
++		_emit("%s used %s!" % [atk.species_name, move.move_name])
++		_absorb(def, dab)
++		return
++	var dmg: int = mini(DamageCalc.calculate(atk, def, move, ctx), def.hp)
++	if dmg >= def.hp and def.hp == def.max_hp and dmg > 0:
++		if dab == BattleContext.Ability.STURDY:
++			dmg = def.hp - 1
++			_emit("  %s endured the hit with Sturdy!" % def.species_name)
++		elif def.held_item == BattleContext.Item.FOCUS_SASH:
++			dmg = def.hp - 1
++			def.consume_item()
++			_emit("  %s hung on using its Focus Sash!" % def.species_name)
+ 	def.hp = maxi(0, def.hp - dmg)
+ 	_emit("%s used %s -> %d dmg! (%s: %d/%d HP)" % [
+ 		atk.species_name, move.move_name, dmg, def.species_name, def.hp, def.max_hp
+ 	])
+ 	if def.hp == 0:
+ 		_emit("  %s fainted!" % def.species_name)
++	if dmg > 0 and move.tags.has(&"contact"):
++		if def.ability == BattleContext.Ability.ROUGH_SKIN or def.ability == BattleContext.Ability.IRON_BARBS:
++			_hurt(atk, atk.max_hp / 8, "was hurt by %s" % ("Rough Skin" if def.ability == BattleContext.Ability.ROUGH_SKIN else "Iron Barbs"))
++		if def.held_item == BattleContext.Item.ROCKY_HELMET:
++			_hurt(atk, atk.max_hp / 6, "was hurt by Rocky Helmet")
++	if dmg > 0 and atk.held_item == BattleContext.Item.LIFE_ORB:
++		_hurt(atk, atk.max_hp / 10, "lost HP to Life Orb")
++
++
++func _absorb(def: Battler, ab: int) -> void:
++	var A = BattleContext.Ability
++	match ab:
++		A.WATER_ABSORB, A.VOLT_ABSORB:
++			def.hp = mini(def.max_hp, def.hp + def.max_hp / 4)
++			_emit("  %s absorbed it and restored HP! (%d/%d)" % [def.species_name, def.hp, def.max_hp])
++		A.FLASH_FIRE:
++			def.flash_fire = true
++			_emit("  %s's Fire power rose!" % def.species_name)
++		A.STORM_DRAIN, A.LIGHTNING_ROD:
++			def.mod_stage(3, 1)
++			_emit("  %s's Sp. Atk rose!" % def.species_name)
++		A.SAP_SIPPER:
++			def.mod_stage(0, 1)
++			_emit("  %s's Attack rose!" % def.species_name)
++		_:
++			_emit("  It doesn't affect %s..." % def.species_name)
++	ctx.clear_cached_ai_data()
++
++
++func _hurt(m: Battler, amt: int, why: String) -> void:
++	if m.hp <= 0 or m.ability == BattleContext.Ability.MAGIC_GUARD:
++		return
++	m.hp = maxi(0, m.hp - maxi(1, amt))
++	_emit("  %s %s (%d/%d HP)" % [m.species_name, why, m.hp, m.max_hp])
++	if m.hp == 0:
++		_emit("  %s fainted!" % m.species_name)
++
++
++func _berry(m: Battler) -> void:
++	if m.hp <= 0:
++		return
++	var I = BattleContext.Item
++	var mask: int = 0
++	match m.held_item:
++		I.LUM_BERRY: mask = BattleContext.STATUS1_ANY | BattleContext.STATUS1_TOXIC_COUNTER
++		I.CHESTO_BERRY: mask = BattleContext.STATUS1_SLEEP
++		I.PECHA_BERRY: mask = BattleContext.STATUS1_PSN_ANY | BattleContext.STATUS1_TOXIC_COUNTER
++		I.RAWST_BERRY: mask = BattleContext.STATUS1_BURN
++		I.CHERI_BERRY: mask = BattleContext.STATUS1_PARALYSIS
++		I.ASPEAR_BERRY: mask = BattleContext.STATUS1_FREEZE
++		_: return
++	if (m.status1 & mask) != 0:
++		m.status1 &= ~mask
++		m.consume_item()
++		_emit("  %s's berry cured its status!" % m.species_name)
++		ctx.clear_cached_ai_data()
++
++
++func _set_weather(w: int, why: String) -> void:
++	if (ctx.weather & w) != 0:
++		return
++	ctx.weather = w
++	ctx.weather_timer = 5
++	_emit("  %s" % why)
++
++
++func _enter(bank: int) -> void:
++	var m: Battler = ctx.battlers[bank]
++	if m == null or m.hp <= 0:
++		return
++	var A = BattleContext.Ability
++	match m.ability:
++		A.DRIZZLE: _set_weather(BattleContext.WEATHER_RAIN_TEMPORARY, "%s made it rain!" % m.species_name)
++		A.DROUGHT: _set_weather(BattleContext.WEATHER_SUN_TEMPORARY, "%s intensified the sun!" % m.species_name)
++		A.SAND_STREAM: _set_weather(BattleContext.WEATHER_SANDSTORM_TEMPORARY, "%s whipped up a sandstorm!" % m.species_name)
++		A.SNOW_WARNING: _set_weather(BattleContext.WEATHER_HAIL_TEMPORARY, "%s summoned a hailstorm!" % m.species_name)
++		A.INTIMIDATE:
++			var f: Battler = ctx.battlers[1 - bank]
++			if f != null and f.hp > 0 and not f.ability in [A.CLEAR_BODY, A.HYPER_CUTTER, A.WHITE_SMOKE, A.FULL_METAL_BODY, A.INNER_FOCUS, A.OWN_TEMPO, A.OBLIVIOUS, A.SCRAPPY]:
++				if f.mod_stage(0, -1) != 0:
++					_emit("  %s's Intimidate cut %s's Attack!" % [m.species_name, f.species_name])
++	ctx.clear_cached_ai_data()
++
++
++func _mega(bank: int) -> void:
++	var m: Battler = ctx.battlers[bank]
++	var d: Dictionary = m.mega
++	m.attack = int(d.get("attack", m.attack))
++	m.defense = int(d.get("defense", m.defense))
++	m.sp_attack = int(d.get("sp_attack", m.sp_attack))
++	m.sp_defense = int(d.get("sp_defense", m.sp_defense))
++	m.speed = int(d.get("speed", m.speed))
++	if d.has("types"):
++		m.types.assign(d["types"])
++	m.ability = int(d.get("ability", m.ability))
++	m.is_mega = true
++	ctx.mega_used[ctx.side(bank)] = true
++	_emit("%s Mega Evolved!" % m.species_name)
++	ctx.clear_cached_ai_data()
++	_enter(bank)
+ 
+ 
+ func _apply_status_move(atk_bank: int, def_bank: int, move: MoveData) -> void:
+ 	var atk: Battler = ctx.battlers[atk_bank]
+ 	var def: Battler = ctx.battlers[def_bank]
++	if move.effect in [BattleContext.MoveEffect.PARALYZE, BattleContext.MoveEffect.WILL_O_WISP, BattleContext.MoveEffect.TOXIC] and (def.status1 & BattleContext.STATUS1_ANY) != 0:
++		_emit("  But it failed!")
++		return
+ 	match move.effect:
+ 		BattleContext.MoveEffect.PARALYZE:
+ 			def.status1 |= BattleContext.STATUS1_PARALYSIS
+@@ -131,12 +269,12 @@ func _apply_status_move(atk_bank: int, def_bank: int, move: MoveData) -> void:
+ 				ctx.stealth_rock[ctx.side(def_bank)] = 1
+ 				_emit("  Pointed stones float around the opposing team!")
+ 		BattleContext.MoveEffect.DRAGON_DANCE:
+-			atk.stat_stages[0] = mini(12, atk.stat_stages[0] + 1)
+-			atk.stat_stages[2] = mini(12, atk.stat_stages[2] + 1)
++			atk.mod_stage(0, 1)
++			atk.mod_stage(2, 1)
+ 			_emit("  %s's Attack and Speed rose!" % atk.species_name)
+ 		BattleContext.MoveEffect.CALM_MIND:
+-			atk.stat_stages[3] = mini(12, atk.stat_stages[3] + 1)
+-			atk.stat_stages[4] = mini(12, atk.stat_stages[4] + 1)
++			atk.mod_stage(3, 1)
++			atk.mod_stage(4, 1)
+ 			_emit("  %s's Sp. Atk and Sp. Def rose!" % atk.species_name)
+ 
+ 
+@@ -149,29 +287,43 @@ func _switch_mon(bank: int, new_party_idx: int) -> void:
+ 
+ 	# Reset stat stages on switch
+ 	next_mon.stat_stages = [6, 6, 6, 6, 6, 6, 6]
++	next_mon.choice_lock = null
++	next_mon.flash_fire = false
++	ctx.battlers[bank].choice_lock = null
+ 	active_party_idx[bank] = new_party_idx
+ 	ctx.battlers[bank] = next_mon
+ 	ctx.clear_cached_ai_data()
+ 	_emit("Side %d sent out %s!" % [bank, next_mon.species_name])
+ 
+-	# Apply Stealth Rock entry hazard damage
+-	if ctx.stealth_rock[ctx.side(bank)] > 0:
+-		var sr_dmg: int = maxi(1, int(next_mon.max_hp * 0.125))
+-		next_mon.hp = maxi(0, next_mon.hp - sr_dmg)
+-		_emit("  Pointed stones dug into %s! (%d/%d HP)" % [next_mon.species_name, next_mon.hp, next_mon.max_hp])
++	if ctx.stealth_rock[ctx.side(bank)] > 0 and next_mon.held_item != BattleContext.Item.HEAVY_DUTY_BOOTS:
++		_hurt(next_mon, int(next_mon.max_hp * 0.125 * TypeChart.get_effectiveness(&"rock", next_mon.types)), "was hurt by pointed stones")
++	_enter(bank)
+ 
+ 
+ func _apply_end_of_turn_effects() -> void:
++	var w: int = ctx.weather
++	if w != 0:
++		_emit("  (%s)" % ("rain" if (w & BattleContext.WEATHER_RAIN_ANY) != 0 else "sun" if (w & BattleContext.WEATHER_SUN_ANY) != 0 else "sandstorm" if (w & BattleContext.WEATHER_SANDSTORM_ANY) != 0 else "hail"))
+ 	for bank: int in [0, 1]:
+ 		if not ctx.is_alive(bank):
+ 			continue
+ 		var mon: Battler = ctx.battlers[bank]
+-		if (mon.status1 & (BattleContext.STATUS1_BURN | BattleContext.STATUS1_POISON | BattleContext.STATUS1_TOXIC_POISON)) != 0:
+-			var chip: int = maxi(1, int(mon.max_hp / 8.0))
+-			mon.hp = maxi(0, mon.hp - chip)
+-			_emit("  %s took status damage! (%d/%d HP)" % [mon.species_name, mon.hp, mon.max_hp])
+-			if mon.hp == 0:
+-				_emit("  %s fainted!" % mon.species_name)
++		if (w & BattleContext.WEATHER_SANDSTORM_ANY) != 0 and not (&"rock" in mon.types or &"ground" in mon.types or &"steel" in mon.types):
++			_hurt(mon, mon.max_hp / 16, "is buffeted by the sandstorm")
++		elif (w & BattleContext.WEATHER_HAIL_ANY) != 0 and not &"ice" in mon.types:
++			_hurt(mon, mon.max_hp / 16, "is pelted by hail")
++		if mon.hp > 0 and mon.held_item == BattleContext.Item.LEFTOVERS and mon.hp < mon.max_hp:
++			mon.hp = mini(mon.max_hp, mon.hp + maxi(1, mon.max_hp / 16))
++			_emit("  %s restored HP with Leftovers (%d/%d)" % [mon.species_name, mon.hp, mon.max_hp])
++		if mon.hp > 0 and (mon.status1 & (BattleContext.STATUS1_BURN | BattleContext.STATUS1_POISON | BattleContext.STATUS1_TOXIC_POISON)) != 0:
++			_hurt(mon, mon.max_hp / 8, "took status damage")
++		_berry(mon)
++	if ctx.weather_timer > 0:
++		ctx.weather_timer -= 1
++		if ctx.weather_timer == 0:
++			ctx.weather = 0
++			_emit("  The weather subsided.")
++	ctx.clear_cached_ai_data()
+ 
+ 
+ func _handle_faint_replacements() -> void:
+diff --git a/scripts/battle/battle_sandbox.gd b/scripts/battle/battle_sandbox.gd
+index 52ba9b5..7b4c617 100644
+--- a/scripts/battle/battle_sandbox.gd
++++ b/scripts/battle/battle_sandbox.gd
+@@ -85,6 +85,25 @@ func _ready() -> void:
+ 		]),
+ 	]
+ 
++	var K: Dictionary = {
++		"Garchomp": [BattleContext.Ability.SAND_VEIL, BattleContext.Item.MEGA_STONE],
++		"Rotom-Wash": [BattleContext.Ability.LEVITATE, BattleContext.Item.CHOICE_SPECS],
++		"Scizor": [BattleContext.Ability.TECHNICIAN, BattleContext.Item.CHOICE_BAND],
++		"Gengar": [BattleContext.Ability.LEVITATE, BattleContext.Item.FOCUS_SASH],
++		"Tyranitar": [BattleContext.Ability.SAND_STREAM, BattleContext.Item.LEFTOVERS],
++		"Clefable": [BattleContext.Ability.MAGIC_GUARD, BattleContext.Item.LIFE_ORB],
++		"Ferrothorn": [BattleContext.Ability.IRON_BARBS, BattleContext.Item.LEFTOVERS],
++		"Starmie": [BattleContext.Ability.ADAPTABILITY, BattleContext.Item.ASSAULT_VEST],
++		"Volcarona": [BattleContext.Ability.FLASH_FIRE, BattleContext.Item.HEAVY_DUTY_BOOTS],
++		"Dragonite": [BattleContext.Ability.MULTISCALE, BattleContext.Item.LUM_BERRY],
++		"Lucario": [BattleContext.Ability.INTIMIDATE, BattleContext.Item.EXPERT_BELT],
++		"Alakazam": [BattleContext.Ability.SAP_SIPPER, BattleContext.Item.ROCKY_HELMET],
++	}
++	for team: Array[Battler] in [player_team, boss_team]:
++		for m: Battler in team:
++			_kit(m, K[m.species_name][0], K[m.species_name][1])
++	player_team[0].mega = {"attack": 170, "defense": 115, "sp_attack": 120, "sp_defense": 95, "speed": 92, "types": [ "types": [&"dragon", &"ground", &""] as Array[StringName],"dragon", &"ground", &""], "ability": BattleContext.Ability.SAND_FORCE}
++
+ 	var boss_flags: int = AIFlags.CHECK_BAD_MOVE | AIFlags.SEMI_SMART | AIFlags.CHECK_GOOD_MOVE
+ 	engine.setup_6v6(player_team, boss_team, boss_flags)
+ 
+@@ -94,6 +113,13 @@ func _ready() -> void:
+ 		max_turns -= 1
+ 
+ 
++func _kit(b: Battler, ability: int, item: int, item_type: StringName = &"") -> Battler:
++	b.ability = ability
++	b.held_item = item
++	b.item_type = item_type
++	return b
++
++
+ func _make_mon(mon_name: String, types: Array[StringName], hp: int, atk: int, def: int, spa: int, spd: int, spe: int, moveset: Array[MoveData]) -> Battler:
+ 	var b := Battler.new()
+ 	b.species_name = mon_name
+diff --git a/scripts/battle/battler.gd b/scripts/battle/battler.gd
+index 75d506d..4815108 100644
+--- a/scripts/battle/battler.gd
++++ b/scripts/battle/battler.gd
+@@ -9,6 +9,9 @@ extends Resource
+ @export var held_item: int = BattleContext.ITEM_NONE
+ @export var item_effect: int = 0
+ @export var item_quality: int = 0
++@export var item_type: StringName = &""
++@export var can_evolve: bool = false
++@export var mega: Dictionary = {}
+ @export var gender: int = 0
+ 
+ @export var max_hp: int = 150
+@@ -27,6 +30,8 @@ var status1: int = 0
+ var status2: int = 0
+ var status3: int = 0
+ var is_mega: bool = false
++var choice_lock: MoveData = null
++var flash_fire: bool = false
+ var is_dynamaxed: bool = false
+ var is_semi_invulnerable: bool = false
+ var must_recharge: bool = false
+@@ -35,11 +40,20 @@ var is_always_smart_species: bool = false
+ var is_smart_wild_species: bool = false
+ 
+ func effective_speed() -> int:
+-	var stage_mult: float = maxf(2.0, 2.0 + stat_stages[2] - 6) / maxf(2.0, 2.0 + 6 - stat_stages[2])
+-	var spd: int = int(speed * stage_mult)
++	var spd: int = int(speed * DamageCalc.stage_mult(stat_stages[2]))
+ 	if (status1 & BattleContext.STATUS1_PARALYSIS) != 0:
+ 		spd = int(spd * 0.5)
+ 	return maxi(1, spd)
+ 
+ func is_asleep() -> bool:
+ 	return (status1 & BattleContext.STATUS1_SLEEP) != 0
++
++
++func mod_stage(i: int, d: int) -> int:
++	var o: int = stat_stages[i]
++	stat_stages[i] = clampi(o + d, 0, 12)
++	return stat_stages[i] - o
++
++func consume_item() -> void:
++	held_item = BattleContext.ITEM_NONE
++	item_effect = 0
+diff --git a/scripts/battle/cfru_ai.gd b/scripts/battle/cfru_ai.gd
+index 9942350..da614b1 100644
+--- a/scripts/battle/cfru_ai.gd
++++ b/scripts/battle/cfru_ai.gd
+@@ -3,6 +3,7 @@ extends RefCounted
+ 
+ var ctx: BattleContext
+ var master: AIMaster
++var switching: AISwitching
+ 
+ 
+ func _init(battle_context: BattleContext) -> void:
+@@ -12,6 +13,8 @@ func _init(battle_context: BattleContext) -> void:
+ 	# 1. Register scoring scripts (Phases 2 & 3)
+ 	AINegatives.register_all(master)
+ 	master.register_script(AIFlags.SCRIPT_POSITIVES, AIPositives.evaluate)
++	ctx.hook_should_use_gimmick = _should_mega
++	switching = AISwitching.new(ctx)
+ 
+ 
+ func choose_action(bank: int) -> AIMaster.Decision:
+@@ -22,3 +25,7 @@ func pick_replacement_after_faint(bank: int) -> int:
+ 	if ctx.hook_pick_switch_target.is_valid():
+ 		return int(ctx.hook_pick_switch_target.call(bank))
+ 	return -1
++
++
++func _should_mega(bank: int, _target: int, _move: MoveData) -> bool:
++	return ctx.can_mega(bank)
+diff --git a/scripts/battle/competitive_sets.gd b/scripts/battle/competitive_sets.gd
+new file mode 100644
+index 0000000..dade571
+--- /dev/null
++++ b/scripts/battle/competitive_sets.gd
+@@ -0,0 +1,90 @@
++class_name CompetitiveSets
++extends RefCounted
++
++const PATH: String = "res://data/competitive_sets.json"
++const BOOSTERS: Dictionary = {"charcoal": &"fire", "mysticwater": &"water", "magnet": &"electric", "miracleseed": &"grass", "nevermeltice": &"ice", "blackbelt": &"fighting", "poisonbarb": &"poison", "softsand": &"ground", "sharpbeak": &"flying", "twistedspoon": &"psychic", "silverpowder": &"bug", "hardstone": &"rock", "spelltag": &"ghost", "dragonfang": &"dragon", "blackglasses": &"dark", "metalcoat": &"steel", "silkscarf": &"normal", "fairyfeather": &"fairy"}
++
++static var _db: Dictionary = {}
++static var _loaded: bool = false
++static var _items: Dictionary = {}
++static var _abilities: Dictionary = {}
++
++
++static func norm(s: String) -> String:
++	var o: String = ""
++	for ch: String in s.to_lower():
++		if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9"):
++			o += ch
++	return o
++
++
++static func _load() -> void:
++	if _loaded:
++		return
++	_loaded = true
++	var f: FileAccess = FileAccess.open(PATH, FileAccess.READ)
++	if f != null:
++		var v: Variant = JSON.parse_string(f.get_as_text())
++		if v is Dictionary:
++			_db = v
++	for k: String in BattleContext.Item.keys():
++		_items[norm(k)] = BattleContext.Item[k]
++	for k: String in BattleContext.Ability.keys():
++		_abilities[norm(k)] = BattleContext.Ability[k]
++
++
++static func role_of(b: Battler) -> StringName:
++	var off: int = maxi(b.attack, b.sp_attack)
++	var phys: bool = b.attack >= b.sp_attack
++	if b.speed >= 95 and off >= 100:
++		return &"fast_phys" if phys else &"fast_spec"
++	if off >= 100 and b.defense + b.sp_defense < 200:
++		return &"slow_phys" if phys else &"slow_spec"
++	if b.defense + b.sp_defense >= 220:
++		return &"wall"
++	return &"balanced"
++
++
++static func fallback(b: Battler) -> Dictionary:
++	var I = BattleContext.Item
++	match role_of(b):
++		&"fast_phys": return {"item": I.LIFE_ORB, "nature": "jolly", "role": "fast_phys"}
++		&"fast_spec": return {"item": I.LIFE_ORB if b.speed < 110 else I.CHOICE_SCARF, "nature": "timid", "role": "fast_spec"}
++		&"slow_phys": return {"item": I.CHOICE_BAND, "nature": "adamant", "role": "slow_phys"}
++		&"slow_spec": return {"item": I.CHOICE_SPECS, "nature": "modest", "role": "slow_spec"}
++		&"wall": return {"item": I.ASSAULT_VEST if maxi(b.attack, b.sp_attack) >= 100 else I.LEFTOVERS, "nature": "bold" if b.defense >= b.sp_defense else "calm", "role": "wall"}
++	return {"item": I.LEFTOVERS, "nature": "hardy", "role": "balanced"}
++
++
++static func pick(b: Battler, rng: RandomNumberGenerator = null) -> Dictionary:
++	_load()
++	var arr: Variant = _db.get(norm(b.species_name))
++	if not arr is Array or (arr as Array).is_empty():
++		return {}
++	var a: Array = arr
++	var singles: Array = a.filter(func(s: Dictionary) -> bool: return s.get("singles", true))
++	var src: Array = singles if not singles.is_empty() else a
++	return src[(rng.randi() if rng != null else randi()) % src.size()]
++
++
++## Fills ability/item/nature (and returns the set so caller can map "moves" keys); role fallback if no set exists.
++static func apply(b: Battler, rng: RandomNumberGenerator = null) -> Dictionary:
++	_load()
++	var s: Dictionary = pick(b, rng)
++	if s.is_empty():
++		var fb: Dictionary = fallback(b)
++		b.held_item = fb["item"]
++		b.item_effect = b.held_item
++		return fb
++	var it: String = s.get("item", "")
++	if BOOSTERS.has(it):
++		b.held_item = BattleContext.Item.TYPE_BOOST
++		b.item_type = BOOSTERS[it]
++	elif _items.has(it):
++		b.held_item = _items[it]
++	elif it.begins_with(norm(b.species_name)) and it.ends_with("ite"):
++		b.held_item = BattleContext.Item.MEGA_STONE
++	b.item_effect = b.held_item
++	if _abilities.has(s.get("ability", "")):
++		b.ability = _abilities[s["ability"]]
++	return s
+diff --git a/scripts/battle/damage_calc.gd b/scripts/battle/damage_calc.gd
+index 1dd09de..ba003ec 100644
+--- a/scripts/battle/damage_calc.gd
++++ b/scripts/battle/damage_calc.gd
+@@ -1,15 +1,94 @@
+ class_name DamageCalc
+ extends RefCounted
+ 
+-static func calculate(atk: Battler, def: Battler, move: MoveData, ctx: BattleContext) -> int:
++const A = BattleContext.Ability
++const I = BattleContext.Item
++const PHYS: int = BattleContext.MoveSplit.PHYSICAL
++const NO_FACADE_BURN: StringName = &"facade"
++
++
++static func stage_mult(s: int) -> float:
++	var n: int = clampi(s, 0, 12) - 6
++	return (2.0 + n) / 2.0 if n >= 0 else 2.0 / (2.0 - n)
++
++
++static func def_ability(atk: Battler, def: Battler, ctx: BattleContext) -> int:
++	return A.NONE if ctx != null and ctx.ability_has_tag(atk.ability, &"mold_breaker") else def.ability
++
++
++static func absorbs(ab: int, t: StringName) -> bool:
++	match ab:
++		A.LEVITATE: return t == &"ground"
++		A.FLASH_FIRE: return t == &"fire"
++		A.WATER_ABSORB, A.STORM_DRAIN: return t == &"water"
++		A.VOLT_ABSORB, A.LIGHTNING_ROD: return t == &"electric"
++		A.SAP_SIPPER: return t == &"grass"
++	return false
++
++
++static func calculate(atk: Battler, def: Battler, move: MoveData, ctx: BattleContext, crit: bool = false) -> int:
+ 	if move == null or move.power <= 0 or move.category == BattleContext.MoveSplit.STATUS:
+ 		return 0
+-	var a_stat: float = float(atk.attack if move.category == BattleContext.MoveSplit.PHYSICAL else atk.sp_attack)
+-	var d_stat: float = float(def.defense if move.category == BattleContext.MoveSplit.PHYSICAL else def.sp_defense)
+-	var base: float = (((2.0 * float(atk.level) / 5.0 + 2.0) * float(move.power) * (a_stat / maxf(1.0, d_stat))) / 50.0) + 2.0
++	var dab: int = def_ability(atk, def, ctx)
++	if absorbs(dab, move.type):
++		return 0
++	var phys: bool = move.category == PHYS
++	var sa: int = atk.stat_stages[0 if phys else 3]
++	var sd: int = def.stat_stages[1 if phys else 4]
++	if crit:
++		sa = maxi(sa, 6)
++		sd = mini(sd, 6)
++	var a: float = float(atk.attack if phys else atk.sp_attack) * stage_mult(sa)
++	var d: float = float(def.defense if phys else def.sp_defense) * stage_mult(sd)
++	var statused: bool = (atk.status1 & BattleContext.STATUS1_ANY) != 0
++	if phys:
++		if atk.ability == A.HUGE_POWER or atk.ability == A.PURE_POWER:
++			a *= 2.0
++		if atk.ability == A.GUTS and statused:
++			a *= 1.5
++		if atk.held_item == I.CHOICE_BAND:
++			a *= 1.5
++		if dab == A.MARVEL_SCALE and (def.status1 & BattleContext.STATUS1_ANY) != 0:
++			d *= 1.5
++	else:
++		if atk.held_item == I.CHOICE_SPECS:
++			a *= 1.5
++		if def.held_item == I.ASSAULT_VEST:
++			d *= 1.5
++		if ctx != null and (ctx.weather & BattleContext.WEATHER_SANDSTORM_ANY) != 0 and &"rock" in def.types and ctx.weather_has_effect():
++			d *= 1.5
++	if def.held_item == I.EVIOLITE and def.can_evolve:
++		d *= 1.5
++	var pw: float = float(move.power)
++	if atk.ability == A.TECHNICIAN and pw <= 60.0:
++		pw *= 1.5
++	if atk.flash_fire and move.type == &"fire":
++		pw *= 1.5
++	var facade: bool = move.key == NO_FACADE_BURN
++	if facade and (atk.status1 & (BattleContext.STATUS1_BURN | BattleContext.STATUS1_PARALYSIS | BattleContext.STATUS1_PSN_ANY)) != 0:
++		pw *= 2.0
++	if atk.held_item == I.TYPE_BOOST and atk.item_type == move.type:
++		pw *= 1.2
++	var base: float = (((2.0 * float(atk.level) / 5.0 + 2.0) * pw * (a / maxf(1.0, d))) / 50.0) + 2.0
++	if ctx != null and ctx.weather_has_effect():
++		var w: int = ctx.weather
++		if (w & BattleContext.WEATHER_RAIN_ANY) != 0:
++			base *= 1.5 if move.type == &"water" else (0.5 if move.type == &"fire" else 1.0)
++		elif (w & BattleContext.WEATHER_SUN_ANY) != 0:
++			base *= 1.5 if move.type == &"fire" else (0.5 if move.type == &"water" else 1.0)
++	if crit:
++		base *= 1.5
+ 	if move.type in atk.types:
+-		base *= 1.5 # STAB
++		base *= 2.0 if atk.ability == A.ADAPTABILITY else 1.5
+ 	var eff: float = TypeChart.get_effectiveness(move.type, def.types)
+ 	if eff == 0.0:
+ 		return 0
++	if phys and (atk.status1 & BattleContext.STATUS1_BURN) != 0 and atk.ability != A.GUTS and not facade:
++		base *= 0.5
++	if dab == A.MULTISCALE and def.hp >= def.max_hp:
++		base *= 0.5
++	if atk.held_item == I.LIFE_ORB:
++		base *= 1.3
++	if atk.held_item == I.EXPERT_BELT and eff > 1.0:
++		base *= 1.2
+ 	return maxi(1, int(base * eff * 0.925))
+diff --git a/tools/fetch_cfru_sets.py b/tools/fetch_cfru_sets.py
+new file mode 100644
+index 0000000..e6db52d
+--- /dev/null
++++ b/tools/fetch_cfru_sets.py
+@@ -0,0 +1,23 @@
++import json, re, sys, urllib.request
++B = "https://raw.githubusercontent.com/Skeli789/Complete-Fire-Red-Upgrade/master/src/Tables/"
++F = ["battle_tower_spreads.h", "frontier_special_trainer_spreads.h", "frontier_multi_spreads.h"]
++n = lambda s: re.sub(r"[^a-z0-9]", "", re.sub(r"^(SPECIES|MOVE|ITEM|ABILITY|NATURE)_", "", s).lower())
++out = {}
++for f in F:
++    t = urllib.request.urlopen(B + f).read().decode("utf-8", "replace")
++    t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
++    for b in re.split(r"\n\s*\{\s*\n\s*\.species", t)[1:]:
++        b = ".species" + b
++        g = lambda k: (re.search(r"\.%s\s*=\s*([A-Z0-9_]+)" % k, b) or [None, None])[1]
++        sp, mv = g("species"), re.search(r"\.moves\s*=\s*\{([^}]*)\}", b)
++        if not sp or not mv:
++            continue
++        ab = re.search(r"\.ability\s*=\s*(\w+)\s*,?\s*//\s*(ABILITY_\w+)", b)
++        evs = {k: int(v) for k, v in re.findall(r"\.(hp|atk|def|spAtk|spDef|spd)Ev\s*=\s*(\d+)", b)}
++        out.setdefault(n(sp), []).append({
++            "nature": n(g("nature") or ""), "item": n(g("item") or ""),
++            "ability": n(ab[2]) if ab else "", "slot": (g("ability") or "").replace("FRONTIER_ABILITY_", "").lower(),
++            "moves": [n(m) for m in re.findall(r"MOVE_\w+", mv[1]) if m != "MOVE_NONE"],
++            "evs": evs, "singles": g("forSingles") != "FALSE", "src": f[:-2]})
++json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "data/competitive_sets.json", "w"), separators=(",", ":"))
++print(len(out), "species", sum(map(len, out.values())), "sets")
