@@ -8,6 +8,7 @@ var master: AIMaster
 func _init(battle_context: BattleContext) -> void:
 	ctx = battle_context
 	master = AIMaster.new(ctx)
+	AISwitching.register(ctx)
 
 	# 1. Register scoring scripts (Phases 2 & 3)
 	AINegatives.register_all(master)

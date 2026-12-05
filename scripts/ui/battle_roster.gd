@@ -2,9 +2,47 @@ class_name BattleRoster
 extends RefCounted
 ## Selectable Pokemon. create() returns a fresh Battler every call, so HP/PP never carry over.
 
-const NAMES: Array[String] = ["Garchomp", "Rotom-Wash", "Scizor", "Gengar", "Tyranitar", "Clefable", "Ferrothorn", "Starmie", "Volcarona", "Dragonite", "Lucario", "Alakazam"]
+const DATA_PATH := "res://data/pokemon.json" # stats and moves for every species
+
+static var _entries: Dictionary = {}
 
 
+## Every selectable name, in Pokedex order.
+static func names() -> Array:
+	return _data().keys()
+
+
+static func entry(mon_name: String) -> Dictionary:
+	return _data()[mon_name]
+
+
+static func _data() -> Dictionary:
+	if _entries.is_empty():
+		var list: Variant = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+		if list is Array:
+			for e: Dictionary in list:
+				_entries[e.name] = e
+		else:
+			push_error("Could not read " + DATA_PATH)
+	return _entries
+
+
+static func _from_data(mon_name: String) -> Battler:
+	if not _data().has(mon_name):
+		return null
+	var e: Dictionary = _data()[mon_name]
+	var types: Array[StringName] = []
+	for t: String in e.types:
+		types.append(StringName(t))
+	var moves: Array[MoveData] = []
+	for m: Array in e.moves: # [key, name, type, split, effect, power, priority]
+		moves.append(_make_move(StringName(m[0]), m[1], StringName(m[2]), BattleContext.MoveSplit[m[3]],
+				BattleContext.MoveEffect[m[4]], int(m[5]), int(m[6])))
+	var st: Array = e.stats
+	return _make_mon(mon_name, types, int(st[0]), int(st[1]), int(st[2]), int(st[3]), int(st[4]), int(st[5]), moves)
+
+
+## The 12 original sandbox Pokemon keep their hand-made movesets; all others come from DATA_PATH.
 static func create(mon_name: String) -> Battler:
 	match mon_name:
 		"Garchomp":
@@ -91,7 +129,7 @@ static func create(mon_name: String) -> Battler:
 				_make_move(&"energy_ball", "Energy Ball", &"grass", BattleContext.MoveSplit.SPECIAL, BattleContext.MoveEffect.HIT, 90),
 				_make_move(&"recover", "Recover", &"normal", BattleContext.MoveSplit.STATUS, BattleContext.MoveEffect.RESTORE_HP, 0),
 			])
-	return null
+	return _from_data(mon_name)
 
 
 static func _make_mon(mon_name: String, types: Array[StringName], hp: int, atk: int, def: int, spa: int, spd: int, spe: int, moveset: Array[MoveData]) -> Battler:

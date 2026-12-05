@@ -1,0 +1,628 @@
+diff --git a/scripts/battle/ai_advanced.gd b/scripts/battle/ai_advanced.gd
+index 3cfd5e5..dc484bb 100644
+--- a/scripts/battle/ai_advanced.gd
++++ b/scripts/battle/ai_advanced.gd
+@@ -61,7 +61,7 @@ const DONT_PIVOT: StringName = &"DONT_PIVOT"
+ enum ProtectQuery { DONT_PROTECT, USE_PROTECT, USE_STATUS_THEN_PROTECT, PROTECT_FROM_FOES, PROTECT_FROM_ALLIES }
+ 
+ ## gDoublesDamageViabilityMapping[class - CLASS_DOUBLES_ALL_OUT_ATTACKER][doubles KO score 0..12]
+-const DOUBLES_DAMAGE_MAPPING: Array[PackedInt32Array] = [
++static var DOUBLES_DAMAGE_MAPPING: Array[PackedInt32Array] = [
+ 	PackedInt32Array([0, 9, 9, 9, 9, 10, 11, 11, 13, 14, 16, 17, 19]), # all-out
+ 	PackedInt32Array([0, 4, 4, 4, 4, 9, 11, 11, 12, 13, 15, 16, 19]), # setup attacker
+ 	PackedInt32Array([0, 3, 3, 3, 3, 9, 10, 10, 11, 14, 15, 16, 18]), # trick room attacker
+diff --git a/scripts/battle/battle_context.gd b/scripts/battle/battle_context.gd
+index dd9f43c..88b1112 100644
+--- a/scripts/battle/battle_context.gd
++++ b/scripts/battle/battle_context.gd
+@@ -1141,6 +1141,7 @@ func reset_all_caches() -> void:
+ 	_strongest.resize(pairs)
+ 	_strongest_cached = PackedByteArray()
+ 	_strongest_cached.resize(pairs)
++	fighting_style_cache.fill(0xFF)
+ 	_goes_first.clear()
+ 	_goes_first.resize(pairs)
+ 	_goes_first_cached = PackedByteArray()
+@@ -1875,3 +1876,549 @@ func can_be_tormented(bank: int) -> bool:
+ 	if not is_alive(bank) or (b_status2(bank) & STATUS2_TORMENT) != 0 or is_dynamaxed(bank):
+ 		return false
+ 	return not _side_has_ability(bank, Ability.AROMA_VEIL)
++
++
++# ================================================================ Phase 3/4 bindings
++var parties: Array = [[], []] # set by BattleEngine, index = side()
++var fighting_style_cache: Array[int] = [0xFF, 0xFF, 0xFF, 0xFF]
++var ai_hooks: Dictionary = {} # StringName -> Callable; overrides every q*() default
++var hook_increase_ally_protection_viability: Callable = Callable()
++var hook_increase_foe_protection_viability: Callable = Callable()
++
++
++# ---------------- dynamic dispatch (names with no implementation return neutral values)
++func _q(name: StringName, args: Array, fallback: Variant) -> Variant:
++	if ai_hooks.has(name):
++		return (ai_hooks[name] as Callable).callv(args)
++	if String(name).begins_with("is_class_"):
++		return Callable(AIAdvanced, name).callv(args)
++	match name:
++		&"fighting_style":
++			return AIAdvanced.fighting_style(self, args[0])
++		&"viable_mon_count":
++			return viable_mon_count_from_bank(args[0])
++		&"has_mon_to_switch_to", &"is_first_turn", &"is_floating_with_magnetism", &"is_ability_suppressed", \
++		&"is_taking_secondary_damage", &"will_faint_from_secondary_damage", &"can_knock_off_item", \
++		&"check_contact", &"physical_move_in_moveset", &"sound_move_in_moveset", &"move_type_in_moveset", \
++		&"damaging_move_type_in_moveset", &"can_knock_out_without_move":
++			if name == &"is_taking_secondary_damage" and args.size() == 1:
++				return is_taking_secondary_damage(args[0])
++			return callv(name, args)
++		&"status_move_in_moveset":
++			return _moveset_any(args[0], func(m: MoveData) -> bool: return is_status_move(m))
++		&"healing_move_in_moveset":
++			return moveset_has_effect(MoveEffect.RESTORE_HP, args[0])
++		&"count_positive_stat_stages":
++			return count_banks_positive_stat_stages(args[0])
++		&"count_negative_stat_stages":
++			return count_banks_negative_stat_stages(args[0])
++		&"party_size":
++			return party_of(args[0]).size()
++		&"party_mon_alive":
++			var p: Array = party_of(args[0])
++			return args[1] < p.size() and AIAdvanced.party_mon_alive(p[args[1]])
++		&"party_index":
++			return party_of(args[0]).find(battlers[args[0]]) if b_present(args[0]) else -1
++		&"last_printed_move":
++			return last_printed_move(args[0])
++		&"last_taken_move_from":
++			return last_taken_move_from(args[0], args[1])
++		&"base_priority":
++			return (args[0] as MoveData).priority if args[0] != null else 0
++	return fallback
++
++
++func qa(name: StringName, run: Object, args: Array) -> bool: # true = the hook handled scoring
++	return bool(_q(name, [run] + args, false)) if ai_hooks.has(name) else false
++
++
++func qb(name: StringName, args: Array) -> bool:
++	return bool(_q(name, args, false))
++
++
++func qi(name: StringName, args: Array) -> int:
++	return int(_q(name, args, 0))
++
++
++func qm(name: StringName, args: Array) -> MoveData:
++	return _q(name, args, null) as MoveData
++
++
++func qn(name: StringName, args: Array) -> StringName:
++	return StringName(_q(name, args, &""))
++
++
++func qv(name: StringName, viability: int, args: Array) -> int:
++	return int(_q(name, args, viability))
++
++
++# ---------------- party
++func party_of(bank: int) -> Array:
++	return parties[side(bank)]
++
++
++func party_range(bank: int) -> Vector2i:
++	return Vector2i(0, party_of(bank).size())
++
++
++func viable_mon_count_from_bank(bank: int) -> int:
++	var n: int = 0
++	for mon: Variant in party_of(bank):
++		if mon != null and mon.hp > 0:
++			n += 1
++	return n
++
++
++func has_mon_to_switch_to(bank: int) -> bool:
++	return viable_mon_count_from_bank(bank) > (1 if is_alive(bank) else 0)
++
++
++func has_other_party_member(bank: int) -> bool:
++	return has_mon_to_switch_to(bank)
++
++
++func team_fully_healed_minus_bank(bank: int) -> bool:
++	for mon: Variant in party_of(bank):
++		if mon != null and mon != battlers[bank] and mon.hp > 0 and mon.hp < mon.max_hp:
++			return false
++	return true
++
++
++func party_member_statused(bank: int, _check_soundproof: bool) -> bool:
++	for mon: Variant in party_of(bank):
++		if mon != null and mon.hp > 0 and mon.status1 != 0:
++			return true
++	return false
++
++
++# ---------------- abilities / types / stats
++func actual_ability(bank: int) -> int:
++	return b_ability(bank) if b_present(bank) else Ability.NONE
++
++
++func ability_on_field(ability: int) -> bool:
++	for i: int in MAX_BATTLERS:
++		if is_alive(i) and actual_ability(i) == ability:
++			return true
++	return false
++
++
++func is_plus_minus_ability(ability: int) -> bool:
++	return ability == Ability.PLUS or ability == Ability.MINUS
++
++
++func is_moxie_ability(ability: int) -> bool:
++	return ability == Ability.MOXIE or ability == Ability.CHILLING_NEIGH or ability == Ability.GRIM_NEIGH
++
++
++func is_ability_suppressed(bank: int) -> bool:
++	return (b_status3(bank) & STATUS3_ABILITY_SUPPRESSED) != 0
++
++
++func battler_types(bank: int) -> Array[StringName]:
++	var out: Array[StringName] = []
++	for i: int in 3:
++		var t: StringName = battlers[bank].types[i] if i < battlers[bank].types.size() else &""
++		out.append(TYPE_BLANK if t == &"" else t)
++	return out
++
++
++func is_blank_type(t: StringName) -> bool:
++	return t == &"" or t == TYPE_BLANK
++
++
++func move_base_type(move: MoveData) -> StringName:
++	return move.type if move != null else TYPE_BLANK
++
++
++func stat_stage(bank: int, stat: int) -> int:
++	return b_stat_stage(bank, stat)
++
++
++func can_stat_be_lowered(stat: int, bank: int, _atk: int, ability: int) -> bool:
++	if ability == Ability.CLEAR_BODY or ability == Ability.WHITE_SMOKE or ability == Ability.FULL_METAL_BODY:
++		return false
++	return ai_stat_can_fall(bank, stat)
++
++
++func count_banks_positive_stat_stages(bank: int) -> int:
++	var n: int = 0
++	for s: int in 7:
++		n += maxi(0, b_stat_stage(bank, s) - STAT_STAGE_NEUTRAL)
++	return n
++
++
++func count_banks_negative_stat_stages(bank: int) -> int:
++	var n: int = 0
++	for s: int in 7:
++		n += maxi(0, STAT_STAGE_NEUTRAL - b_stat_stage(bank, s))
++	return n
++
++
++func count_useful_boosts(bank: int) -> int:
++	return count_banks_positive_stat_stages(bank)
++
++
++func count_useful_debuffs(bank: int) -> int:
++	return count_banks_negative_stat_stages(bank)
++
++
++func any_stat_is_raised(bank: int) -> bool:
++	return count_banks_positive_stat_stages(bank) > 0
++
++
++func stats_maxed(bank: int) -> bool:
++	for s: int in 7:
++		if b_stat_stage(bank, s) < STAT_STAGE_MAX:
++			return false
++	return true
++
++
++func main_stats_maxed(bank: int) -> bool:
++	for s: int in 5:
++		if b_stat_stage(bank, s) < STAT_STAGE_MAX:
++			return false
++	return true
++
++
++func is_max_hp(bank: int) -> bool:
++	return b_hp(bank) >= b_max_hp(bank)
++
++
++func actual_species_weight(_species: int, _ability: int, _item_effect: int, _bank: int, _check: bool) -> int:
++	return 0 # no weight data
++
++
++func pokemon_on_side_speed_average(bank: int) -> int:
++	var total: int = 0
++	var n: int = 0
++	for i: int in MAX_BATTLERS:
++		if is_alive(i) and side(i) == side(bank):
++			total += b_speed(i)
++			n += 1
++	@warning_ignore("integer_division")
++	return total / n if n > 0 else 0
++
++
++# ---------------- moveset / history
++func _moveset_any(bank: int, pred: Callable) -> bool:
++	for i: int in MAX_MOVES:
++		var m: MoveData = move_at(bank, i)
++		if m != null and pred.call(m):
++			return true
++	return false
++
++
++func physical_move_in_moveset(bank: int) -> bool:
++	return _moveset_any(bank, func(m: MoveData) -> bool: return move_split(m) == MoveSplit.PHYSICAL)
++
++
++func sound_move_in_moveset(bank: int) -> bool:
++	return _moveset_any(bank, func(m: MoveData) -> bool: return move_has_tag(m, &"sound"))
++
++
++func move_type_in_moveset(bank: int, type_name: StringName) -> bool:
++	var want: String = String(type_name).to_lower()
++	return _moveset_any(bank, func(m: MoveData) -> bool: return String(m.type) == want)
++
++
++func damaging_move_type_in_moveset(bank: int, type_name: StringName) -> bool:
++	var want: String = String(type_name).to_lower()
++	return _moveset_any(bank, func(m: MoveData) -> bool: return String(m.type) == want and not is_status_move(m))
++
++
++func magic_coatable_moves_in_moveset(bank: int) -> bool:
++	return _moveset_any(bank, func(m: MoveData) -> bool: return move_has_tag(m, &"magic_coatable"))
++
++
++func has_snatchable_move(bank: int) -> bool:
++	return _moveset_any(bank, func(m: MoveData) -> bool: return move_has_tag(m, &"snatchable"))
++
++
++func has_protection_move_in_moveset(bank: int, _kind: int) -> bool:
++	return moveset_has_effect(MoveEffect.PROTECT, bank)
++
++
++func hazard_clearing_move_in_moveset_that_affects(bank: int, _target: int) -> bool:
++	return moveset_has_effect(MoveEffect.RAPID_SPIN, bank)
++
++
++func move_in_moveset_with_accuracy_less_than(bank: int, _def: int, acc: int, ignore_status: bool) -> bool:
++	return _moveset_any(bank, func(m: MoveData) -> bool:
++		return m.accuracy != 0 and m.accuracy < acc and not (ignore_status and is_status_move(m)))
++
++
++func last_used_move(bank: int) -> MoveData:
++	return last_used_moves[bank]
++
++
++func last_printed_move(bank: int) -> MoveData:
++	return last_used_moves[bank]
++
++
++func last_taken_move_from(_bank: int, from: int) -> MoveData:
++	return last_used_moves[from]
++
++
++func last_used_type_none(bank: int) -> bool:
++	return last_used_moves[bank] == null
++
++
++func previous_move_prediction(atk: int, def: int) -> MoveData:
++	return previous_move_predictions[_i2(atk, def)]
++
++
++func has_used_move_with_effect(bank: int, effect: int) -> bool:
++	for i: int in MAX_MOVES:
++		var m: MoveData = move_at(bank, i)
++		if m != null and move_effect(m) == effect and has_used_move(bank, move_key(m)):
++			return true
++	return false
++
++
++func effect_or_hit(move: MoveData) -> int:
++	return move_effect(move) if move != null else MoveEffect.HIT
++
++
++func is_first_turn(bank: int) -> bool:
++	return last_used_moves[bank] == null
++
++
++func protect_uses(_bank: int) -> int:
++	return 0
++
++
++func choiced_move(_bank: int) -> MoveData:
++	return null
++
++
++# ---------------- secondary damage
++func poison_damage(bank: int, _check: bool) -> int:
++	@warning_ignore("integer_division")
++	return maxi(1, b_max_hp(bank) / 8) if (b_status1(bank) & STATUS1_PSN_ANY) != 0 else 0
++
++
++func leech_seed_damage(bank: int) -> int:
++	@warning_ignore("integer_division")
++	return maxi(1, b_max_hp(bank) / 8) if (b_status3(bank) & STATUS3_LEECHSEED) != 0 else 0
++
++
++func nightmare_damage(bank: int) -> int:
++	@warning_ignore("integer_division")
++	return b_max_hp(bank) / 4 if (b_status2(bank) & STATUS2_NIGHTMARE) != 0 else 0
++
++
++func curse_damage(bank: int) -> int:
++	@warning_ignore("integer_division")
++	return b_max_hp(bank) / 4 if (b_status2(bank) & STATUS2_CURSED) != 0 else 0
++
++
++func trap_damage(bank: int) -> int:
++	@warning_ignore("integer_division")
++	return b_max_hp(bank) / 8 if (b_status2(bank) & STATUS2_WRAPPED) != 0 else 0
++
++
++func is_taking_secondary_damage(bank: int, _include_weather: bool = false) -> bool:
++	return (b_status1(bank) & (STATUS1_PSN_ANY | STATUS1_BURN)) != 0 \
++			or leech_seed_damage(bank) + curse_damage(bank) + nightmare_damage(bank) + trap_damage(bank) > 0
++
++
++func will_faint_from_secondary_damage(bank: int) -> bool:
++	@warning_ignore("integer_division")
++	var chip: int = maxi(1, b_max_hp(bank) / 8)
++	return is_taking_secondary_damage(bank) and b_hp(bank) <= chip
++
++
++func will_faint_from_weather_soon(_bank: int) -> bool:
++	return false
++
++
++# ---------------- side / field
++func bank_side_has_mist(bank: int) -> bool:
++	return (side_status(side(bank)) & SIDE_MIST) != 0
++
++
++func bank_side_has_safeguard(bank: int) -> bool:
++	return (side_status(side(bank)) & SIDE_SAFEGUARD) != 0
++
++
++func bank_has_tailwind(bank: int) -> bool:
++	return (side_status(side(bank)) & SIDE_TAILWIND) != 0
++
++
++func side_timer(name: StringName, side_idx: int) -> int:
++	var v: Variant = get(name)
++	return v[side_idx] if v is Array else 0
++
++
++func bank_on_field_has_evaporate() -> bool:
++	return false
++
++
++func is_in_air(bank: int) -> bool:
++	return (b_status3(bank) & STATUS3_ON_AIR) != 0
++
++
++func is_floating_with_magnetism(bank: int) -> bool:
++	return magnet_rise_timer[bank] > 0
++
++
++func is_current_weather_partners_weather(_partner: int, _ability: int) -> bool:
++	return false
++
++
++# ---------------- items
++func is_type_z_crystal(_item: int, _type: StringName) -> bool:
++	return false
++
++
++func zmove_used(_bank: int) -> bool:
++	return false
++
++
++func is_mega_zmove_banned_battle() -> bool:
++	return false
++
++
++func is_z_move(_move: MoveData) -> bool:
++	return false
++
++
++func is_any_max_move(_move: MoveData) -> bool:
++	return false
++
++
++func item_quality_matches_move_type(_quality: int, _move: MoveData) -> bool:
++	return false
++
++
++func is_berry_item(_item: int) -> bool:
++	return false
++
++
++func has_consumed_berry(_bank: int) -> bool:
++	return false
++
++
++func has_consumed_item(_bank: int) -> bool:
++	return false
++
++
++func can_belch(_bank: int) -> bool:
++	return false
++
++
++func can_fling(_item: int, _species: int, _ability: int, _bank: int) -> bool:
++	return false
++
++
++func fling_effect(_item: int) -> int:
++	return MoveEffect.NONE
++
++
++func can_knock_off_item(bank: int) -> bool:
++	return b_item(bank) != ITEM_NONE
++
++
++func can_swap_items(atk: int, def: int) -> bool:
++	return b_item(atk) != ITEM_NONE or b_item(def) != ITEM_NONE
++
++
++func can_transfer_item(_species: int, item: int) -> bool:
++	return item != ITEM_NONE
++
++
++func will_poltergeist_fail(item: int, _ability: int) -> bool:
++	return item == ITEM_NONE
++
++
++# ---------------- move-specific predicates
++func can_knock_out_without_move(move: MoveData, atk: int, def: int, require_faster: bool) -> bool:
++	for i: int in MAX_MOVES:
++		var m: MoveData = move_at(atk, i)
++		if m != null and m != move and move_knocks_out_x_hits(m, atk, def, 1) \
++				and (not require_faster or move_would_hit_first(m, atk, def)):
++			return true
++	return false
++
++
++func can_rest(bank: int) -> bool:
++	var ab: int = actual_ability(bank)
++	return ab != Ability.INSOMNIA and ab != Ability.VITAL_SPIRIT
++
++
++func can_last_move_not_be_encored(bank: int) -> bool:
++	return last_used_moves[bank] == null
++
++
++func can_use_last_resort(bank: int) -> bool:
++	for i: int in MAX_MOVES:
++		var m: MoveData = move_at(bank, i)
++		if m != null and move_key(m) != &"last_resort" and not has_used_move(bank, move_key(m)):
++			return false
++	return true
++
++
++func is_sucker_punch_okay_to_use_this_round(_move: MoveData, atk: int, _def: int) -> bool:
++	return sucker_punch_okay[atk]
++
++
++func bypasses_screens(ability: int) -> bool:
++	return ability == Ability.INFILTRATOR
++
++
++func check_contact(move: MoveData, _atk: int, _def: int) -> bool:
++	return move_has_tag(move, &"contact")
++
++
++func is_trapped_by_no_retreat(_bank: int) -> bool:
++	return false
++
++
++func is_laser_focused(_bank: int) -> bool:
++	return false
++
++
++func is_taunted(_bank: int) -> bool:
++	return false
++
++
++func is_switching_out(_bank: int) -> bool:
++	return false
++
++
++func is_shadow_shield_battle() -> bool:
++	return false
++
++
++func is_affected_by_shadow_shield_battle(_bank: int) -> bool:
++	return false
++
++
++func get_nature_power_move() -> MoveData:
++	return null
++
++
++func get_camouflage_type() -> StringName:
++	return &"normal"
++
++
++func species_has_tag(species: int, tag: StringName) -> bool:
++	return species_is(species, tag)
++
++
++func should_court_change(_atk: int, _def: int) -> bool:
++	return false
++
++
++func should_jungle_healing_fail(bank: int) -> bool:
++	return is_max_hp(bank) and b_status1(bank) == 0
++
++
++func should_lunar_blessing_fail(bank: int) -> bool:
++	return should_jungle_healing_fail(bank)
++
++
++func recalc_strongest_move_ignoring(atk: int, def: int, ignore_move: MoveData) -> void:
++	_strongest[_i2(atk, def)] = calc_strongest_move(atk, def, false, ignore_move)
++	_strongest_cached[_i2(atk, def)] = 1
+diff --git a/scripts/battle/battle_engine.gd b/scripts/battle/battle_engine.gd
+index 4177a02..5496a69 100644
+--- a/scripts/battle/battle_engine.gd
++++ b/scripts/battle/battle_engine.gd
+@@ -21,6 +21,7 @@ func setup_6v6(player_team: Array[Battler], enemy_team: Array[Battler], ai_flags
+ 	ctx.difficulty = AIFlags.Difficulty.EXPERT
+ 	ctx.trainer_ai_flags = ai_flags
+ 	ctx.battlers = [parties[0][0], parties[1][0], null, null]
++	ctx.parties = parties
+ 
+ 	ai = CFRUAI.new(ctx)
+ 	_emit("6v6 Battle Started: %s vs %s!" % [parties[0][0].species_name, parties[1][0].species_name])
+@@ -93,7 +94,7 @@ func _use_move(atk_bank: int, def_bank: int, move: MoveData) -> void:
+ 	var slot: int = ctx.find_move_slot(move, atk_bank)
+ 	if slot < BattleContext.MAX_MOVES and atk.pp[slot] > 0:
+ 		atk.pp[slot] -= 1
+-	ctx.global_last_used_move = move
++	ctx.record_used_move(atk_bank, move)
+ 
+ 	if move.category == BattleContext.MoveSplit.STATUS:
+ 		_emit("%s used %s!" % [atk.species_name, move.move_name])
+@@ -151,6 +152,9 @@ func _switch_mon(bank: int, new_party_idx: int) -> void:
+ 	next_mon.stat_stages = [6, 6, 6, 6, 6, 6, 6]
+ 	active_party_idx[bank] = new_party_idx
+ 	ctx.battlers[bank] = next_mon
++	ctx.last_used_moves[bank] = null
++	ctx.last_resulting_moves[bank] = null
++	ctx.used_move_keys[bank] = {}
+ 	ctx.clear_cached_ai_data()
+ 	_emit("Side %d sent out %s!" % [bank, next_mon.species_name])
+ 
+@@ -176,7 +180,7 @@ func _apply_end_of_turn_effects() -> void:
+ 
+ func _handle_faint_replacements() -> void:
+ 	for bank: int in [0, 1]:
+-		if not ctx.is_alive(bank) and _has_alive_reserve(bank):
++		while not ctx.is_alive(bank) and _has_alive_reserve(bank):
+ 			var pick: int = ai.pick_replacement_after_faint(bank)
+ 			if pick < 0 or parties[bank][pick].hp <= 0:
+ 				pick = _first_alive_reserve(bank)
+diff --git a/scripts/battle/battle_sandbox.gd b/scripts/battle/battle_sandbox.gd
+index 52ba9b5..8bdbfed 100644
+--- a/scripts/battle/battle_sandbox.gd
++++ b/scripts/battle/battle_sandbox.gd
+@@ -89,7 +89,7 @@ func _ready() -> void:
+ 	engine.setup_6v6(player_team, boss_team, boss_flags)
+ 
+ 	# Run up to 60 turns automatically in the Output log
+-	var max_turns: int = 60
++	var max_turns: int = 500
+ 	while max_turns > 0 and engine.run_next_turn():
+ 		max_turns -= 1
+ 

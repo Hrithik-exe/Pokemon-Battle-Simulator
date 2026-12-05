@@ -4,6 +4,10 @@ extends Control
 
 const TEAM_SIZE := 6
 const MAX_TURNS := 500
+const DEFAULT_TEAMS := [
+	["Garchomp", "Rotom-Wash", "Scizor", "Gengar", "Tyranitar", "Clefable"],
+	["Ferrothorn", "Starmie", "Volcarona", "Dragonite", "Lucario", "Alakazam"],
+]
 const TEAM_NAMES: Array[String] = ["Team A", "Team B"]
 const TYPE_COLORS := {
 	&"normal": Color("8a8a6a"), &"fire": Color("d9602b"), &"water": Color("3f74d6"), &"electric": Color("b8920f"),
@@ -14,7 +18,11 @@ const TYPE_COLORS := {
 }
 
 var engine: BattleEngine
-var picks: Array = [[], []] # OptionButtons per team
+var picks: Array = [[], []] # slot Buttons per team; each button's text is the Pokemon name
+var picker: PopupPanel
+var search: LineEdit
+var results: ItemList
+var editing: Button
 var teams: Array = [[], []] # species names of the current battle
 var queue: Array = [] # {text, snap}
 var battle_done := false
@@ -37,6 +45,7 @@ func _ready() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	select_screen = _build_select_screen()
+	_build_picker()
 	battle_screen = _build_battle_screen()
 	battle_screen.get_parent().hide()
 	timer = Timer.new()
@@ -60,29 +69,86 @@ func _build_select_screen() -> Control:
 		columns.add_child(col)
 		col.add_child(_label(TEAM_NAMES[side], 20))
 		for slot in TEAM_SIZE:
-			var option := OptionButton.new()
-			for mon_name in BattleRoster.NAMES:
-				option.add_item(mon_name)
-			option.select(side * TEAM_SIZE + slot)
-			col.add_child(option)
-			picks[side].append(option)
+			var button := _button(BattleRoster.names()[0], func() -> void: pass)
+			button.pressed.connect(_open_picker.bind(button))
+			_set_pick(button, DEFAULT_TEAMS[side][slot])
+			col.add_child(button)
+			picks[side].append(button)
 		col.add_child(_button("Randomize " + TEAM_NAMES[side], _randomize_team.bind(side)))
 
 	root.add_child(_button("Start Battle", _start_from_picks))
 	return root
 
 
+func _set_pick(button: Button, mon_name: String) -> void:
+	button.set_meta("mon", mon_name)
+	var types: Array = BattleRoster.entry(mon_name).types
+	button.text = "%s   (%s)" % [mon_name, " / ".join(types.map(func(t: String) -> String: return t.capitalize()))]
+
+
 func _randomize_team(side: int) -> void:
-	var pool := range(BattleRoster.NAMES.size())
+	var pool: Array = BattleRoster.names()
 	pool.shuffle()
 	for slot in TEAM_SIZE:
-		picks[side][slot].select(pool[slot])
+		_set_pick(picks[side][slot], pool[slot])
 
 
 func _start_from_picks() -> void:
 	for side in 2:
-		teams[side] = picks[side].map(func(o: OptionButton) -> String: return BattleRoster.NAMES[o.selected])
+		teams[side] = picks[side].map(func(b: Button) -> String: return b.get_meta("mon"))
 	_start_battle()
+
+
+# ---------------------------------------------------------------- searchable picker
+func _build_picker() -> void:
+	picker = PopupPanel.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("272b37")
+	style.border_color = Color("4a6fa5")
+	style.set_border_width_all(2)
+	style.set_content_margin_all(10)
+	picker.add_theme_stylebox_override("panel", style)
+	var box := VBoxContainer.new()
+	picker.add_child(box)
+	search = LineEdit.new()
+	search.placeholder_text = "Search by name, type or Pokedex number"
+	search.text_changed.connect(_filter)
+	search.text_submitted.connect(func(_t: String) -> void:
+		if results.item_count > 0:
+			_choose(0))
+	box.add_child(search)
+	results = ItemList.new()
+	results.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	results.item_clicked.connect(func(i: int, _pos: Vector2, mouse: int) -> void:
+		if mouse == MOUSE_BUTTON_LEFT:
+			_choose(i))
+	results.item_activated.connect(_choose)
+	box.add_child(results)
+	add_child(picker)
+
+
+func _open_picker(button: Button) -> void:
+	editing = button
+	search.clear()
+	_filter("")
+	picker.popup_centered(Vector2i(460, 520))
+	search.grab_focus()
+
+
+func _filter(query: String) -> void:
+	var q := query.strip_edges().to_lower()
+	results.clear()
+	for mon_name: String in BattleRoster.names():
+		var e: Dictionary = BattleRoster.entry(mon_name)
+		var number := str(int(e.num))
+		if q == "" or mon_name.to_lower().contains(q) or q in e.types or q == number:
+			var i := results.add_item("#%s  %s" % [number.pad_zeros(4), mon_name])
+			results.set_item_metadata(i, mon_name)
+
+
+func _choose(index: int) -> void:
+	_set_pick(editing, results.get_item_metadata(index))
+	picker.hide()
 
 
 # ---------------------------------------------------------------- battle view
