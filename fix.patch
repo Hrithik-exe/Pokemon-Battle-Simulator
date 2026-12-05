@@ -4434,6 +4434,24 @@ index 0000000..1c8236e
 + }
 +}
 \ No newline at end of file
+diff --git a/scenes/team_builder.tscn b/scenes/team_builder.tscn
+new file mode 100644
+index 0000000..b5adee4
+--- /dev/null
++++ b/scenes/team_builder.tscn
+@@ -0,0 +1,12 @@
++[gd_scene load_steps=2 format=3]
++
++[ext_resource type="Script" path="res://scripts/ui/team_builder.gd" id="1_tb"]
++
++[node name="TeamBuilder" type="Control"]
++layout_mode = 3
++anchors_preset = 15
++anchor_right = 1.0
++anchor_bottom = 1.0
++grow_horizontal = 2
++grow_vertical = 2
++script = ExtResource("1_tb")
 diff --git a/scripts/battle/ai_advanced.gd b/scripts/battle/ai_advanced.gd
 index 3cfd5e5..dc484bb 100644
 --- a/scripts/battle/ai_advanced.gd
@@ -5157,10 +5175,10 @@ index 75d506d..fe7731c 100644
 +	speed = mega_stats[5]
 diff --git a/scripts/battle/mega_data.gd b/scripts/battle/mega_data.gd
 new file mode 100644
-index 0000000..6d8baaa
+index 0000000..78d7e2d
 --- /dev/null
 +++ b/scripts/battle/mega_data.gd
-@@ -0,0 +1,135 @@
+@@ -0,0 +1,173 @@
 +class_name MegaData
 +extends RefCounted
 +## Loads data/megas.json + data/moves.json (generated from Skeli789/Complete-Fire-Red-Upgrade:
@@ -5199,6 +5217,44 @@ index 0000000..6d8baaa
 +	var out: Array[String] = []
 +	for e: Dictionary in _megas:
 +		out.append(String(e["id"]))
++	return out
++
++
++static func move_keys() -> Array[String]:
++	ensure_loaded()
++	var out: Array[String] = []
++	for k: Variant in _moves.keys():
++		out.append(String(k))
++	out.sort_custom(func(a: String, b: String) -> bool: return String((_moves[a] as Dictionary)["name"]) < String((_moves[b] as Dictionary)["name"]))
++	return out
++
++
++static func move_label(key: String) -> String:
++	var d: Dictionary = _moves.get(key, {})
++	if d.is_empty():
++		return key
++	var cat: String = ["Phys", "Spec", "Status"][int(d["category"])]
++	var pw: String = "" if int(d["power"]) <= 1 else ", %d" % int(d["power"])
++	return "%s (%s %s%s)" % [d["name"], String(d["type"]).capitalize(), cat, pw]
++
++
++static func species_list() -> Array[String]:
++	ensure_loaded()
++	var out: Array[String] = []
++	for e: Dictionary in _megas:
++		if not out.has(String(e["species"])):
++			out.append(String(e["species"]))
++	out.sort()
++	return out
++
++
++## Entry ids (one per Mega Stone) for a species, e.g. Charizard -> [charizard_mega_x, charizard_mega_y].
++static func ids_for_species(species: String) -> Array[String]:
++	ensure_loaded()
++	var out: Array[String] = []
++	for e: Dictionary in _megas:
++		if String(e["species"]) == species:
++			out.append(String(e["id"]))
 +	return out
 +
 +
@@ -5296,3 +5352,394 @@ index 0000000..6d8baaa
 +		b.mega_stats.append(int(v))
 +	b.mega_stone_item = b.held_item
 +	return b
+diff --git a/scripts/ui/team_builder.gd b/scripts/ui/team_builder.gd
+new file mode 100644
+index 0000000..f702a29
+--- /dev/null
++++ b/scripts/ui/team_builder.gd
+@@ -0,0 +1,385 @@
++class_name TeamBuilder
++extends Control
++## Team builder + battle viewer. Pick species, item (Mega Stone or none), ability and 4 moves for
++## both teams. A mon holding its Mega Stone is forced to Mega Evolve (BattleEngine does it on its first turn).
++
++const DEFAULT_TEAMS: Array = [
++	["garchomp_mega", "gengar_mega", "scizor_mega", "tyranitar_mega", "gardevoir_mega", "blastoise_mega"],
++	["lucario_mega", "alakazam_mega", "salamence_mega", "metagross_mega", "charizard_mega_y", "gyarados_mega"],
++]
++const SIDE_NAMES: Array[String] = ["Player Team", "Opponent Team"]
++
++var teams: Array = [[], []] # [side][slot] -> {id: String, item: bool, ability: String, moves: Array[String]}
++var side: int = 0
++var slot: int = 0
++var _loading: bool = false
++
++var engine: BattleEngine
++var _auto_running: bool = false
++
++var _side_tabs: TabBar
++var _slot_list: ItemList
++var _species_opt: OptionButton
++var _item_opt: OptionButton
++var _ability_opt: OptionButton
++var _move_opts: Array[OptionButton] = []
++var _info: Label
++var _builder_box: Control
++var _battle_box: Control
++var _log: RichTextLabel
++var _next_btn: Button
++var _auto_btn: Button
++var _status: Label
++
++var _species: Array[String] = []
++var _move_keys: Array[String] = []
++var _ability_names: Array[String] = []
++
++
++func _ready() -> void:
++	set_anchors_preset(Control.PRESET_FULL_RECT)
++	_species = MegaData.species_list()
++	_move_keys = MegaData.move_keys()
++	for k: String in BattleContext.Ability.keys():
++		if k != "NONE":
++			_ability_names.append(k)
++	for sd: int in range(2):
++		for i: int in range(6):
++			teams[sd].append(_slot_from_id(DEFAULT_TEAMS[sd][i]))
++	_build_ui()
++	_refresh_slot_list()
++	_load_editor()
++
++
++# ---------------------------------------------------------------- data helpers
++func _slot_from_id(id: String) -> Dictionary:
++	var e: Dictionary = MegaData.entry(id)
++	var mv: Array[String] = []
++	for k: Variant in e["moves"]:
++		mv.append(String(k))
++	return {"id": id, "item": true, "ability": String(e["ability"]), "moves": mv}
++
++
++func _slot_for_species(species: String, keep_item: bool) -> Dictionary:
++	var ids: Array[String] = MegaData.ids_for_species(species)
++	var d: Dictionary = _slot_from_id(ids[0])
++	d["item"] = keep_item
++	return d
++
++
++func _pretty(k: String) -> String:
++	return k.replace("_", " ").capitalize()
++
++
++func build_battler(d: Dictionary) -> Battler:
++	var b: Battler = MegaData.build(String(d["id"]))
++	b.ability = MegaData.ability_id(String(d["ability"]))
++	var mv: Array[MoveData] = []
++	var pps: Array[int] = []
++	for k: Variant in d["moves"]:
++		var m: MoveData = MegaData.make_move(String(k))
++		mv.append(m)
++		pps.append(m.max_pp)
++	b.moves = mv
++	b.pp = pps
++	if not bool(d["item"]):
++		b.held_item = BattleContext.ITEM_NONE
++		b.item_effect = 0
++	return b
++
++
++func build_team(sd: int) -> Array[Battler]:
++	var out: Array[Battler] = []
++	for d: Dictionary in teams[sd]:
++		out.append(build_battler(d))
++	return out
++
++
++# ---------------------------------------------------------------- UI construction
++func _build_ui() -> void:
++	var margin := MarginContainer.new()
++	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
++	for m: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
++		margin.add_theme_constant_override(m, 12)
++	add_child(margin)
++	var root := VBoxContainer.new()
++	root.add_theme_constant_override("separation", 8)
++	margin.add_child(root)
++
++	var title := Label.new()
++	title.text = "Team Builder - Mega stones force Mega Evolution on the first turn"
++	title.add_theme_font_size_override("font_size", 20)
++	root.add_child(title)
++
++	_builder_box = VBoxContainer.new()
++	_builder_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	root.add_child(_builder_box)
++	_battle_box = VBoxContainer.new()
++	_battle_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	_battle_box.visible = false
++	root.add_child(_battle_box)
++
++	# ---- builder
++	_side_tabs = TabBar.new()
++	for n: String in SIDE_NAMES:
++		_side_tabs.add_tab(n)
++	_side_tabs.tab_changed.connect(_on_side_changed)
++	_builder_box.add_child(_side_tabs)
++
++	var body := HBoxContainer.new()
++	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	body.add_theme_constant_override("separation", 12)
++	_builder_box.add_child(body)
++
++	_slot_list = ItemList.new()
++	_slot_list.custom_minimum_size = Vector2(280, 0)
++	_slot_list.item_selected.connect(_on_slot_selected)
++	body.add_child(_slot_list)
++
++	var scroll := ScrollContainer.new()
++	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	body.add_child(scroll)
++	var grid := GridContainer.new()
++	grid.columns = 2
++	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	grid.add_theme_constant_override("h_separation", 10)
++	grid.add_theme_constant_override("v_separation", 6)
++	scroll.add_child(grid)
++
++	_species_opt = _add_row(grid, "Pokemon")
++	for s: String in _species:
++		_species_opt.add_item(s)
++	_species_opt.item_selected.connect(_on_species_selected)
++
++	_item_opt = _add_row(grid, "Item")
++	_item_opt.item_selected.connect(_on_item_selected)
++
++	_ability_opt = _add_row(grid, "Ability")
++	for a: String in _ability_names:
++		_ability_opt.add_item(_pretty(a))
++	_ability_opt.item_selected.connect(_on_ability_selected)
++
++	for i: int in range(4):
++		var o: OptionButton = _add_row(grid, "Move %d" % (i + 1))
++		for k: String in _move_keys:
++			o.add_item(MegaData.move_label(k))
++		o.item_selected.connect(_on_move_selected.bind(i))
++		_move_opts.append(o)
++
++	_info = Label.new()
++	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++	_info.custom_minimum_size = Vector2(0, 90)
++	grid.add_child(Control.new())
++	grid.add_child(_info)
++
++	var buttons := HBoxContainer.new()
++	buttons.add_theme_constant_override("separation", 8)
++	_builder_box.add_child(buttons)
++	var reset_btn := Button.new()
++	reset_btn.text = "Reset team"
++	reset_btn.pressed.connect(_on_reset_team)
++	buttons.add_child(reset_btn)
++	var start_btn := Button.new()
++	start_btn.text = "Start Battle"
++	start_btn.pressed.connect(start_battle)
++	buttons.add_child(start_btn)
++
++	# ---- battle view
++	_log = RichTextLabel.new()
++	_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	_log.scroll_following = true
++	_log.bbcode_enabled = false
++	_battle_box.add_child(_log)
++	_status = Label.new()
++	_battle_box.add_child(_status)
++	var bb := HBoxContainer.new()
++	bb.add_theme_constant_override("separation", 8)
++	_battle_box.add_child(bb)
++	_next_btn = Button.new()
++	_next_btn.text = "Next Turn"
++	_next_btn.pressed.connect(_on_next_turn)
++	bb.add_child(_next_btn)
++	_auto_btn = Button.new()
++	_auto_btn.text = "Auto Run"
++	_auto_btn.pressed.connect(_on_auto_run)
++	bb.add_child(_auto_btn)
++	var back := Button.new()
++	back.text = "Back to Builder"
++	back.pressed.connect(_on_back)
++	bb.add_child(back)
++
++
++func _add_row(grid: GridContainer, label: String) -> OptionButton:
++	var l := Label.new()
++	l.text = label
++	grid.add_child(l)
++	var o := OptionButton.new()
++	o.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	o.fit_to_longest_item = false
++	grid.add_child(o)
++	return o
++
++
++# ---------------------------------------------------------------- editor state
++func _refresh_slot_list() -> void:
++	var keep: int = slot
++	_slot_list.clear()
++	for i: int in range(6):
++		var d: Dictionary = teams[side][i]
++		var e: Dictionary = MegaData.entry(String(d["id"]))
++		var tag: String = "  [MEGA: %s]" % e["mega_name"] if bool(d["item"]) else ""
++		_slot_list.add_item("%d. %s%s" % [i + 1, e["species"], tag])
++	_slot_list.select(keep)
++
++
++func _load_editor() -> void:
++	_loading = true
++	var d: Dictionary = teams[side][slot]
++	var e: Dictionary = MegaData.entry(String(d["id"]))
++	_species_opt.select(_species.find(String(e["species"])))
++
++	_item_opt.clear()
++	_item_opt.add_item("(none)")
++	var ids: Array[String] = MegaData.ids_for_species(String(e["species"]))
++	for id: String in ids:
++		_item_opt.add_item(String(MegaData.entry(id)["stone"]))
++	var sel: int = 0
++	if bool(d["item"]):
++		sel = 1 + ids.find(String(d["id"]))
++	_item_opt.select(sel)
++
++	_ability_opt.select(_ability_names.find(String(d["ability"])))
++	for i: int in range(4):
++		_move_opts[i].select(_move_keys.find(String(d["moves"][i])))
++	_update_info()
++	_loading = false
++
++
++func _update_info() -> void:
++	var d: Dictionary = teams[side][slot]
++	var e: Dictionary = MegaData.entry(String(d["id"]))
++	if bool(d["item"]):
++		var ms: Array = e["mega_stats"]
++		_info.text = "Holding %s: will Mega Evolve into %s on turn 1 (forced).\nMega ability: %s | Types: %s\nMega stats HP/Atk/Def/SpA/SpD/Spe: %d/%d/%d/%d/%d/%d" % [
++			e["stone"], e["mega_name"], _pretty(String(e["mega_ability"])), "/".join(e["mega_types"]),
++			ms[0], ms[1], ms[2], ms[3], ms[4], ms[5]]
++	else:
++		_info.text = "No Mega Stone held: this Pokemon will not Mega Evolve."
++
++
++func _on_side_changed(tab: int) -> void:
++	side = tab
++	slot = 0
++	_refresh_slot_list()
++	_load_editor()
++
++
++func _on_slot_selected(idx: int) -> void:
++	slot = idx
++	_load_editor()
++
++
++func _on_species_selected(idx: int) -> void:
++	if _loading:
++		return
++	teams[side][slot] = _slot_for_species(_species[idx], true)
++	_refresh_slot_list()
++	_load_editor()
++
++
++func _on_item_selected(idx: int) -> void:
++	if _loading:
++		return
++	var d: Dictionary = teams[side][slot]
++	var e: Dictionary = MegaData.entry(String(d["id"]))
++	var ids: Array[String] = MegaData.ids_for_species(String(e["species"]))
++	if idx == 0:
++		d["item"] = false
++	else:
++		d["item"] = true
++		if String(d["id"]) != ids[idx - 1]:
++			d["id"] = ids[idx - 1] # X/Y stone: keeps custom ability and moves
++	_refresh_slot_list()
++	_update_info()
++
++
++func _on_ability_selected(idx: int) -> void:
++	if _loading:
++		return
++	teams[side][slot]["ability"] = _ability_names[idx]
++
++
++func _on_move_selected(idx: int, move_slot: int) -> void:
++	if _loading:
++		return
++	teams[side][slot]["moves"][move_slot] = _move_keys[idx]
++
++
++func _on_reset_team() -> void:
++	for i: int in range(6):
++		teams[side][i] = _slot_from_id(DEFAULT_TEAMS[side][i])
++	_refresh_slot_list()
++	_load_editor()
++
++
++# ---------------------------------------------------------------- battle
++func start_battle() -> void:
++	_log.clear()
++	engine = BattleEngine.new()
++	engine.log_message.connect(_on_log)
++	var flags: int = AIFlags.CHECK_BAD_MOVE | AIFlags.SEMI_SMART | AIFlags.CHECK_GOOD_MOVE
++	engine.setup_6v6(build_team(0), build_team(1), flags)
++	_builder_box.visible = false
++	_battle_box.visible = true
++	_next_btn.disabled = false
++	_auto_btn.disabled = false
++	_update_status()
++
++
++func _on_log(text: String) -> void:
++	_log.append_text(text + "\n")
++
++
++func _update_status() -> void:
++	if engine == null:
++		return
++	var a: Battler = engine.ctx.battlers[0]
++	var b: Battler = engine.ctx.battlers[1]
++	_status.text = "Turn %d | %s %d/%d HP  vs  %s %d/%d HP" % [
++		engine.turn, a.species_name, a.hp, a.max_hp, b.species_name, b.hp, b.max_hp]
++
++
++func _on_next_turn() -> void:
++	step_turn()
++
++
++func step_turn() -> bool:
++	if engine == null:
++		return false
++	var ongoing: bool = engine.run_next_turn()
++	_update_status()
++	if not ongoing:
++		_next_btn.disabled = true
++		_auto_btn.disabled = true
++		_auto_running = false
++	return ongoing
++
++
++func _on_auto_run() -> void:
++	if _auto_running:
++		_auto_running = false
++		return
++	_auto_running = true
++	_auto_btn.text = "Pause"
++	var guard: int = 200
++	while _auto_running and guard > 0 and step_turn():
++		guard -= 1
++		await get_tree().create_timer(0.25).timeout
++	_auto_running = false
++	_auto_btn.text = "Auto Run"
++
++
++func _on_back() -> void:
++	_auto_running = false
++	_battle_box.visible = false
++	_builder_box.visible = true
