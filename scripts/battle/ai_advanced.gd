@@ -61,7 +61,7 @@ const DONT_PIVOT: StringName = &"DONT_PIVOT"
 enum ProtectQuery { DONT_PROTECT, USE_PROTECT, USE_STATUS_THEN_PROTECT, PROTECT_FROM_FOES, PROTECT_FROM_ALLIES }
 
 ## gDoublesDamageViabilityMapping[class - CLASS_DOUBLES_ALL_OUT_ATTACKER][doubles KO score 0..12]
-const DOUBLES_DAMAGE_MAPPING: Array[PackedInt32Array] = [
+static var DOUBLES_DAMAGE_MAPPING: Array[PackedInt32Array] = [
 	PackedInt32Array([0, 9, 9, 9, 9, 10, 11, 11, 13, 14, 16, 17, 19]), # all-out
 	PackedInt32Array([0, 4, 4, 4, 4, 9, 11, 11, 12, 13, 15, 16, 19]), # setup attacker
 	PackedInt32Array([0, 3, 3, 3, 3, 9, 10, 10, 11, 14, 15, 16, 18]), # trick room attacker

@@ -27,6 +27,11 @@ var status1: int = 0
 var status2: int = 0
 var status3: int = 0
 var is_mega: bool = false
+var mega_form_name: String = ""
+var mega_types: Array[StringName] = []
+var mega_ability: int = BattleContext.Ability.NONE
+var mega_stats: Array[int] = [] # [hp, atk, def, spa, spd, spe] of the Mega form
+var mega_stone_item: int = 0
 var is_dynamaxed: bool = false
 var is_semi_invulnerable: bool = false
 var must_recharge: bool = false
@@ -43,3 +48,21 @@ func effective_speed() -> int:
 
 func is_asleep() -> bool:
 	return (status1 & BattleContext.STATUS1_SLEEP) != 0
+
+
+func can_mega_evolve() -> bool:
+	return not is_mega and mega_stone_item != 0 and held_item == mega_stone_item and mega_stats.size() == 6
+
+
+func mega_evolve() -> void:
+	if not can_mega_evolve():
+		return
+	is_mega = true
+	species_name = mega_form_name
+	types = mega_types.duplicate()
+	ability = mega_ability
+	attack = mega_stats[1]
+	defense = mega_stats[2]
+	sp_attack = mega_stats[3]
+	sp_defense = mega_stats[4]
+	speed = mega_stats[5]

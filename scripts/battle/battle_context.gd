@@ -492,6 +492,470 @@ func _init() -> void:
 	reset_all_caches()
 
 
+# ---------------------------------------------------------------- AI HOOK DISPATCH + PARTY BINDINGS
+## name:StringName -> Callable. Unregistered queries return neutral defaults.
+var ai_hooks: Dictionary = {}
+var parties: Array[Array] = [[], []] # per side (bank & BIT_SIDE)
+var fighting_style_cache: Array[int] = [0xFF, 0xFF, 0xFF, 0xFF]
+
+
+func _hook(name: StringName, args: Array) -> Variant:
+	var c: Variant = ai_hooks.get(name)
+	if c is Callable and (c as Callable).is_valid():
+		return (c as Callable).callv(args)
+	return null
+
+
+func q(name: StringName, args: Array = []) -> Variant:
+	return _hook(name, args)
+
+
+func qb(name: StringName, args: Array = []) -> bool:
+	var r: Variant = _hook(name, args)
+	return r != null and bool(r)
+
+
+func qi(name: StringName, args: Array = []) -> int:
+	var r: Variant = _hook(name, args)
+	return int(r) if r != null else 0
+
+
+func qn(name: StringName, args: Array = []) -> StringName:
+	var r: Variant = _hook(name, args)
+	if r != null:
+		return StringName(str(r))
+	return &"DONT_PIVOT" if name == &"should_pivot" else &""
+
+
+func qm(name: StringName, args: Array = []) -> MoveData:
+	var r: Variant = _hook(name, args)
+	return r as MoveData if r is MoveData else null
+
+
+func qv(name: StringName, v: int, args: Array = []) -> int:
+	var r: Variant = _hook(name, args)
+	return int(r) if r != null else v
+
+
+func qa(name: StringName, state: Object, args: Array = []) -> bool:
+	var c: Variant = ai_hooks.get(name)
+	if c is Callable and (c as Callable).is_valid():
+		var r: Variant = (c as Callable).callv([state] + args)
+		return r != null and bool(r)
+	return false
+
+
+func party_of(bank: int) -> Array:
+	return parties[bank & BIT_SIDE]
+
+
+func party_range(bank: int) -> Vector2i:
+	return Vector2i(0, parties[bank & BIT_SIDE].size())
+
+
+func b_status(bank: int) -> int:
+	return b_status1(bank)
+
+
+func side_timer(name: StringName, side_idx: int) -> int:
+	match name:
+		&"aurora_veil", &"AURORA_VEIL":
+			return aurora_veil_timer[side_idx]
+		&"lucky_chant", &"LUCKY_CHANT":
+			return lucky_chant_timer[side_idx]
+	return 0
+
+
+func can_stat_be_lowered(_stat: int, _target: int, _source: int, _target_ability: int) -> bool:
+	return true
+
+
+func recalc_strongest_move_ignoring(atk: int, def: int, _ignored: MoveData) -> void:
+	var k: int = _i2(atk, def)
+	if k < _strongest_cached.size():
+		_strongest_cached[k] = 0
+
+
+
+# ---------------------------------------------------------------- AI CALL STUBS (override via ai_hooks[name])
+func ability_on_field(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"ability_on_field", [a0])
+	return r != null and bool(r)
+
+func actual_ability(a0: Variant = null) -> int:
+	var r: Variant = _hook(&"actual_ability", [a0])
+	return int(r) if r != null else 0
+
+func actual_species_weight(a0: Variant = null, a1: Variant = null, a2: Variant = null, a3: Variant = null, a4: Variant = null) -> int:
+	var r: Variant = _hook(&"actual_species_weight", [a0, a1, a2, a3, a4])
+	return int(r) if r != null else 0
+
+func any_stat_is_raised(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"any_stat_is_raised", [a0])
+	return r != null and bool(r)
+
+func bank_has_tailwind(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"bank_has_tailwind", [a0])
+	return r != null and bool(r)
+
+func bank_on_field_has_evaporate() -> bool:
+	var r: Variant = _hook(&"bank_on_field_has_evaporate", [])
+	return r != null and bool(r)
+
+func bank_side_has_mist(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"bank_side_has_mist", [a0])
+	return r != null and bool(r)
+
+func bank_side_has_safeguard(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"bank_side_has_safeguard", [a0])
+	return r != null and bool(r)
+
+func battler_types(bank: int) -> Array[StringName]:
+	var out: Array[StringName] = [TYPE_BLANK, TYPE_BLANK, TYPE_BLANK]
+	if b_present(bank):
+		for i: int in range(mini(3, battlers[bank].types.size())):
+			var t: StringName = type_to_name(battlers[bank].types[i])
+			out[i] = t if t != &"" else TYPE_BLANK
+	return out
+
+func bypasses_screens(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"bypasses_screens", [a0])
+	return r != null and bool(r)
+
+func can_belch(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"can_belch", [a0])
+	return r != null and bool(r)
+
+func can_fling(a0: Variant = null, a1: Variant = null, a2: Variant = null, a3: Variant = null) -> bool:
+	var r: Variant = _hook(&"can_fling", [a0, a1, a2, a3])
+	return r != null and bool(r)
+
+func can_knock_off_item(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"can_knock_off_item", [a0])
+	return r != null and bool(r)
+
+func can_knock_out_without_move(a0: Variant = null, a1: Variant = null, a2: Variant = null, a3: Variant = null) -> bool:
+	var r: Variant = _hook(&"can_knock_out_without_move", [a0, a1, a2, a3])
+	return r != null and bool(r)
+
+func can_last_move_not_be_encored(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"can_last_move_not_be_encored", [a0])
+	return r != null and bool(r)
+
+func can_rest(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"can_rest", [a0])
+	return r != null and bool(r)
+
+func can_swap_items(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"can_swap_items", [a0, a1])
+	return r != null and bool(r)
+
+func can_transfer_item(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"can_transfer_item", [a0, a1])
+	return r != null and bool(r)
+
+func can_use_last_resort(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"can_use_last_resort", [a0])
+	return r != null and bool(r)
+
+func check_contact(a0: Variant = null, a1: Variant = null, a2: Variant = null) -> bool:
+	var r: Variant = _hook(&"check_contact", [a0, a1, a2])
+	return r != null and bool(r)
+
+func choiced_move(a0: Variant = null) -> MoveData:
+	var r: Variant = _hook(&"choiced_move", [a0])
+	return r as MoveData if r is MoveData else null
+
+func count_banks_negative_stat_stages(a0: Variant = null) -> int:
+	var r: Variant = _hook(&"count_banks_negative_stat_stages", [a0])
+	return int(r) if r != null else 0
+
+func count_banks_positive_stat_stages(a0: Variant = null) -> int:
+	var r: Variant = _hook(&"count_banks_positive_stat_stages", [a0])
+	return int(r) if r != null else 0
+
+func count_useful_boosts(a0: Variant = null) -> int:
+	var r: Variant = _hook(&"count_useful_boosts", [a0])
+	return int(r) if r != null else 0
+
+func count_useful_debuffs(a0: Variant = null) -> int:
+	var r: Variant = _hook(&"count_useful_debuffs", [a0])
+	return int(r) if r != null else 0
+
+func curse_damage(a0: Variant = null) -> int:
+	var r: Variant = _hook(&"curse_damage", [a0])
+	return int(r) if r != null else 0
+
+func damaging_move_type_in_moveset(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"damaging_move_type_in_moveset", [a0, a1])
+	return r != null and bool(r)
+
+func effect_or_hit(a0: Variant = null) -> int:
+	var r: Variant = _hook(&"effect_or_hit", [a0])
+	return int(r) if r != null else 0
+
+func fling_effect(a0: Variant = null) -> StringName:
+	var r: Variant = _hook(&"fling_effect", [a0])
+	return StringName(str(r)) if r != null else &""
+
+func get_camouflage_type() -> StringName:
+	var r: Variant = _hook(&"get_camouflage_type", [])
+	return StringName(str(r)) if r != null else &""
+
+func get_nature_power_move() -> MoveData:
+	var r: Variant = _hook(&"get_nature_power_move", [])
+	return r as MoveData if r is MoveData else null
+
+func has_consumed_berry(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"has_consumed_berry", [a0])
+	return r != null and bool(r)
+
+func has_consumed_item(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"has_consumed_item", [a0])
+	return r != null and bool(r)
+
+func has_mon_to_switch_to(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"has_mon_to_switch_to", [a0])
+	return r != null and bool(r)
+
+func has_other_party_member(bank: int) -> bool:
+	return viable_mon_count_from_bank(bank) > 1
+
+func has_protection_move_in_moveset(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"has_protection_move_in_moveset", [a0, a1])
+	return r != null and bool(r)
+
+func has_snatchable_move(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"has_snatchable_move", [a0])
+	return r != null and bool(r)
+
+func has_used_move_with_effect(bank: int, effect: int) -> bool:
+	if bank < 0 or bank >= MAX_BATTLERS:
+		return false
+	for k: Variant in used_move_keys[bank].keys():
+		var mv: MoveData = last_used_moves[bank]
+		if mv != null and move_effect(mv) == effect:
+			return true
+	return false
+
+func hazard_clearing_move_in_moveset_that_affects(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"hazard_clearing_move_in_moveset_that_affects", [a0, a1])
+	return r != null and bool(r)
+
+func is_ability_suppressed(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_ability_suppressed", [a0])
+	return r != null and bool(r)
+
+func is_affected_by_shadow_shield_battle(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_affected_by_shadow_shield_battle", [a0])
+	return r != null and bool(r)
+
+func is_any_max_move(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_any_max_move", [a0])
+	return r != null and bool(r)
+
+func is_berry_item(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_berry_item", [a0])
+	return r != null and bool(r)
+
+func is_blank_type(t: Variant) -> bool:
+	return t == null or StringName(str(t)) == &"" or StringName(str(t)) == TYPE_BLANK
+
+func is_current_weather_partners_weather(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_current_weather_partners_weather", [a0, a1])
+	return r != null and bool(r)
+
+func is_first_turn(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_first_turn", [a0])
+	return r != null and bool(r)
+
+func is_floating_with_magnetism(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_floating_with_magnetism", [a0])
+	return r != null and bool(r)
+
+func is_in_air(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_in_air", [a0])
+	return r != null and bool(r)
+
+func is_laser_focused(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_laser_focused", [a0])
+	return r != null and bool(r)
+
+func is_max_hp(bank: int) -> bool:
+	return b_present(bank) and b_hp(bank) >= b_max_hp(bank)
+
+func is_mega_zmove_banned_battle() -> bool:
+	var r: Variant = _hook(&"is_mega_zmove_banned_battle", [])
+	return r != null and bool(r)
+
+func is_moxie_ability(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_moxie_ability", [a0])
+	return r != null and bool(r)
+
+func is_plus_minus_ability(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_plus_minus_ability", [a0])
+	return r != null and bool(r)
+
+func is_shadow_shield_battle() -> bool:
+	var r: Variant = _hook(&"is_shadow_shield_battle", [])
+	return r != null and bool(r)
+
+func is_sucker_punch_okay_to_use_this_round(a0: Variant = null, a1: Variant = null, a2: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_sucker_punch_okay_to_use_this_round", [a0, a1, a2])
+	return r != null and bool(r)
+
+func is_switching_out(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_switching_out", [a0])
+	return r != null and bool(r)
+
+func is_taking_secondary_damage(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_taking_secondary_damage", [a0, a1])
+	return r != null and bool(r)
+
+func is_taunted(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_taunted", [a0])
+	return r != null and bool(r)
+
+func is_trapped_by_no_retreat(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_trapped_by_no_retreat", [a0])
+	return r != null and bool(r)
+
+func is_type_z_crystal(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_type_z_crystal", [a0, a1])
+	return r != null and bool(r)
+
+func is_z_move(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"is_z_move", [a0])
+	return r != null and bool(r)
+
+func item_quality_matches_move_type(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"item_quality_matches_move_type", [a0, a1])
+	return r != null and bool(r)
+
+func last_printed_move(bank: int, _a1: Variant = null) -> MoveData:
+	return last_used_moves[bank] if bank >= 0 and bank < MAX_BATTLERS else null
+
+func last_taken_move_from(a0: Variant = null, a1: Variant = null) -> MoveData:
+	var r: Variant = _hook(&"last_taken_move_from", [a0, a1])
+	return r as MoveData if r is MoveData else null
+
+func last_used_move(bank: int, _a1: Variant = null) -> MoveData:
+	return last_used_moves[bank] if bank >= 0 and bank < MAX_BATTLERS else null
+
+func last_used_type_none(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"last_used_type_none", [a0])
+	return r != null and bool(r)
+
+func leech_seed_damage(a0: Variant = null) -> int:
+	var r: Variant = _hook(&"leech_seed_damage", [a0])
+	return int(r) if r != null else 0
+
+func magic_coatable_moves_in_moveset(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"magic_coatable_moves_in_moveset", [a0])
+	return r != null and bool(r)
+
+func main_stats_maxed(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"main_stats_maxed", [a0])
+	return r != null and bool(r)
+
+func move_base_type(move: MoveData) -> StringName:
+	return move.type if move != null else &""
+
+func move_in_moveset_with_accuracy_less_than(a0: Variant = null, a1: Variant = null, a2: Variant = null, a3: Variant = null) -> bool:
+	var r: Variant = _hook(&"move_in_moveset_with_accuracy_less_than", [a0, a1, a2, a3])
+	return r != null and bool(r)
+
+func move_type_in_moveset(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"move_type_in_moveset", [a0, a1])
+	return r != null and bool(r)
+
+func nightmare_damage(a0: Variant = null) -> int:
+	var r: Variant = _hook(&"nightmare_damage", [a0])
+	return int(r) if r != null else 0
+
+func party_member_statused(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"party_member_statused", [a0, a1])
+	return r != null and bool(r)
+
+func physical_move_in_moveset(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"physical_move_in_moveset", [a0])
+	return r != null and bool(r)
+
+func poison_damage(a0: Variant = null, a1: Variant = null) -> int:
+	var r: Variant = _hook(&"poison_damage", [a0, a1])
+	return int(r) if r != null else 0
+
+func pokemon_on_side_speed_average(a0: Variant = null) -> int:
+	var r: Variant = _hook(&"pokemon_on_side_speed_average", [a0])
+	return int(r) if r != null else 0
+
+func previous_move_prediction(a0: Variant = null, a1: Variant = null) -> MoveData:
+	var r: Variant = _hook(&"previous_move_prediction", [a0, a1])
+	return r as MoveData if r is MoveData else null
+
+func protect_uses(a0: Variant = null) -> int:
+	var r: Variant = _hook(&"protect_uses", [a0])
+	return int(r) if r != null else 0
+
+func should_court_change(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"should_court_change", [a0, a1])
+	return r != null and bool(r)
+
+func should_jungle_healing_fail(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"should_jungle_healing_fail", [a0])
+	return r != null and bool(r)
+
+func should_lunar_blessing_fail(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"should_lunar_blessing_fail", [a0])
+	return r != null and bool(r)
+
+func sound_move_in_moveset(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"sound_move_in_moveset", [a0])
+	return r != null and bool(r)
+
+func species_has_tag(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"species_has_tag", [a0, a1])
+	return r != null and bool(r)
+
+func stat_stage(bank: int, stat: int) -> int:
+	var r: Variant = _hook(&"stat_stage", [bank, stat])
+	return int(r) if r != null else STAT_STAGE_NEUTRAL
+
+func stats_maxed(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"stats_maxed", [a0])
+	return r != null and bool(r)
+
+func team_fully_healed_minus_bank(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"team_fully_healed_minus_bank", [a0])
+	return r != null and bool(r)
+
+func trap_damage(a0: Variant = null) -> int:
+	var r: Variant = _hook(&"trap_damage", [a0])
+	return int(r) if r != null else 0
+
+func viable_mon_count_from_bank(bank: int) -> int:
+	var n: int = 0
+	for m: Variant in party_of(bank):
+		if m != null and int(m.hp) > 0:
+			n += 1
+	return n
+
+func will_faint_from_secondary_damage(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"will_faint_from_secondary_damage", [a0])
+	return r != null and bool(r)
+
+func will_faint_from_weather_soon(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"will_faint_from_weather_soon", [a0])
+	return r != null and bool(r)
+
+func will_poltergeist_fail(a0: Variant = null, a1: Variant = null) -> bool:
+	var r: Variant = _hook(&"will_poltergeist_fail", [a0, a1])
+	return r != null and bool(r)
+
+func zmove_used(a0: Variant = null) -> bool:
+	var r: Variant = _hook(&"zmove_used", [a0])
+	return r != null and bool(r)
+
 # ---------------------------------------------------------------- PROJECT BINDINGS
 func b_present(bank: int) -> bool:
 	return bank >= 0 and bank < MAX_BATTLERS and battlers[bank] != null

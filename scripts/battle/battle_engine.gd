@@ -7,6 +7,7 @@ var ctx: BattleContext
 var ai: CFRUAI
 var parties: Array[Array] = [[], []] # Index 0 = Player 6 mons, Index 1 = AI 6 mons
 var active_party_idx: Array[int] = [0, 0]
+var mega_used: Array[bool] = [false, false] # one Mega Evolution per side per battle
 var turn: int = 0
 
 
@@ -14,12 +15,14 @@ func setup_6v6(player_team: Array[Battler], enemy_team: Array[Battler], ai_flags
 	parties[0] = player_team
 	parties[1] = enemy_team
 	active_party_idx = [0, 0]
+	mega_used = [false, false]
 	turn = 0
 
 	ctx = BattleContext.new()
 	ctx.battle_type = BattleContext.BATTLE_TRAINER
 	ctx.difficulty = AIFlags.Difficulty.EXPERT
 	ctx.trainer_ai_flags = ai_flags
+	ctx.parties = parties
 	ctx.battlers = [parties[0][0], parties[1][0], null, null]
 
 	ai = CFRUAI.new(ctx)
@@ -32,6 +35,7 @@ func run_next_turn(player_action: AIMaster.Decision = null) -> bool:
 
 	turn += 1
 	ctx.begin_turn()
+	_try_mega_evolutions()
 	ctx.random_turn_number = turn
 	_emit("\n--- TURN %d ---" % turn)
 
@@ -109,6 +113,25 @@ func _use_move(atk_bank: int, def_bank: int, move: MoveData) -> void:
 		_emit("  %s fainted!" % def.species_name)
 
 
+func _try_mega_evolutions() -> void:
+	for bank: int in range(2):
+		if mega_used[bank] or not ctx.is_alive(bank):
+			continue
+		var mon: Battler = ctx.battlers[bank]
+		if mon.can_mega_evolve():
+			var stone: String = MegaData.stone_name(mon.held_item)
+			var old_name: String = mon.species_name
+			mon.mega_evolve()
+			mega_used[bank] = true
+			ctx.clear_cached_ai_data()
+			_emit("%s's %s is reacting to the Mega Ring!" % [old_name, stone])
+			_emit("  %s Mega Evolved into %s! (Ability: %s)" % [old_name, mon.species_name, String(BattleContext.Ability.keys()[mon.ability]).capitalize()])
+
+
+func _boost(b: Battler, stat_idx: int, amount: int) -> void:
+	b.stat_stages[stat_idx] = clampi(b.stat_stages[stat_idx] + amount, 0, 12)
+
+
 func _apply_status_move(atk_bank: int, def_bank: int, move: MoveData) -> void:
 	var atk: Battler = ctx.battlers[atk_bank]
 	var def: Battler = ctx.battlers[def_bank]
@@ -134,6 +157,23 @@ func _apply_status_move(atk_bank: int, def_bank: int, move: MoveData) -> void:
 			atk.stat_stages[0] = mini(12, atk.stat_stages[0] + 1)
 			atk.stat_stages[2] = mini(12, atk.stat_stages[2] + 1)
 			_emit("  %s's Attack and Speed rose!" % atk.species_name)
+		BattleContext.MoveEffect.ATTACK_UP_2:
+			_boost(atk, 0, 2)
+			_emit("  %s's Attack sharply rose!" % atk.species_name)
+		BattleContext.MoveEffect.SPECIAL_ATTACK_UP_2:
+			_boost(atk, 3, 2)
+			_emit("  %s's Sp. Atk sharply rose!" % atk.species_name)
+		BattleContext.MoveEffect.DEFENSE_UP_2:
+			_boost(atk, 1, 2)
+			_emit("  %s's Defense sharply rose!" % atk.species_name)
+		BattleContext.MoveEffect.BULK_UP:
+			_boost(atk, 0, 1)
+			_boost(atk, 1, 1)
+			_emit("  %s's Attack and Defense rose!" % atk.species_name)
+		BattleContext.MoveEffect.MORNING_SUN, BattleContext.MoveEffect.SYNTHESIS, BattleContext.MoveEffect.MOONLIGHT, BattleContext.MoveEffect.SOFTBOILED:
+			var h: int = maxi(1, int(atk.max_hp * 0.5))
+			atk.hp = mini(atk.max_hp, atk.hp + h)
+			_emit("  %s restored HP! (%d/%d)" % [atk.species_name, atk.hp, atk.max_hp])
 		BattleContext.MoveEffect.CALM_MIND:
 			atk.stat_stages[3] = mini(12, atk.stat_stages[3] + 1)
 			atk.stat_stages[4] = mini(12, atk.stat_stages[4] + 1)

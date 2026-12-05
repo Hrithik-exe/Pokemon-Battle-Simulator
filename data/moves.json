@@ -1,0 +1,1012 @@
+{
+ "giga_drain": {
+  "name": "Giga Drain",
+  "type": "grass",
+  "category": 1,
+  "effect": "ABSORB",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "sludge_bomb": {
+  "name": "Sludge Bomb",
+  "type": "poison",
+  "category": 1,
+  "effect": "POISON_HIT",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "leech_seed": {
+  "name": "Leech Seed",
+  "type": "grass",
+  "category": 2,
+  "effect": "LEECH_SEED",
+  "power": 0,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+ },
+ "synthesis": {
+  "name": "Synthesis",
+  "type": "grass",
+  "category": 2,
+  "effect": "MORNING_SUN",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 5,
+  "priority": 0
+ },
+ "flare_blitz": {
+  "name": "Flare Blitz",
+  "type": "fire",
+  "category": 0,
+  "effect": "BURN_HIT",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "dragon_claw": {
+  "name": "Dragon Claw",
+  "type": "dragon",
+  "category": 0,
+  "effect": "HIT",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "earthquake": {
+  "name": "Earthquake",
+  "type": "ground",
+  "category": 0,
+  "effect": "HIT",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "dragon_dance": {
+  "name": "Dragon Dance",
+  "type": "dragon",
+  "category": 2,
+  "effect": "DRAGON_DANCE",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 20,
+  "priority": 0
+ },
+ "weather_ball": {
+  "name": "Weather Ball",
+  "type": "normal",
+  "category": 1,
+  "effect": "HIT",
+  "power": 50,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "solar_beam": {
+  "name": "Solar Beam",
+  "type": "grass",
+  "category": 1,
+  "effect": "SOLARBEAM",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "air_slash": {
+  "name": "Air Slash",
+  "type": "flying",
+  "category": 1,
+  "effect": "FLINCH_HIT",
+  "power": 75,
+  "accuracy": 95,
+  "pp": 15,
+  "priority": 0
+ },
+ "scorching_sands": {
+  "name": "Scorching Sands",
+  "type": "ground",
+  "category": 1,
+  "effect": "BURN_HIT",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "water_pulse": {
+  "name": "Water Pulse",
+  "type": "water",
+  "category": 1,
+  "effect": "CONFUSE_HIT",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+ },
+ "aura_sphere": {
+  "name": "Aura Sphere",
+  "type": "fighting",
+  "category": 1,
+  "effect": "ALWAYS_HIT",
+  "power": 80,
+  "accuracy": 0,
+  "pp": 20,
+  "priority": 0
+ },
+ "dark_pulse": {
+  "name": "Dark Pulse",
+  "type": "dark",
+  "category": 1,
+  "effect": "FLINCH_HIT",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "shell_smash": {
+  "name": "Shell Smash",
+  "type": "normal",
+  "category": 2,
+  "effect": "DRAGON_DANCE",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 15,
+  "priority": 0
+ },
+ "poison_jab": {
+  "name": "Poison Jab",
+  "type": "poison",
+  "category": 0,
+  "effect": "POISON_HIT",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+ },
+ "drill_run": {
+  "name": "Drill Run",
+  "type": "ground",
+  "category": 0,
+  "effect": "HIGH_CRITICAL",
+  "power": 80,
+  "accuracy": 95,
+  "pp": 10,
+  "priority": 0
+ },
+ "knock_off": {
+  "name": "Knock Off",
+  "type": "dark",
+  "category": 0,
+  "effect": "KNOCK_OFF",
+  "power": 65,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+ },
+ "u_turn": {
+  "name": "U-turn",
+  "type": "bug",
+  "category": 0,
+  "effect": "BATON_PASS",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+ },
+ "hurricane": {
+  "name": "Hurricane",
+  "type": "flying",
+  "category": 1,
+  "effect": "THUNDER",
+  "power": 110,
+  "accuracy": 70,
+  "pp": 10,
+  "priority": 0
+ },
+ "heat_wave": {
+  "name": "Heat Wave",
+  "type": "fire",
+  "category": 1,
+  "effect": "BURN_HIT",
+  "power": 95,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+ },
+ "roost": {
+  "name": "Roost",
+  "type": "flying",
+  "category": 2,
+  "effect": "RESTORE_HP",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 10,
+  "priority": 0
+ },
+ "psychic": {
+  "name": "Psychic",
+  "type": "psychic",
+  "category": 1,
+  "effect": "SPECIAL_DEFENSE_DOWN_HIT",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "focus_blast": {
+  "name": "Focus Blast",
+  "type": "fighting",
+  "category": 1,
+  "effect": "SPECIAL_DEFENSE_DOWN_HIT",
+  "power": 120,
+  "accuracy": 70,
+  "pp": 5,
+  "priority": 0
+ },
+ "shadow_ball": {
+  "name": "Shadow Ball",
+  "type": "ghost",
+  "category": 1,
+  "effect": "SPECIAL_DEFENSE_DOWN_HIT",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "nasty_plot": {
+  "name": "Nasty Plot",
+  "type": "dark",
+  "category": 2,
+  "effect": "SPECIAL_ATTACK_UP_2",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 20,
+  "priority": 0
+ },
+ "scald": {
+  "name": "Scald",
+  "type": "water",
+  "category": 1,
+  "effect": "BURN_HIT",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "psyshock": {
+  "name": "Psyshock",
+  "type": "psychic",
+  "category": 1,
+  "effect": "HIT",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "slack_off": {
+  "name": "Slack Off",
+  "type": "normal",
+  "category": 2,
+  "effect": "RESTORE_HP",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 10,
+  "priority": 0
+ },
+ "sludge_wave": {
+  "name": "Sludge Wave",
+  "type": "poison",
+  "category": 1,
+  "effect": "POISON_HIT",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "return": {
+  "name": "Return",
+  "type": "normal",
+  "category": 0,
+  "effect": "HIT",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+ },
+ "sucker_punch": {
+  "name": "Sucker Punch",
+  "type": "dark",
+  "category": 0,
+  "effect": "SUCKER_PUNCH",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 1
+ },
+ "fake_out": {
+  "name": "Fake Out",
+  "type": "normal",
+  "category": 0,
+  "effect": "FAKE_OUT",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 3
+ },
+ "feint": {
+  "name": "Feint",
+  "type": "normal",
+  "category": 0,
+  "effect": "FEINT",
+  "power": 30,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 2
+ },
+ "swords_dance": {
+  "name": "Swords Dance",
+  "type": "normal",
+  "category": 2,
+  "effect": "ATTACK_UP_2",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 20,
+  "priority": 0
+ },
+ "waterfall": {
+  "name": "Waterfall",
+  "type": "water",
+  "category": 0,
+  "effect": "FLINCH_HIT",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "crunch": {
+  "name": "Crunch",
+  "type": "dark",
+  "category": 0,
+  "effect": "DEFENSE_DOWN_HIT",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "stone_edge": {
+  "name": "Stone Edge",
+  "type": "rock",
+  "category": 0,
+  "effect": "HIGH_CRITICAL",
+  "power": 100,
+  "accuracy": 80,
+  "pp": 5,
+  "priority": 0
+ },
+ "dual_wingbeat": {
+  "name": "Dual Wingbeat",
+  "type": "flying",
+  "category": 0,
+  "effect": "DOUBLE_HIT",
+  "power": 40,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+ },
+ "zen_headbutt": {
+  "name": "Zen Headbutt",
+  "type": "psychic",
+  "category": 0,
+  "effect": "FLINCH_HIT",
+  "power": 80,
+  "accuracy": 90,
+  "pp": 15,
+  "priority": 0
+ },
+ "power_up_punch": {
+  "name": "Power-Up Punch",
+  "type": "fighting",
+  "category": 0,
+  "effect": "ATTACK_UP_HIT",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+ },
+ "fire_punch": {
+  "name": "Fire Punch",
+  "type": "fire",
+  "category": 0,
+  "effect": "BURN_HIT",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "psystrike": {
+  "name": "Psystrike",
+  "type": "psychic",
+  "category": 1,
+  "effect": "HIT",
+  "power": 100,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "thunderbolt": {
+  "name": "Thunderbolt",
+  "type": "electric",
+  "category": 1,
+  "effect": "PARALYZE_HIT",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "dragon_pulse": {
+  "name": "Dragon Pulse",
+  "type": "dragon",
+  "category": 1,
+  "effect": "HIT",
+  "power": 85,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "volt_switch": {
+  "name": "Volt Switch",
+  "type": "electric",
+  "category": 1,
+  "effect": "BATON_PASS",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+ },
+ "heavy_slam": {
+  "name": "Heavy Slam",
+  "type": "steel",
+  "category": 0,
+  "effect": "HIT",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "body_press": {
+  "name": "Body Press",
+  "type": "fighting",
+  "category": 0,
+  "effect": "HIT",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "curse": {
+  "name": "Curse",
+  "type": "ghost",
+  "category": 2,
+  "effect": "CURSE",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 10,
+  "priority": 0
+ },
+ "bug_bite": {
+  "name": "Bug Bite",
+  "type": "bug",
+  "category": 0,
+  "effect": "EAT_BERRY",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+ },
+ "bullet_punch": {
+  "name": "Bullet Punch",
+  "type": "steel",
+  "category": 0,
+  "effect": "QUICK_ATTACK",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 1
+ },
+ "pin_missile": {
+  "name": "Pin Missile",
+  "type": "bug",
+  "category": 0,
+  "effect": "MULTI_HIT",
+  "power": 25,
+  "accuracy": 95,
+  "pp": 20,
+  "priority": 0
+ },
+ "close_combat": {
+  "name": "Close Combat",
+  "type": "fighting",
+  "category": 0,
+  "effect": "SUPERPOWER",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+ },
+ "rock_blast": {
+  "name": "Rock Blast",
+  "type": "rock",
+  "category": 0,
+  "effect": "MULTI_HIT",
+  "power": 25,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+ },
+ "fire_blast": {
+  "name": "Fire Blast",
+  "type": "fire",
+  "category": 1,
+  "effect": "BURN_HIT",
+  "power": 110,
+  "accuracy": 85,
+  "pp": 5,
+  "priority": 0
+ },
+ "fiery_wrath": {
+  "name": "Fiery Wrath",
+  "type": "dark",
+  "category": 1,
+  "effect": "FLINCH_HIT",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "leaf_blade": {
+  "name": "Leaf Blade",
+  "type": "grass",
+  "category": 0,
+  "effect": "HIGH_CRITICAL",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "dual_chop": {
+  "name": "Dual Chop",
+  "type": "dragon",
+  "category": 0,
+  "effect": "DOUBLE_HIT",
+  "power": 40,
+  "accuracy": 90,
+  "pp": 15,
+  "priority": 0
+ },
+ "low_kick": {
+  "name": "Low Kick",
+  "type": "fighting",
+  "category": 0,
+  "effect": "HIT",
+  "power": 1,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+ },
+ "ice_punch": {
+  "name": "Ice Punch",
+  "type": "ice",
+  "category": 0,
+  "effect": "FREEZE_HIT",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "rain_dance": {
+  "name": "Rain Dance",
+  "type": "water",
+  "category": 2,
+  "effect": "RAIN_DANCE",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 5,
+  "priority": 0
+ },
+ "hyper_voice": {
+  "name": "Hyper Voice",
+  "type": "normal",
+  "category": 1,
+  "effect": "HIT",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "mystical_fire": {
+  "name": "Mystical Fire",
+  "type": "fire",
+  "category": 1,
+  "effect": "SPECIAL_ATTACK_DOWN_HIT",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "will_o_wisp": {
+  "name": "Will-O-Wisp",
+  "type": "fire",
+  "category": 2,
+  "effect": "WILL_O_WISP",
+  "power": 0,
+  "accuracy": 85,
+  "pp": 15,
+  "priority": 0
+ },
+ "foul_play": {
+  "name": "Foul Play",
+  "type": "dark",
+  "category": 0,
+  "effect": "HIT",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "toxic": {
+  "name": "Toxic",
+  "type": "poison",
+  "category": 2,
+  "effect": "TOXIC",
+  "power": 0,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+ },
+ "recover": {
+  "name": "Recover",
+  "type": "normal",
+  "category": 2,
+  "effect": "RESTORE_HP",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 10,
+  "priority": 0
+ },
+ "play_rough": {
+  "name": "Play Rough",
+  "type": "fairy",
+  "category": 0,
+  "effect": "ATTACK_DOWN_HIT",
+  "power": 90,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+ },
+ "stealth_rock": {
+  "name": "Stealth Rock",
+  "type": "rock",
+  "category": 2,
+  "effect": "SPIKES",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 20,
+  "priority": 0
+ },
+ "high_jump_kick": {
+  "name": "High Jump Kick",
+  "type": "fighting",
+  "category": 0,
+  "effect": "RECOIL_IF_MISS",
+  "power": 130,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+ },
+ "flamethrower": {
+  "name": "Flamethrower",
+  "type": "fire",
+  "category": 1,
+  "effect": "BURN_HIT",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "hidden_power": {
+  "name": "Hidden Power",
+  "type": "normal",
+  "category": 1,
+  "effect": "HIT",
+  "power": 60,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "psychic_fangs": {
+  "name": "Psychic Fangs",
+  "type": "psychic",
+  "category": 0,
+  "effect": "BRICK_BREAK",
+  "power": 85,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "protect": {
+  "name": "Protect",
+  "type": "normal",
+  "category": 2,
+  "effect": "PROTECT",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 10,
+  "priority": 4
+ },
+ "earth_power": {
+  "name": "Earth Power",
+  "type": "ground",
+  "category": 1,
+  "effect": "SPECIAL_DEFENSE_DOWN_HIT",
+  "power": 90,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "nature_power": {
+  "name": "Nature Power",
+  "type": "normal",
+  "category": 2,
+  "effect": "NATURE_POWER",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 20,
+  "priority": 0
+ },
+ "poltergeist": {
+  "name": "Poltergeist",
+  "type": "ghost",
+  "category": 0,
+  "effect": "POLTERGEIST",
+  "power": 110,
+  "accuracy": 90,
+  "pp": 5,
+  "priority": 0
+ },
+ "gunk_shot": {
+  "name": "Gunk Shot",
+  "type": "poison",
+  "category": 0,
+  "effect": "POISON_HIT",
+  "power": 120,
+  "accuracy": 80,
+  "pp": 5,
+  "priority": 0
+ },
+ "destiny_bond": {
+  "name": "Destiny Bond",
+  "type": "ghost",
+  "category": 2,
+  "effect": "DESTINY_BOND",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 5,
+  "priority": 0
+ },
+ "taunt": {
+  "name": "Taunt",
+  "type": "dark",
+  "category": 2,
+  "effect": "TAUNT",
+  "power": 0,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+ },
+ "pursuit": {
+  "name": "Pursuit",
+  "type": "dark",
+  "category": 0,
+  "effect": "PURSUIT",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+ },
+ "iron_tail": {
+  "name": "Iron Tail",
+  "type": "steel",
+  "category": 0,
+  "effect": "DEFENSE_DOWN_HIT",
+  "power": 100,
+  "accuracy": 75,
+  "pp": 15,
+  "priority": 0
+ },
+ "double_edge": {
+  "name": "Double-Edge",
+  "type": "normal",
+  "category": 0,
+  "effect": "RECOIL",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "explosion": {
+  "name": "Explosion",
+  "type": "normal",
+  "category": 0,
+  "effect": "EXPLOSION",
+  "power": 250,
+  "accuracy": 100,
+  "pp": 5,
+  "priority": 0
+ },
+ "spikes": {
+  "name": "Spikes",
+  "type": "ground",
+  "category": 2,
+  "effect": "SPIKES",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 20,
+  "priority": 0
+ },
+ "hammer_arm": {
+  "name": "Hammer Arm",
+  "type": "fighting",
+  "category": 0,
+  "effect": "SUPERPOWER",
+  "power": 100,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+ },
+ "calm_mind": {
+  "name": "Calm Mind",
+  "type": "psychic",
+  "category": 2,
+  "effect": "CALM_MIND",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 20,
+  "priority": 0
+ },
+ "scale_shot": {
+  "name": "Scale Shot",
+  "type": "dragon",
+  "category": 0,
+  "effect": "MULTI_HIT",
+  "power": 25,
+  "accuracy": 90,
+  "pp": 25,
+  "priority": 0
+ },
+ "drain_punch": {
+  "name": "Drain Punch",
+  "type": "fighting",
+  "category": 0,
+  "effect": "ABSORB",
+  "power": 75,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "meteor_mash": {
+  "name": "Meteor Mash",
+  "type": "steel",
+  "category": 0,
+  "effect": "ATTACK_UP_HIT",
+  "power": 90,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+ },
+ "blaze_kick": {
+  "name": "Blaze Kick",
+  "type": "fire",
+  "category": 0,
+  "effect": "BURN_HIT",
+  "power": 85,
+  "accuracy": 90,
+  "pp": 10,
+  "priority": 0
+ },
+ "blizzard": {
+  "name": "Blizzard",
+  "type": "ice",
+  "category": 1,
+  "effect": "FREEZE_HIT",
+  "power": 110,
+  "accuracy": 70,
+  "pp": 5,
+  "priority": 0
+ },
+ "wood_hammer": {
+  "name": "Wood Hammer",
+  "type": "grass",
+  "category": 0,
+  "effect": "RECOIL",
+  "power": 120,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ },
+ "psycho_cut": {
+  "name": "Psycho Cut",
+  "type": "psychic",
+  "category": 0,
+  "effect": "HIGH_CRITICAL",
+  "power": 70,
+  "accuracy": 100,
+  "pp": 20,
+  "priority": 0
+ },
+ "shadow_sneak": {
+  "name": "Shadow Sneak",
+  "type": "ghost",
+  "category": 0,
+  "effect": "QUICK_ATTACK",
+  "power": 40,
+  "accuracy": 100,
+  "pp": 30,
+  "priority": 1
+ },
+ "bulk_up": {
+  "name": "Bulk Up",
+  "type": "fighting",
+  "category": 2,
+  "effect": "BULK_UP",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 20,
+  "priority": 0
+ },
+ "dazzling_gleam": {
+  "name": "Dazzling Gleam",
+  "type": "fairy",
+  "category": 1,
+  "effect": "HIT",
+  "power": 80,
+  "accuracy": 100,
+  "pp": 10,
+  "priority": 0
+ },
+ "wish": {
+  "name": "Wish",
+  "type": "normal",
+  "category": 2,
+  "effect": "WISH",
+  "power": 0,
+  "accuracy": 0,
+  "pp": 10,
+  "priority": 0
+ },
+ "diamond_storm": {
+  "name": "Diamond Storm",
+  "type": "rock",
+  "category": 0,
+  "effect": "HIT",
+  "power": 100,
+  "accuracy": 95,
+  "pp": 5,
+  "priority": 0
+ },
+ "moonblast": {
+  "name": "Moonblast",
+  "type": "fairy",
+  "category": 1,
+  "effect": "SPECIAL_ATTACK_DOWN_HIT",
+  "power": 95,
+  "accuracy": 100,
+  "pp": 15,
+  "priority": 0
+ }
+}
