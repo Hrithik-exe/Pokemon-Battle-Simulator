@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dp5mfqyvnrltf"]
+
+[ext_resource type="Script" uid="uid://cqo6g3dgrsplo" path="res://scripts/battle/battle_sandbox.gd" id="1_nny53"]
+
+[node name="BattleSandbox" type="Node" unique_id=1944162812]
+script = ExtResource("1_nny53")
