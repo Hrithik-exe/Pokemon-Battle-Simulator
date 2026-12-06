@@ -1,0 +1,3938 @@
+[
+{
+"id": 1,
+"key": "master_ball",
+"name": "Master Ball",
+"type": "misc"
+},
+{
+"id": 2,
+"key": "ultra_ball",
+"name": "Ultra Ball",
+"type": "misc"
+},
+{
+"id": 3,
+"key": "great_ball",
+"name": "Great Ball",
+"type": "misc"
+},
+{
+"id": 4,
+"key": "poke_ball",
+"name": "Poke Ball",
+"type": "misc"
+},
+{
+"id": 5,
+"key": "safari_ball",
+"name": "Safari Ball",
+"type": "misc"
+},
+{
+"id": 6,
+"key": "net_ball",
+"name": "Net Ball",
+"type": "misc"
+},
+{
+"id": 7,
+"key": "dive_ball",
+"name": "Dive Ball",
+"type": "misc"
+},
+{
+"id": 8,
+"key": "nest_ball",
+"name": "Nest Ball",
+"type": "misc"
+},
+{
+"id": 9,
+"key": "repeat_ball",
+"name": "Repeat Ball",
+"type": "misc"
+},
+{
+"id": 10,
+"key": "timer_ball",
+"name": "Timer Ball",
+"type": "misc"
+},
+{
+"id": 11,
+"key": "luxury_ball",
+"name": "Luxury Ball",
+"type": "misc"
+},
+{
+"id": 12,
+"key": "premier_ball",
+"name": "Premier Ball",
+"type": "misc"
+},
+{
+"id": 13,
+"key": "potion",
+"name": "Potion",
+"type": "potion"
+},
+{
+"id": 14,
+"key": "antidote",
+"name": "Antidote",
+"type": "status_recovery"
+},
+{
+"id": 15,
+"key": "burn_heal",
+"name": "Burn Heal",
+"type": "status_recovery"
+},
+{
+"id": 16,
+"key": "ice_heal",
+"name": "Ice Heal",
+"type": "status_recovery"
+},
+{
+"id": 17,
+"key": "awakening",
+"name": "Awakening",
+"type": "status_recovery"
+},
+{
+"id": 18,
+"key": "paralyze_heal",
+"name": "Paralyze Heal",
+"type": "status_recovery"
+},
+{
+"id": 19,
+"key": "full_restore",
+"name": "Full Restore",
+"type": "full_restore"
+},
+{
+"id": 20,
+"key": "max_potion",
+"name": "Max Potion",
+"type": "max_potion"
+},
+{
+"id": 21,
+"key": "hyper_potion",
+"name": "Hyper Potion",
+"type": "hyper_potion"
+},
+{
+"id": 22,
+"key": "super_potion",
+"name": "Super Potion",
+"type": "super_potion"
+},
+{
+"id": 23,
+"key": "full_heal",
+"name": "Full Heal",
+"type": "full_heal"
+},
+{
+"id": 24,
+"key": "revive",
+"name": "Revive",
+"type": "revive"
+},
+{
+"id": 25,
+"key": "max_revive",
+"name": "Max Revive",
+"type": "revive"
+},
+{
+"id": 26,
+"key": "fresh_water",
+"name": "Fresh Water",
+"type": "fresh_water"
+},
+{
+"id": 27,
+"key": "soda_pop",
+"name": "Soda Pop",
+"type": "soda_pop"
+},
+{
+"id": 28,
+"key": "lemonade",
+"name": "Lemonade",
+"type": "lemonade"
+},
+{
+"id": 29,
+"key": "moomoo_milk",
+"name": "Moomoo Milk",
+"type": "moomoo_milk"
+},
+{
+"id": 30,
+"key": "energy_powder",
+"name": "Energy Powder",
+"type": "herb_heal"
+},
+{
+"id": 31,
+"key": "energy_root",
+"name": "Energy Root",
+"type": "herb_heal"
+},
+{
+"id": 32,
+"key": "heal_powder",
+"name": "Heal Powder",
+"type": "food_status_recovery"
+},
+{
+"id": 33,
+"key": "revival_herb",
+"name": "Revival Herb",
+"type": "herb_heal"
+},
+{
+"id": 34,
+"key": "ether",
+"name": "Ether",
+"type": "pp_recovery"
+},
+{
+"id": 35,
+"key": "max_ether",
+"name": "Max Ether",
+"type": "pp_recovery"
+},
+{
+"id": 36,
+"key": "elixir",
+"name": "Elixir",
+"type": "pp_recovery"
+},
+{
+"id": 37,
+"key": "max_elixir",
+"name": "Max Elixir",
+"type": "pp_recovery"
+},
+{
+"id": 38,
+"key": "lava_cookie",
+"name": "Lava Cookie",
+"type": "food_status_recovery"
+},
+{
+"id": 39,
+"key": "blue_flute",
+"name": "Blue Flute",
+"type": "flute"
+},
+{
+"id": 40,
+"key": "yellow_flute",
+"name": "Yellow Flute",
+"type": "flute"
+},
+{
+"id": 41,
+"key": "red_flute",
+"name": "Red Flute",
+"type": "flute"
+},
+{
+"id": 42,
+"key": "black_flute",
+"name": "Black Flute",
+"type": "flute"
+},
+{
+"id": 43,
+"key": "white_flute",
+"name": "White Flute",
+"type": "flute"
+},
+{
+"id": 44,
+"key": "berry_juice",
+"name": "Berry Juice",
+"type": "held_item"
+},
+{
+"id": 45,
+"key": "sacred_ash",
+"name": "Sacred Ash",
+"type": "revive"
+},
+{
+"id": 46,
+"key": "shoal_salt",
+"name": "Shoal Salt",
+"type": "sellable"
+},
+{
+"id": 47,
+"key": "shoal_shell",
+"name": "Shoal Shell",
+"type": "sellable"
+},
+{
+"id": 48,
+"key": "red_shard",
+"name": "Red Shard",
+"type": "shard"
+},
+{
+"id": 49,
+"key": "blue_shard",
+"name": "Blue Shard",
+"type": "shard"
+},
+{
+"id": 50,
+"key": "yellow_shard",
+"name": "Yellow Shard",
+"type": "shard"
+},
+{
+"id": 51,
+"key": "green_shard",
+"name": "Green Shard",
+"type": "shard"
+},
+{
+"id": 52,
+"key": "034",
+"name": "034",
+"type": "misc"
+},
+{
+"id": 53,
+"key": "035",
+"name": "035",
+"type": "misc"
+},
+{
+"id": 54,
+"key": "036",
+"name": "036",
+"type": "misc"
+},
+{
+"id": 55,
+"key": "037",
+"name": "037",
+"type": "misc"
+},
+{
+"id": 56,
+"key": "038",
+"name": "038",
+"type": "misc"
+},
+{
+"id": 57,
+"key": "039",
+"name": "039",
+"type": "misc"
+},
+{
+"id": 58,
+"key": "03a",
+"name": "03a",
+"type": "misc"
+},
+{
+"id": 59,
+"key": "03b",
+"name": "03b",
+"type": "misc"
+},
+{
+"id": 60,
+"key": "03c",
+"name": "03c",
+"type": "misc"
+},
+{
+"id": 61,
+"key": "03d",
+"name": "03d",
+"type": "misc"
+},
+{
+"id": 62,
+"key": "03e",
+"name": "03e",
+"type": "misc"
+},
+{
+"id": 63,
+"key": "hp_up",
+"name": "Hp Up",
+"type": "hp_up"
+},
+{
+"id": 64,
+"key": "protein",
+"name": "Protein",
+"type": "protein"
+},
+{
+"id": 65,
+"key": "iron",
+"name": "Iron",
+"type": "iron"
+},
+{
+"id": 66,
+"key": "carbos",
+"name": "Carbos",
+"type": "carbos"
+},
+{
+"id": 67,
+"key": "calcium",
+"name": "Calcium",
+"type": "calcium"
+},
+{
+"id": 68,
+"key": "rare_candy",
+"name": "Rare Candy",
+"type": "level_modifier"
+},
+{
+"id": 69,
+"key": "pp_up",
+"name": "Pp Up",
+"type": "pp_up"
+},
+{
+"id": 70,
+"key": "zinc",
+"name": "Zinc",
+"type": "zinc"
+},
+{
+"id": 71,
+"key": "pp_max",
+"name": "Pp Max",
+"type": "pp_max"
+},
+{
+"id": 72,
+"key": "048",
+"name": "048",
+"type": "misc"
+},
+{
+"id": 73,
+"key": "guard_spec",
+"name": "Guard Spec",
+"type": "other_stat_battle_item"
+},
+{
+"id": 74,
+"key": "dire_hit",
+"name": "Dire Hit",
+"type": "other_stat_battle_item"
+},
+{
+"id": 75,
+"key": "x_attack",
+"name": "X Attack",
+"type": "x_attack"
+},
+{
+"id": 76,
+"key": "x_defend",
+"name": "X Defend",
+"type": "x_defense"
+},
+{
+"id": 77,
+"key": "x_speed",
+"name": "X Speed",
+"type": "x_speed"
+},
+{
+"id": 78,
+"key": "x_accuracy",
+"name": "X Accuracy",
+"type": "x_accuracy"
+},
+{
+"id": 79,
+"key": "x_sp_atk",
+"name": "X Sp Atk",
+"type": "x_sp_attack"
+},
+{
+"id": 80,
+"key": "poke_doll",
+"name": "Poke Doll",
+"type": "other_battle_item"
+},
+{
+"id": 81,
+"key": "fluffy_tail",
+"name": "Fluffy Tail",
+"type": "other_battle_item"
+},
+{
+"id": 82,
+"key": "x_sp_def",
+"name": "X Sp Def",
+"type": "x_sp_defense"
+},
+{
+"id": 83,
+"key": "super_repel",
+"name": "Super Repel",
+"type": "super_repel"
+},
+{
+"id": 84,
+"key": "max_repel",
+"name": "Max Repel",
+"type": "max_repel"
+},
+{
+"id": 85,
+"key": "escape_rope",
+"name": "Escape Rope",
+"type": "field_use"
+},
+{
+"id": 86,
+"key": "repel",
+"name": "Repel",
+"type": "repel"
+},
+{
+"id": 87,
+"key": "057",
+"name": "057",
+"type": "misc"
+},
+{
+"id": 88,
+"key": "058",
+"name": "058",
+"type": "misc"
+},
+{
+"id": 89,
+"key": "059",
+"name": "059",
+"type": "misc"
+},
+{
+"id": 90,
+"key": "05a",
+"name": "05a",
+"type": "misc"
+},
+{
+"id": 91,
+"key": "05b",
+"name": "05b",
+"type": "misc"
+},
+{
+"id": 92,
+"key": "05c",
+"name": "05c",
+"type": "misc"
+},
+{
+"id": 93,
+"key": "sun_stone",
+"name": "Sun Stone",
+"type": "evolution_stone"
+},
+{
+"id": 94,
+"key": "moon_stone",
+"name": "Moon Stone",
+"type": "evolution_stone"
+},
+{
+"id": 95,
+"key": "fire_stone",
+"name": "Fire Stone",
+"type": "evolution_stone"
+},
+{
+"id": 96,
+"key": "thunder_stone",
+"name": "Thunder Stone",
+"type": "evolution_stone"
+},
+{
+"id": 97,
+"key": "water_stone",
+"name": "Water Stone",
+"type": "evolution_stone"
+},
+{
+"id": 98,
+"key": "leaf_stone",
+"name": "Leaf Stone",
+"type": "evolution_stone"
+},
+{
+"id": 99,
+"key": "063",
+"name": "063",
+"type": "misc"
+},
+{
+"id": 100,
+"key": "064",
+"name": "064",
+"type": "misc"
+},
+{
+"id": 101,
+"key": "065",
+"name": "065",
+"type": "misc"
+},
+{
+"id": 102,
+"key": "066",
+"name": "066",
+"type": "misc"
+},
+{
+"id": 103,
+"key": "tiny_mushroom",
+"name": "Tiny Mushroom",
+"type": "sellable"
+},
+{
+"id": 104,
+"key": "big_mushroom",
+"name": "Big Mushroom",
+"type": "sellable"
+},
+{
+"id": 105,
+"key": "069",
+"name": "069",
+"type": "misc"
+},
+{
+"id": 106,
+"key": "pearl",
+"name": "Pearl",
+"type": "sellable"
+},
+{
+"id": 107,
+"key": "big_pearl",
+"name": "Big Pearl",
+"type": "sellable"
+},
+{
+"id": 108,
+"key": "stardust",
+"name": "Stardust",
+"type": "sellable"
+},
+{
+"id": 109,
+"key": "star_piece",
+"name": "Star Piece",
+"type": "sellable"
+},
+{
+"id": 110,
+"key": "nugget",
+"name": "Nugget",
+"type": "sellable"
+},
+{
+"id": 111,
+"key": "heart_scale",
+"name": "Heart Scale",
+"type": "sellable"
+},
+{
+"id": 112,
+"key": "070",
+"name": "070",
+"type": "misc"
+},
+{
+"id": 113,
+"key": "071",
+"name": "071",
+"type": "misc"
+},
+{
+"id": 114,
+"key": "072",
+"name": "072",
+"type": "misc"
+},
+{
+"id": 115,
+"key": "073",
+"name": "073",
+"type": "misc"
+},
+{
+"id": 116,
+"key": "074",
+"name": "074",
+"type": "misc"
+},
+{
+"id": 117,
+"key": "075",
+"name": "075",
+"type": "misc"
+},
+{
+"id": 118,
+"key": "076",
+"name": "076",
+"type": "misc"
+},
+{
+"id": 119,
+"key": "077",
+"name": "077",
+"type": "misc"
+},
+{
+"id": 120,
+"key": "078",
+"name": "078",
+"type": "misc"
+},
+{
+"id": 121,
+"key": "orange_mail",
+"name": "Orange Mail",
+"type": "mail"
+},
+{
+"id": 122,
+"key": "harbor_mail",
+"name": "Harbor Mail",
+"type": "mail"
+},
+{
+"id": 123,
+"key": "glitter_mail",
+"name": "Glitter Mail",
+"type": "mail"
+},
+{
+"id": 124,
+"key": "mech_mail",
+"name": "Mech Mail",
+"type": "mail"
+},
+{
+"id": 125,
+"key": "wood_mail",
+"name": "Wood Mail",
+"type": "mail"
+},
+{
+"id": 126,
+"key": "wave_mail",
+"name": "Wave Mail",
+"type": "mail"
+},
+{
+"id": 127,
+"key": "bead_mail",
+"name": "Bead Mail",
+"type": "mail"
+},
+{
+"id": 128,
+"key": "shadow_mail",
+"name": "Shadow Mail",
+"type": "mail"
+},
+{
+"id": 129,
+"key": "tropic_mail",
+"name": "Tropic Mail",
+"type": "mail"
+},
+{
+"id": 130,
+"key": "dream_mail",
+"name": "Dream Mail",
+"type": "mail"
+},
+{
+"id": 131,
+"key": "fab_mail",
+"name": "Fab Mail",
+"type": "mail"
+},
+{
+"id": 132,
+"key": "retro_mail",
+"name": "Retro Mail",
+"type": "mail"
+},
+{
+"id": 133,
+"key": "cheri_berry",
+"name": "Cheri Berry",
+"type": "misc"
+},
+{
+"id": 134,
+"key": "chesto_berry",
+"name": "Chesto Berry",
+"type": "misc"
+},
+{
+"id": 135,
+"key": "pecha_berry",
+"name": "Pecha Berry",
+"type": "misc"
+},
+{
+"id": 136,
+"key": "rawst_berry",
+"name": "Rawst Berry",
+"type": "misc"
+},
+{
+"id": 137,
+"key": "aspear_berry",
+"name": "Aspear Berry",
+"type": "misc"
+},
+{
+"id": 138,
+"key": "leppa_berry",
+"name": "Leppa Berry",
+"type": "misc"
+},
+{
+"id": 139,
+"key": "oran_berry",
+"name": "Oran Berry",
+"type": "misc"
+},
+{
+"id": 140,
+"key": "persim_berry",
+"name": "Persim Berry",
+"type": "misc"
+},
+{
+"id": 141,
+"key": "lum_berry",
+"name": "Lum Berry",
+"type": "misc"
+},
+{
+"id": 142,
+"key": "sitrus_berry",
+"name": "Sitrus Berry",
+"type": "misc"
+},
+{
+"id": 143,
+"key": "figy_berry",
+"name": "Figy Berry",
+"type": "misc"
+},
+{
+"id": 144,
+"key": "wiki_berry",
+"name": "Wiki Berry",
+"type": "misc"
+},
+{
+"id": 145,
+"key": "mago_berry",
+"name": "Mago Berry",
+"type": "misc"
+},
+{
+"id": 146,
+"key": "aguav_berry",
+"name": "Aguav Berry",
+"type": "misc"
+},
+{
+"id": 147,
+"key": "iapapa_berry",
+"name": "Iapapa Berry",
+"type": "misc"
+},
+{
+"id": 148,
+"key": "razz_berry",
+"name": "Razz Berry",
+"type": "misc"
+},
+{
+"id": 149,
+"key": "bluk_berry",
+"name": "Bluk Berry",
+"type": "misc"
+},
+{
+"id": 150,
+"key": "nanab_berry",
+"name": "Nanab Berry",
+"type": "misc"
+},
+{
+"id": 151,
+"key": "wepear_berry",
+"name": "Wepear Berry",
+"type": "misc"
+},
+{
+"id": 152,
+"key": "pinap_berry",
+"name": "Pinap Berry",
+"type": "misc"
+},
+{
+"id": 153,
+"key": "pomeg_berry",
+"name": "Pomeg Berry",
+"type": "misc"
+},
+{
+"id": 154,
+"key": "kelpsy_berry",
+"name": "Kelpsy Berry",
+"type": "misc"
+},
+{
+"id": 155,
+"key": "qualot_berry",
+"name": "Qualot Berry",
+"type": "misc"
+},
+{
+"id": 156,
+"key": "hondew_berry",
+"name": "Hondew Berry",
+"type": "misc"
+},
+{
+"id": 157,
+"key": "grepa_berry",
+"name": "Grepa Berry",
+"type": "misc"
+},
+{
+"id": 158,
+"key": "tamato_berry",
+"name": "Tamato Berry",
+"type": "misc"
+},
+{
+"id": 159,
+"key": "cornn_berry",
+"name": "Cornn Berry",
+"type": "misc"
+},
+{
+"id": 160,
+"key": "magost_berry",
+"name": "Magost Berry",
+"type": "misc"
+},
+{
+"id": 161,
+"key": "rabuta_berry",
+"name": "Rabuta Berry",
+"type": "misc"
+},
+{
+"id": 162,
+"key": "nomel_berry",
+"name": "Nomel Berry",
+"type": "misc"
+},
+{
+"id": 163,
+"key": "spelon_berry",
+"name": "Spelon Berry",
+"type": "misc"
+},
+{
+"id": 164,
+"key": "pamtre_berry",
+"name": "Pamtre Berry",
+"type": "misc"
+},
+{
+"id": 165,
+"key": "watmel_berry",
+"name": "Watmel Berry",
+"type": "misc"
+},
+{
+"id": 166,
+"key": "durin_berry",
+"name": "Durin Berry",
+"type": "misc"
+},
+{
+"id": 167,
+"key": "belue_berry",
+"name": "Belue Berry",
+"type": "misc"
+},
+{
+"id": 168,
+"key": "liechi_berry",
+"name": "Liechi Berry",
+"type": "misc"
+},
+{
+"id": 169,
+"key": "ganlon_berry",
+"name": "Ganlon Berry",
+"type": "misc"
+},
+{
+"id": 170,
+"key": "salac_berry",
+"name": "Salac Berry",
+"type": "misc"
+},
+{
+"id": 171,
+"key": "petaya_berry",
+"name": "Petaya Berry",
+"type": "misc"
+},
+{
+"id": 172,
+"key": "apicot_berry",
+"name": "Apicot Berry",
+"type": "misc"
+},
+{
+"id": 173,
+"key": "lansat_berry",
+"name": "Lansat Berry",
+"type": "misc"
+},
+{
+"id": 174,
+"key": "starf_berry",
+"name": "Starf Berry",
+"type": "misc"
+},
+{
+"id": 175,
+"key": "enigma_berry_old",
+"name": "Enigma Berry Old",
+"type": "misc"
+},
+{
+"id": 176,
+"key": "0b0",
+"name": "0b0",
+"type": "misc"
+},
+{
+"id": 177,
+"key": "0b1",
+"name": "0b1",
+"type": "misc"
+},
+{
+"id": 178,
+"key": "0b2",
+"name": "0b2",
+"type": "misc"
+},
+{
+"id": 179,
+"key": "bright_powder",
+"name": "Bright Powder",
+"type": "held_item"
+},
+{
+"id": 180,
+"key": "white_herb",
+"name": "White Herb",
+"type": "held_item"
+},
+{
+"id": 181,
+"key": "macho_brace",
+"name": "Macho Brace",
+"type": "stat_boost_held_item"
+},
+{
+"id": 182,
+"key": "exp_share",
+"name": "Exp Share",
+"type": "held_item"
+},
+{
+"id": 183,
+"key": "quick_claw",
+"name": "Quick Claw",
+"type": "held_item"
+},
+{
+"id": 184,
+"key": "soothe_bell",
+"name": "Soothe Bell",
+"type": "held_item"
+},
+{
+"id": 185,
+"key": "mental_herb",
+"name": "Mental Herb",
+"type": "held_item"
+},
+{
+"id": 176,
+"key": "choice_band",
+"name": "Choice Band",
+"type": "held_item"
+},
+{
+"id": 186,
+"key": "choice_band",
+"name": "Choice Band",
+"type": "held_item"
+},
+{
+"id": 187,
+"key": "kings_rock",
+"name": "Kings Rock",
+"type": "evolution_item"
+},
+{
+"id": 188,
+"key": "silver_powder",
+"name": "Silver Powder",
+"type": "held_item"
+},
+{
+"id": 189,
+"key": "amulet_coin",
+"name": "Amulet Coin",
+"type": "held_item"
+},
+{
+"id": 190,
+"key": "cleanse_tag",
+"name": "Cleanse Tag",
+"type": "held_item"
+},
+{
+"id": 191,
+"key": "soul_dew",
+"name": "Soul Dew",
+"type": "held_item"
+},
+{
+"id": 192,
+"key": "deep_sea_tooth",
+"name": "Deep Sea Tooth",
+"type": "evolution_item"
+},
+{
+"id": 193,
+"key": "deep_sea_scale",
+"name": "Deep Sea Scale",
+"type": "evolution_item"
+},
+{
+"id": 194,
+"key": "smoke_ball",
+"name": "Smoke Ball",
+"type": "held_item"
+},
+{
+"id": 195,
+"key": "everstone",
+"name": "Everstone",
+"type": "evolution_item"
+},
+{
+"id": 196,
+"key": "focus_band",
+"name": "Focus Band",
+"type": "held_item"
+},
+{
+"id": 197,
+"key": "lucky_egg",
+"name": "Lucky Egg",
+"type": "held_item"
+},
+{
+"id": 198,
+"key": "scope_lens",
+"name": "Scope Lens",
+"type": "held_item"
+},
+{
+"id": 199,
+"key": "metal_coat",
+"name": "Metal Coat",
+"type": "evolution_item"
+},
+{
+"id": 200,
+"key": "leftovers",
+"name": "Leftovers",
+"type": "held_item"
+},
+{
+"id": 201,
+"key": "dragon_scale",
+"name": "Dragon Scale",
+"type": "evolution_item"
+},
+{
+"id": 202,
+"key": "light_ball",
+"name": "Light Ball",
+"type": "held_item"
+},
+{
+"id": 203,
+"key": "soft_sand",
+"name": "Soft Sand",
+"type": "held_item"
+},
+{
+"id": 204,
+"key": "hard_stone",
+"name": "Hard Stone",
+"type": "held_item"
+},
+{
+"id": 205,
+"key": "miracle_seed",
+"name": "Miracle Seed",
+"type": "held_item"
+},
+{
+"id": 206,
+"key": "black_glasses",
+"name": "Black Glasses",
+"type": "held_item"
+},
+{
+"id": 207,
+"key": "black_belt",
+"name": "Black Belt",
+"type": "held_item"
+},
+{
+"id": 208,
+"key": "magnet",
+"name": "Magnet",
+"type": "held_item"
+},
+{
+"id": 209,
+"key": "mystic_water",
+"name": "Mystic Water",
+"type": "held_item"
+},
+{
+"id": 210,
+"key": "sharp_beak",
+"name": "Sharp Beak",
+"type": "held_item"
+},
+{
+"id": 211,
+"key": "poison_barb",
+"name": "Poison Barb",
+"type": "held_item"
+},
+{
+"id": 212,
+"key": "never_melt_ice",
+"name": "Never Melt Ice",
+"type": "held_item"
+},
+{
+"id": 213,
+"key": "spell_tag",
+"name": "Spell Tag",
+"type": "held_item"
+},
+{
+"id": 214,
+"key": "twisted_spoon",
+"name": "Twisted Spoon",
+"type": "held_item"
+},
+{
+"id": 215,
+"key": "charcoal",
+"name": "Charcoal",
+"type": "held_item"
+},
+{
+"id": 216,
+"key": "dragon_fang",
+"name": "Dragon Fang",
+"type": "held_item"
+},
+{
+"id": 217,
+"key": "silk_scarf",
+"name": "Silk Scarf",
+"type": "held_item"
+},
+{
+"id": 218,
+"key": "up_grade",
+"name": "Up Grade",
+"type": "evolution_item"
+},
+{
+"id": 219,
+"key": "shell_bell",
+"name": "Shell Bell",
+"type": "held_item"
+},
+{
+"id": 220,
+"key": "sea_incense",
+"name": "Sea Incense",
+"type": "incense"
+},
+{
+"id": 221,
+"key": "lax_incense",
+"name": "Lax Incense",
+"type": "incense"
+},
+{
+"id": 222,
+"key": "lucky_punch",
+"name": "Lucky Punch",
+"type": "held_item"
+},
+{
+"id": 223,
+"key": "metal_powder",
+"name": "Metal Powder",
+"type": "held_item"
+},
+{
+"id": 224,
+"key": "thick_club",
+"name": "Thick Club",
+"type": "held_item"
+},
+{
+"id": 225,
+"key": "leek",
+"name": "Leek",
+"type": "held_item"
+},
+{
+"id": 226,
+"key": "0e2",
+"name": "0e2",
+"type": "misc"
+},
+{
+"id": 227,
+"key": "0e3",
+"name": "0e3",
+"type": "misc"
+},
+{
+"id": 228,
+"key": "0e4",
+"name": "0e4",
+"type": "misc"
+},
+{
+"id": 229,
+"key": "0e5",
+"name": "0e5",
+"type": "misc"
+},
+{
+"id": 230,
+"key": "0e6",
+"name": "0e6",
+"type": "misc"
+},
+{
+"id": 231,
+"key": "0e7",
+"name": "0e7",
+"type": "misc"
+},
+{
+"id": 232,
+"key": "0e8",
+"name": "0e8",
+"type": "misc"
+},
+{
+"id": 233,
+"key": "0e9",
+"name": "0e9",
+"type": "misc"
+},
+{
+"id": 234,
+"key": "0ea",
+"name": "0ea",
+"type": "misc"
+},
+{
+"id": 235,
+"key": "0eb",
+"name": "0eb",
+"type": "misc"
+},
+{
+"id": 236,
+"key": "0ec",
+"name": "0ec",
+"type": "misc"
+},
+{
+"id": 237,
+"key": "0ed",
+"name": "0ed",
+"type": "misc"
+},
+{
+"id": 238,
+"key": "0ee",
+"name": "0ee",
+"type": "misc"
+},
+{
+"id": 239,
+"key": "0ef",
+"name": "0ef",
+"type": "misc"
+},
+{
+"id": 240,
+"key": "0f0",
+"name": "0f0",
+"type": "misc"
+},
+{
+"id": 241,
+"key": "0f1",
+"name": "0f1",
+"type": "misc"
+},
+{
+"id": 242,
+"key": "0f2",
+"name": "0f2",
+"type": "misc"
+},
+{
+"id": 243,
+"key": "0f3",
+"name": "0f3",
+"type": "misc"
+},
+{
+"id": 244,
+"key": "0f4",
+"name": "0f4",
+"type": "misc"
+},
+{
+"id": 245,
+"key": "0f5",
+"name": "0f5",
+"type": "misc"
+},
+{
+"id": 246,
+"key": "0f6",
+"name": "0f6",
+"type": "misc"
+},
+{
+"id": 247,
+"key": "0f7",
+"name": "0f7",
+"type": "misc"
+},
+{
+"id": 248,
+"key": "0f8",
+"name": "0f8",
+"type": "misc"
+},
+{
+"id": 249,
+"key": "0f9",
+"name": "0f9",
+"type": "misc"
+},
+{
+"id": 250,
+"key": "0fa",
+"name": "0fa",
+"type": "misc"
+},
+{
+"id": 251,
+"key": "0fb",
+"name": "0fb",
+"type": "misc"
+},
+{
+"id": 252,
+"key": "0fc",
+"name": "0fc",
+"type": "misc"
+},
+{
+"id": 253,
+"key": "0fd",
+"name": "0fd",
+"type": "misc"
+},
+{
+"id": 254,
+"key": "red_scarf",
+"name": "Red Scarf",
+"type": "misc"
+},
+{
+"id": 255,
+"key": "blue_scarf",
+"name": "Blue Scarf",
+"type": "misc"
+},
+{
+"id": 256,
+"key": "pink_scarf",
+"name": "Pink Scarf",
+"type": "misc"
+},
+{
+"id": 257,
+"key": "green_scarf",
+"name": "Green Scarf",
+"type": "misc"
+},
+{
+"id": 258,
+"key": "yellow_scarf",
+"name": "Yellow Scarf",
+"type": "misc"
+},
+{
+"id": 259,
+"key": "mach_bike",
+"name": "Mach Bike",
+"type": "misc"
+},
+{
+"id": 260,
+"key": "coin_case",
+"name": "Coin Case",
+"type": "misc"
+},
+{
+"id": 261,
+"key": "itemfinder",
+"name": "Itemfinder",
+"type": "misc"
+},
+{
+"id": 262,
+"key": "old_rod",
+"name": "Old Rod",
+"type": "misc"
+},
+{
+"id": 263,
+"key": "good_rod",
+"name": "Good Rod",
+"type": "misc"
+},
+{
+"id": 264,
+"key": "super_rod",
+"name": "Super Rod",
+"type": "misc"
+},
+{
+"id": 265,
+"key": "ss_ticket",
+"name": "Ss Ticket",
+"type": "misc"
+},
+{
+"id": 266,
+"key": "contest_pass",
+"name": "Contest Pass",
+"type": "misc"
+},
+{
+"id": 267,
+"key": "10b",
+"name": "10b",
+"type": "misc"
+},
+{
+"id": 268,
+"key": "wailmer_pail",
+"name": "Wailmer Pail",
+"type": "misc"
+},
+{
+"id": 269,
+"key": "devon_goods",
+"name": "Devon Goods",
+"type": "misc"
+},
+{
+"id": 270,
+"key": "soot_sack",
+"name": "Soot Sack",
+"type": "misc"
+},
+{
+"id": 271,
+"key": "basement_key",
+"name": "Basement Key",
+"type": "misc"
+},
+{
+"id": 272,
+"key": "acro_bike",
+"name": "Acro Bike",
+"type": "misc"
+},
+{
+"id": 273,
+"key": "pokeblock_case",
+"name": "Pokeblock Case",
+"type": "misc"
+},
+{
+"id": 274,
+"key": "letter",
+"name": "Letter",
+"type": "misc"
+},
+{
+"id": 275,
+"key": "eon_ticket",
+"name": "Eon Ticket",
+"type": "misc"
+},
+{
+"id": 276,
+"key": "red_orb",
+"name": "Red Orb",
+"type": "primal_orb"
+},
+{
+"id": 277,
+"key": "blue_orb",
+"name": "Blue Orb",
+"type": "primal_orb"
+},
+{
+"id": 278,
+"key": "scanner",
+"name": "Scanner",
+"type": "misc"
+},
+{
+"id": 279,
+"key": "go_goggles",
+"name": "Go Goggles",
+"type": "misc"
+},
+{
+"id": 280,
+"key": "meteorite",
+"name": "Meteorite",
+"type": "misc"
+},
+{
+"id": 281,
+"key": "room_1_key",
+"name": "Room 1 Key",
+"type": "misc"
+},
+{
+"id": 282,
+"key": "room_2_key",
+"name": "Room 2 Key",
+"type": "misc"
+},
+{
+"id": 283,
+"key": "room_4_key",
+"name": "Room 4 Key",
+"type": "misc"
+},
+{
+"id": 284,
+"key": "room_6_key",
+"name": "Room 6 Key",
+"type": "misc"
+},
+{
+"id": 285,
+"key": "storage_key",
+"name": "Storage Key",
+"type": "misc"
+},
+{
+"id": 286,
+"key": "root_fossil",
+"name": "Root Fossil",
+"type": "fossil"
+},
+{
+"id": 287,
+"key": "claw_fossil",
+"name": "Claw Fossil",
+"type": "fossil"
+},
+{
+"id": 288,
+"key": "devon_scope",
+"name": "Devon Scope",
+"type": "misc"
+},
+{
+"id": 339,
+"key": "tm51",
+"name": "TM51",
+"type": "misc"
+},
+{
+"id": 340,
+"key": "tm52",
+"name": "TM52",
+"type": "misc"
+},
+{
+"id": 341,
+"key": "tm53",
+"name": "TM53",
+"type": "misc"
+},
+{
+"id": 342,
+"key": "tm54",
+"name": "TM54",
+"type": "misc"
+},
+{
+"id": 343,
+"key": "tm55",
+"name": "TM55",
+"type": "misc"
+},
+{
+"id": 344,
+"key": "tm56",
+"name": "TM56",
+"type": "misc"
+},
+{
+"id": 345,
+"key": "tm57",
+"name": "TM57",
+"type": "misc"
+},
+{
+"id": 346,
+"key": "tm58",
+"name": "TM58",
+"type": "misc"
+},
+{
+"id": 347,
+"key": "15b",
+"name": "15b",
+"type": "misc"
+},
+{
+"id": 348,
+"key": "15c",
+"name": "15c",
+"type": "misc"
+},
+{
+"id": 349,
+"key": "oaks_parcel",
+"name": "Oaks Parcel",
+"type": "misc"
+},
+{
+"id": 350,
+"key": "poke_flute",
+"name": "Poke Flute",
+"type": "misc"
+},
+{
+"id": 351,
+"key": "secret_key",
+"name": "Secret Key",
+"type": "misc"
+},
+{
+"id": 352,
+"key": "bike_voucher",
+"name": "Bike Voucher",
+"type": "misc"
+},
+{
+"id": 353,
+"key": "gold_teeth",
+"name": "Gold Teeth",
+"type": "misc"
+},
+{
+"id": 354,
+"key": "old_amber",
+"name": "Old Amber",
+"type": "fossil"
+},
+{
+"id": 355,
+"key": "card_key",
+"name": "Card Key",
+"type": "misc"
+},
+{
+"id": 356,
+"key": "lift_key",
+"name": "Lift Key",
+"type": "misc"
+},
+{
+"id": 357,
+"key": "helix_fossil",
+"name": "Helix Fossil",
+"type": "fossil"
+},
+{
+"id": 358,
+"key": "dome_fossil",
+"name": "Dome Fossil",
+"type": "fossil"
+},
+{
+"id": 359,
+"key": "silph_scope",
+"name": "Silph Scope",
+"type": "misc"
+},
+{
+"id": 360,
+"key": "bicycle",
+"name": "Bicycle",
+"type": "misc"
+},
+{
+"id": 361,
+"key": "town_map",
+"name": "Town Map",
+"type": "misc"
+},
+{
+"id": 362,
+"key": "vs_seeker",
+"name": "Vs Seeker",
+"type": "misc"
+},
+{
+"id": 363,
+"key": "fame_checker",
+"name": "Fame Checker",
+"type": "misc"
+},
+{
+"id": 364,
+"key": "tm_case",
+"name": "Tm Case",
+"type": "misc"
+},
+{
+"id": 365,
+"key": "berry_pouch",
+"name": "Berry Pouch",
+"type": "misc"
+},
+{
+"id": 366,
+"key": "teachy_tv",
+"name": "Teachy Tv",
+"type": "misc"
+},
+{
+"id": 367,
+"key": "tri_pass",
+"name": "Tri Pass",
+"type": "misc"
+},
+{
+"id": 368,
+"key": "rainbow_pass",
+"name": "Rainbow Pass",
+"type": "misc"
+},
+{
+"id": 369,
+"key": "tea",
+"name": "Tea",
+"type": "misc"
+},
+{
+"id": 370,
+"key": "mystic_ticket",
+"name": "Mystic Ticket",
+"type": "misc"
+},
+{
+"id": 371,
+"key": "aurora_ticket",
+"name": "Aurora Ticket",
+"type": "misc"
+},
+{
+"id": 372,
+"key": "powder_jar",
+"name": "Powder Jar",
+"type": "misc"
+},
+{
+"id": 373,
+"key": "ruby",
+"name": "Ruby",
+"type": "misc"
+},
+{
+"id": 374,
+"key": "sapphire",
+"name": "Sapphire",
+"type": "misc"
+},
+{
+"id": 375,
+"key": "n_a",
+"name": "N A",
+"type": "misc"
+},
+{
+"id": 114,
+"key": "rare_bone",
+"name": "Rare Bone",
+"type": "sellable"
+},
+{
+"id": 228,
+"key": "pearl_string",
+"name": "Pearl String",
+"type": "sellable"
+},
+{
+"id": 229,
+"key": "big_nugget",
+"name": "Big Nugget",
+"type": "sellable"
+},
+{
+"id": 513,
+"key": "comet_shard",
+"name": "Comet Shard",
+"type": "sellable"
+},
+{
+"id": 514,
+"key": "balm_mushroom",
+"name": "Balm Mushroom",
+"type": "sellable"
+},
+{
+"id": 72,
+"key": "honey",
+"name": "Honey",
+"type": "field_use"
+},
+{
+"id": 515,
+"key": "big_malasada",
+"name": "Big Malasada",
+"type": "food_status_recovery"
+},
+{
+"id": 516,
+"key": "casteliacone",
+"name": "Casteliacone",
+"type": "food_status_recovery"
+},
+{
+"id": 517,
+"key": "lumiose_galette",
+"name": "Lumiose Galette",
+"type": "food_status_recovery"
+},
+{
+"id": 518,
+"key": "rage_candy_bar",
+"name": "Rage Candy Bar",
+"type": "food_status_recovery"
+},
+{
+"id": 519,
+"key": "shalour_sable",
+"name": "Shalour Sable",
+"type": "food_status_recovery"
+},
+{
+"id": 520,
+"key": "old_gateau",
+"name": "Old Gateau",
+"type": "food_status_recovery"
+},
+{
+"id": 521,
+"key": "skull_fossil",
+"name": "Skull Fossil",
+"type": "fossil"
+},
+{
+"id": 522,
+"key": "armor_fossil",
+"name": "Armor Fossil",
+"type": "fossil"
+},
+{
+"id": 523,
+"key": "cover_fossil",
+"name": "Cover Fossil",
+"type": "fossil"
+},
+{
+"id": 524,
+"key": "plume_fossil",
+"name": "Plume Fossil",
+"type": "fossil"
+},
+{
+"id": 525,
+"key": "jaw_fossil",
+"name": "Jaw Fossil",
+"type": "fossil"
+},
+{
+"id": 526,
+"key": "sail_fossil",
+"name": "Sail Fossil",
+"type": "fossil"
+},
+{
+"id": 244,
+"key": "power_bracer",
+"name": "Power Bracer",
+"type": "stat_boost_held_item"
+},
+{
+"id": 245,
+"key": "power_belt",
+"name": "Power Belt",
+"type": "stat_boost_held_item"
+},
+{
+"id": 246,
+"key": "power_lens",
+"name": "Power Lens",
+"type": "stat_boost_held_item"
+},
+{
+"id": 247,
+"key": "power_band",
+"name": "Power Band",
+"type": "stat_boost_held_item"
+},
+{
+"id": 248,
+"key": "power_anklet",
+"name": "Power Anklet",
+"type": "stat_boost_held_item"
+},
+{
+"id": 249,
+"key": "power_weight",
+"name": "Power Weight",
+"type": "stat_boost_held_item"
+},
+{
+"id": 532,
+"key": "adamant_orb",
+"name": "Adamant Orb",
+"type": "held_item"
+},
+{
+"id": 533,
+"key": "lustrous_orb",
+"name": "Lustrous Orb",
+"type": "held_item"
+},
+{
+"id": 534,
+"key": "griseous_orb",
+"name": "Griseous Orb",
+"type": "held_item"
+},
+{
+"id": 235,
+"key": "expert_belt",
+"name": "Expert Belt",
+"type": "held_item"
+},
+{
+"id": 236,
+"key": "power_herb",
+"name": "Power Herb",
+"type": "held_item"
+},
+{
+"id": 237,
+"key": "wide_lens",
+"name": "Wide Lens",
+"type": "held_item"
+},
+{
+"id": 238,
+"key": "zoom_lens",
+"name": "Zoom Lens",
+"type": "held_item"
+},
+{
+"id": 239,
+"key": "destiny_knot",
+"name": "Destiny Knot",
+"type": "held_item"
+},
+{
+"id": 240,
+"key": "smooth_rock",
+"name": "Smooth Rock",
+"type": "held_item"
+},
+{
+"id": 241,
+"key": "damp_rock",
+"name": "Damp Rock",
+"type": "held_item"
+},
+{
+"id": 242,
+"key": "heat_rock",
+"name": "Heat Rock",
+"type": "held_item"
+},
+{
+"id": 243,
+"key": "icy_rock",
+"name": "Icy Rock",
+"type": "held_item"
+},
+{
+"id": 250,
+"key": "big_root",
+"name": "Big Root",
+"type": "held_item"
+},
+{
+"id": 90,
+"key": "light_clay",
+"name": "Light Clay",
+"type": "held_item"
+},
+{
+"id": 493,
+"key": "safety_goggles",
+"name": "Safety Goggles",
+"type": "held_item"
+},
+{
+"id": 226,
+"key": "rocky_helmet",
+"name": "Rocky Helmet",
+"type": "held_item"
+},
+{
+"id": 227,
+"key": "weakness_policy",
+"name": "Weakness Policy",
+"type": "held_item"
+},
+{
+"id": 494,
+"key": "assault_vest",
+"name": "Assault Vest",
+"type": "held_item"
+},
+{
+"id": 495,
+"key": "eviolite",
+"name": "Eviolite",
+"type": "held_item"
+},
+{
+"id": 563,
+"key": "absorb_bulb",
+"name": "Absorb Bulb",
+"type": "held_item"
+},
+{
+"id": 564,
+"key": "air_balloon",
+"name": "Air Balloon",
+"type": "held_item"
+},
+{
+"id": 565,
+"key": "adrenaline_orb",
+"name": "Adrenaline Orb",
+"type": "held_item"
+},
+{
+"id": 566,
+"key": "binding_band",
+"name": "Binding Band",
+"type": "held_item"
+},
+{
+"id": 567,
+"key": "cell_battery",
+"name": "Cell Battery",
+"type": "held_item"
+},
+{
+"id": 568,
+"key": "eject_button",
+"name": "Eject Button",
+"type": "held_item"
+},
+{
+"id": 569,
+"key": "float_stone",
+"name": "Float Stone",
+"type": "held_item"
+},
+{
+"id": 570,
+"key": "focus_sash",
+"name": "Focus Sash",
+"type": "held_item"
+},
+{
+"id": 571,
+"key": "grip_claw",
+"name": "Grip Claw",
+"type": "held_item"
+},
+{
+"id": 572,
+"key": "iron_ball",
+"name": "Iron Ball",
+"type": "held_item"
+},
+{
+"id": 573,
+"key": "lagging_tail",
+"name": "Lagging Tail",
+"type": "held_item"
+},
+{
+"id": 574,
+"key": "luminous_moss",
+"name": "Luminous Moss",
+"type": "held_item"
+},
+{
+"id": 575,
+"key": "quick_powder",
+"name": "Quick Powder",
+"type": "held_item"
+},
+{
+"id": 576,
+"key": "metronome",
+"name": "Metronome",
+"type": "held_item"
+},
+{
+"id": 577,
+"key": "muscle_band",
+"name": "Muscle Band",
+"type": "held_item"
+},
+{
+"id": 578,
+"key": "protective_pads",
+"name": "Protective Pads",
+"type": "held_item"
+},
+{
+"id": 579,
+"key": "red_card",
+"name": "Red Card",
+"type": "held_item"
+},
+{
+"id": 580,
+"key": "ring_target",
+"name": "Ring Target",
+"type": "held_item"
+},
+{
+"id": 581,
+"key": "shed_shell",
+"name": "Shed Shell",
+"type": "held_item"
+},
+{
+"id": 582,
+"key": "snowball",
+"name": "Snowball",
+"type": "held_item"
+},
+{
+"id": 583,
+"key": "sticky_barb",
+"name": "Sticky Barb",
+"type": "held_item"
+},
+{
+"id": 584,
+"key": "terrain_extender",
+"name": "Terrain Extender",
+"type": "held_item"
+},
+{
+"id": 585,
+"key": "wise_glasses",
+"name": "Wise Glasses",
+"type": "held_item"
+},
+{
+"id": 586,
+"key": "electric_seed",
+"name": "Electric Seed",
+"type": "held_item"
+},
+{
+"id": 587,
+"key": "grassy_seed",
+"name": "Grassy Seed",
+"type": "held_item"
+},
+{
+"id": 588,
+"key": "misty_seed",
+"name": "Misty Seed",
+"type": "held_item"
+},
+{
+"id": 589,
+"key": "psychic_seed",
+"name": "Psychic Seed",
+"type": "held_item"
+},
+{
+"id": 55,
+"key": "life_orb",
+"name": "Life Orb",
+"type": "held_item"
+},
+{
+"id": 56,
+"key": "toxic_orb",
+"name": "Toxic Orb",
+"type": "held_item"
+},
+{
+"id": 57,
+"key": "flame_orb",
+"name": "Flame Orb",
+"type": "held_item"
+},
+{
+"id": 58,
+"key": "black_sludge",
+"name": "Black Sludge",
+"type": "held_item"
+},
+{
+"id": 177,
+"key": "choice_specs",
+"name": "Choice Specs",
+"type": "held_item"
+},
+{
+"id": 178,
+"key": "choice_scarf",
+"name": "Choice Scarf",
+"type": "held_item"
+},
+{
+"id": 252,
+"key": "luck_incense",
+"name": "Luck Incense",
+"type": "incense"
+},
+{
+"id": 253,
+"key": "full_incense",
+"name": "Full Incense",
+"type": "incense"
+},
+{
+"id": 254,
+"key": "odd_incense",
+"name": "Odd Incense",
+"type": "incense"
+},
+{
+"id": 255,
+"key": "pure_incense",
+"name": "Pure Incense",
+"type": "incense"
+},
+{
+"id": 256,
+"key": "rock_incense",
+"name": "Rock Incense",
+"type": "incense"
+},
+{
+"id": 257,
+"key": "rose_incense",
+"name": "Rose Incense",
+"type": "incense"
+},
+{
+"id": 258,
+"key": "wave_incense",
+"name": "Wave Incense",
+"type": "incense"
+},
+{
+"id": 590,
+"key": "normal_gem",
+"name": "Normal Gem",
+"type": "gem"
+},
+{
+"id": 591,
+"key": "fighting_gem",
+"name": "Fighting Gem",
+"type": "gem"
+},
+{
+"id": 592,
+"key": "flying_gem",
+"name": "Flying Gem",
+"type": "gem"
+},
+{
+"id": 593,
+"key": "poison_gem",
+"name": "Poison Gem",
+"type": "gem"
+},
+{
+"id": 594,
+"key": "ground_gem",
+"name": "Ground Gem",
+"type": "gem"
+},
+{
+"id": 595,
+"key": "rock_gem",
+"name": "Rock Gem",
+"type": "gem"
+},
+{
+"id": 596,
+"key": "bug_gem",
+"name": "Bug Gem",
+"type": "gem"
+},
+{
+"id": 597,
+"key": "ghost_gem",
+"name": "Ghost Gem",
+"type": "gem"
+},
+{
+"id": 598,
+"key": "steel_gem",
+"name": "Steel Gem",
+"type": "gem"
+},
+{
+"id": 599,
+"key": "fire_gem",
+"name": "Fire Gem",
+"type": "gem"
+},
+{
+"id": 600,
+"key": "water_gem",
+"name": "Water Gem",
+"type": "gem"
+},
+{
+"id": 601,
+"key": "grass_gem",
+"name": "Grass Gem",
+"type": "gem"
+},
+{
+"id": 602,
+"key": "electric_gem",
+"name": "Electric Gem",
+"type": "gem"
+},
+{
+"id": 603,
+"key": "psychic_gem",
+"name": "Psychic Gem",
+"type": "gem"
+},
+{
+"id": 604,
+"key": "ice_gem",
+"name": "Ice Gem",
+"type": "gem"
+},
+{
+"id": 605,
+"key": "dragon_gem",
+"name": "Dragon Gem",
+"type": "gem"
+},
+{
+"id": 606,
+"key": "dark_gem",
+"name": "Dark Gem",
+"type": "gem"
+},
+{
+"id": 607,
+"key": "fairy_gem",
+"name": "Fairy Gem",
+"type": "gem"
+},
+{
+"id": 496,
+"key": "fist_plate",
+"name": "Fist Plate",
+"type": "plate"
+},
+{
+"id": 497,
+"key": "sky_plate",
+"name": "Sky Plate",
+"type": "plate"
+},
+{
+"id": 498,
+"key": "toxic_plate",
+"name": "Toxic Plate",
+"type": "plate"
+},
+{
+"id": 499,
+"key": "earth_plate",
+"name": "Earth Plate",
+"type": "plate"
+},
+{
+"id": 500,
+"key": "stone_plate",
+"name": "Stone Plate",
+"type": "plate"
+},
+{
+"id": 501,
+"key": "insect_plate",
+"name": "Insect Plate",
+"type": "plate"
+},
+{
+"id": 502,
+"key": "spooky_plate",
+"name": "Spooky Plate",
+"type": "plate"
+},
+{
+"id": 503,
+"key": "iron_plate",
+"name": "Iron Plate",
+"type": "plate"
+},
+{
+"id": 504,
+"key": "flame_plate",
+"name": "Flame Plate",
+"type": "plate"
+},
+{
+"id": 505,
+"key": "splash_plate",
+"name": "Splash Plate",
+"type": "plate"
+},
+{
+"id": 506,
+"key": "meadow_plate",
+"name": "Meadow Plate",
+"type": "plate"
+},
+{
+"id": 507,
+"key": "zap_plate",
+"name": "Zap Plate",
+"type": "plate"
+},
+{
+"id": 508,
+"key": "mind_plate",
+"name": "Mind Plate",
+"type": "plate"
+},
+{
+"id": 509,
+"key": "icicle_plate",
+"name": "Icicle Plate",
+"type": "plate"
+},
+{
+"id": 510,
+"key": "draco_plate",
+"name": "Draco Plate",
+"type": "plate"
+},
+{
+"id": 511,
+"key": "dread_plate",
+"name": "Dread Plate",
+"type": "plate"
+},
+{
+"id": 512,
+"key": "pixie_plate",
+"name": "Pixie Plate",
+"type": "plate"
+},
+{
+"id": 353,
+"key": "mega_ring",
+"name": "Mega Ring",
+"type": "misc"
+},
+{
+"id": 445,
+"key": "ultranecrozium_z",
+"name": "Ultranecrozium Z",
+"type": "z_crystal"
+},
+{
+"id": 446,
+"key": "venusaurite",
+"name": "Venusaurite",
+"type": "mega_stone"
+},
+{
+"id": 447,
+"key": "charizardite_x",
+"name": "Charizardite X",
+"type": "mega_stone"
+},
+{
+"id": 448,
+"key": "charizardite_y",
+"name": "Charizardite Y",
+"type": "mega_stone"
+},
+{
+"id": 449,
+"key": "blastoisinite",
+"name": "Blastoisinite",
+"type": "mega_stone"
+},
+{
+"id": 450,
+"key": "beedrillite",
+"name": "Beedrillite",
+"type": "mega_stone"
+},
+{
+"id": 451,
+"key": "pidgeotite",
+"name": "Pidgeotite",
+"type": "mega_stone"
+},
+{
+"id": 452,
+"key": "alakazite",
+"name": "Alakazite",
+"type": "mega_stone"
+},
+{
+"id": 453,
+"key": "slowbronite",
+"name": "Slowbronite",
+"type": "mega_stone"
+},
+{
+"id": 454,
+"key": "gengarite",
+"name": "Gengarite",
+"type": "mega_stone"
+},
+{
+"id": 455,
+"key": "kangaskhanite",
+"name": "Kangaskhanite",
+"type": "mega_stone"
+},
+{
+"id": 456,
+"key": "pinsirite",
+"name": "Pinsirite",
+"type": "mega_stone"
+},
+{
+"id": 457,
+"key": "gyaradosite",
+"name": "Gyaradosite",
+"type": "mega_stone"
+},
+{
+"id": 458,
+"key": "aerodactylite",
+"name": "Aerodactylite",
+"type": "mega_stone"
+},
+{
+"id": 459,
+"key": "mewtwonite_x",
+"name": "Mewtwonite X",
+"type": "mega_stone"
+},
+{
+"id": 460,
+"key": "mewtwonite_y",
+"name": "Mewtwonite Y",
+"type": "mega_stone"
+},
+{
+"id": 461,
+"key": "ampharosite",
+"name": "Ampharosite",
+"type": "mega_stone"
+},
+{
+"id": 462,
+"key": "steelixite",
+"name": "Steelixite",
+"type": "mega_stone"
+},
+{
+"id": 463,
+"key": "scizorite",
+"name": "Scizorite",
+"type": "mega_stone"
+},
+{
+"id": 464,
+"key": "heracronite",
+"name": "Heracronite",
+"type": "mega_stone"
+},
+{
+"id": 465,
+"key": "houndoominite",
+"name": "Houndoominite",
+"type": "mega_stone"
+},
+{
+"id": 466,
+"key": "tyranitarite",
+"name": "Tyranitarite",
+"type": "mega_stone"
+},
+{
+"id": 467,
+"key": "sceptilite",
+"name": "Sceptilite",
+"type": "mega_stone"
+},
+{
+"id": 468,
+"key": "blazikenite",
+"name": "Blazikenite",
+"type": "mega_stone"
+},
+{
+"id": 469,
+"key": "swampertite",
+"name": "Swampertite",
+"type": "mega_stone"
+},
+{
+"id": 470,
+"key": "gardevoirite",
+"name": "Gardevoirite",
+"type": "mega_stone"
+},
+{
+"id": 471,
+"key": "sablenite",
+"name": "Sablenite",
+"type": "mega_stone"
+},
+{
+"id": 472,
+"key": "mawilite",
+"name": "Mawilite",
+"type": "mega_stone"
+},
+{
+"id": 473,
+"key": "aggronite",
+"name": "Aggronite",
+"type": "mega_stone"
+},
+{
+"id": 474,
+"key": "medichamite",
+"name": "Medichamite",
+"type": "mega_stone"
+},
+{
+"id": 475,
+"key": "manectite",
+"name": "Manectite",
+"type": "mega_stone"
+},
+{
+"id": 476,
+"key": "sharpedonite",
+"name": "Sharpedonite",
+"type": "mega_stone"
+},
+{
+"id": 477,
+"key": "cameruptite",
+"name": "Cameruptite",
+"type": "mega_stone"
+},
+{
+"id": 478,
+"key": "altarianite",
+"name": "Altarianite",
+"type": "mega_stone"
+},
+{
+"id": 479,
+"key": "banettite",
+"name": "Banettite",
+"type": "mega_stone"
+},
+{
+"id": 480,
+"key": "absolite",
+"name": "Absolite",
+"type": "mega_stone"
+},
+{
+"id": 481,
+"key": "glalitite",
+"name": "Glalitite",
+"type": "mega_stone"
+},
+{
+"id": 482,
+"key": "salamencite",
+"name": "Salamencite",
+"type": "mega_stone"
+},
+{
+"id": 483,
+"key": "metagrossite",
+"name": "Metagrossite",
+"type": "mega_stone"
+},
+{
+"id": 484,
+"key": "latiasite",
+"name": "Latiasite",
+"type": "mega_stone"
+},
+{
+"id": 485,
+"key": "latiosite",
+"name": "Latiosite",
+"type": "mega_stone"
+},
+{
+"id": 486,
+"key": "lopunnite",
+"name": "Lopunnite",
+"type": "mega_stone"
+},
+{
+"id": 487,
+"key": "garchompite",
+"name": "Garchompite",
+"type": "mega_stone"
+},
+{
+"id": 488,
+"key": "lucarionite",
+"name": "Lucarionite",
+"type": "mega_stone"
+},
+{
+"id": 489,
+"key": "abomasite",
+"name": "Abomasite",
+"type": "mega_stone"
+},
+{
+"id": 490,
+"key": "galladite",
+"name": "Galladite",
+"type": "mega_stone"
+},
+{
+"id": 491,
+"key": "audinite",
+"name": "Audinite",
+"type": "mega_stone"
+},
+{
+"id": 492,
+"key": "diancite",
+"name": "Diancite",
+"type": "mega_stone"
+},
+{
+"id": 539,
+"key": "occa_berry",
+"name": "Occa Berry",
+"type": "misc"
+},
+{
+"id": 540,
+"key": "passho_berry",
+"name": "Passho Berry",
+"type": "misc"
+},
+{
+"id": 541,
+"key": "wacan_berry",
+"name": "Wacan Berry",
+"type": "misc"
+},
+{
+"id": 542,
+"key": "rindo_berry",
+"name": "Rindo Berry",
+"type": "misc"
+},
+{
+"id": 543,
+"key": "yache_berry",
+"name": "Yache Berry",
+"type": "misc"
+},
+{
+"id": 544,
+"key": "chople_berry",
+"name": "Chople Berry",
+"type": "misc"
+},
+{
+"id": 545,
+"key": "kebia_berry",
+"name": "Kebia Berry",
+"type": "misc"
+},
+{
+"id": 546,
+"key": "shuca_berry",
+"name": "Shuca Berry",
+"type": "misc"
+},
+{
+"id": 547,
+"key": "coba_berry",
+"name": "Coba Berry",
+"type": "misc"
+},
+{
+"id": 548,
+"key": "payapa_berry",
+"name": "Payapa Berry",
+"type": "misc"
+},
+{
+"id": 549,
+"key": "tanga_berry",
+"name": "Tanga Berry",
+"type": "misc"
+},
+{
+"id": 550,
+"key": "charti_berry",
+"name": "Charti Berry",
+"type": "misc"
+},
+{
+"id": 551,
+"key": "kasib_berry",
+"name": "Kasib Berry",
+"type": "misc"
+},
+{
+"id": 552,
+"key": "haban_berry",
+"name": "Haban Berry",
+"type": "misc"
+},
+{
+"id": 553,
+"key": "colbur_berry",
+"name": "Colbur Berry",
+"type": "misc"
+},
+{
+"id": 554,
+"key": "babiri_berry",
+"name": "Babiri Berry",
+"type": "misc"
+},
+{
+"id": 555,
+"key": "chilan_berry",
+"name": "Chilan Berry",
+"type": "misc"
+},
+{
+"id": 556,
+"key": "micle_berry",
+"name": "Micle Berry",
+"type": "misc"
+},
+{
+"id": 557,
+"key": "custap_berry",
+"name": "Custap Berry",
+"type": "misc"
+},
+{
+"id": 558,
+"key": "jaboca_berry",
+"name": "Jaboca Berry",
+"type": "misc"
+},
+{
+"id": 559,
+"key": "rowap_berry",
+"name": "Rowap Berry",
+"type": "misc"
+},
+{
+"id": 560,
+"key": "roseli_berry",
+"name": "Roseli Berry",
+"type": "misc"
+},
+{
+"id": 561,
+"key": "kee_berry",
+"name": "Kee Berry",
+"type": "misc"
+},
+{
+"id": 562,
+"key": "maranga_berry",
+"name": "Maranga Berry",
+"type": "misc"
+},
+{
+"id": 52,
+"key": "park_ball",
+"name": "Park Ball",
+"type": "misc"
+},
+{
+"id": 53,
+"key": "cherish_ball",
+"name": "Cherish Ball",
+"type": "misc"
+},
+{
+"id": 60,
+"key": "dusk_ball",
+"name": "Dusk Ball",
+"type": "misc"
+},
+{
+"id": 61,
+"key": "heal_ball",
+"name": "Heal Ball",
+"type": "misc"
+},
+{
+"id": 62,
+"key": "quick_ball",
+"name": "Quick Ball",
+"type": "misc"
+},
+{
+"id": 622,
+"key": "fast_ball",
+"name": "Fast Ball",
+"type": "misc"
+},
+{
+"id": 623,
+"key": "level_ball",
+"name": "Level Ball",
+"type": "misc"
+},
+{
+"id": 624,
+"key": "lure_ball",
+"name": "Lure Ball",
+"type": "misc"
+},
+{
+"id": 625,
+"key": "heavy_ball",
+"name": "Heavy Ball",
+"type": "misc"
+},
+{
+"id": 626,
+"key": "love_ball",
+"name": "Love Ball",
+"type": "misc"
+},
+{
+"id": 627,
+"key": "friend_ball",
+"name": "Friend Ball",
+"type": "misc"
+},
+{
+"id": 628,
+"key": "moon_ball",
+"name": "Moon Ball",
+"type": "misc"
+},
+{
+"id": 629,
+"key": "sport_ball",
+"name": "Sport Ball",
+"type": "misc"
+},
+{
+"id": 630,
+"key": "beast_ball",
+"name": "Beast Ball",
+"type": "misc"
+},
+{
+"id": 631,
+"key": "dream_ball",
+"name": "Dream Ball",
+"type": "misc"
+},
+{
+"id": 634,
+"key": "burn_drive",
+"name": "Burn Drive",
+"type": "drive"
+},
+{
+"id": 635,
+"key": "douse_drive",
+"name": "Douse Drive",
+"type": "drive"
+},
+{
+"id": 636,
+"key": "shock_drive",
+"name": "Shock Drive",
+"type": "drive"
+},
+{
+"id": 637,
+"key": "chill_drive",
+"name": "Chill Drive",
+"type": "drive"
+},
+{
+"id": 638,
+"key": "fighting_memory",
+"name": "Fighting Memory",
+"type": "memory"
+},
+{
+"id": 639,
+"key": "flying_memory",
+"name": "Flying Memory",
+"type": "memory"
+},
+{
+"id": 640,
+"key": "poison_memory",
+"name": "Poison Memory",
+"type": "memory"
+},
+{
+"id": 641,
+"key": "ground_memory",
+"name": "Ground Memory",
+"type": "memory"
+},
+{
+"id": 642,
+"key": "rock_memory",
+"name": "Rock Memory",
+"type": "memory"
+},
+{
+"id": 643,
+"key": "bug_memory",
+"name": "Bug Memory",
+"type": "memory"
+},
+{
+"id": 644,
+"key": "ghost_memory",
+"name": "Ghost Memory",
+"type": "memory"
+},
+{
+"id": 645,
+"key": "steel_memory",
+"name": "Steel Memory",
+"type": "memory"
+},
+{
+"id": 646,
+"key": "fire_memory",
+"name": "Fire Memory",
+"type": "memory"
+},
+{
+"id": 647,
+"key": "water_memory",
+"name": "Water Memory",
+"type": "memory"
+},
+{
+"id": 648,
+"key": "grass_memory",
+"name": "Grass Memory",
+"type": "memory"
+},
+{
+"id": 649,
+"key": "electric_memory",
+"name": "Electric Memory",
+"type": "memory"
+},
+{
+"id": 650,
+"key": "psychic_memory",
+"name": "Psychic Memory",
+"type": "memory"
+},
+{
+"id": 651,
+"key": "ice_memory",
+"name": "Ice Memory",
+"type": "memory"
+},
+{
+"id": 652,
+"key": "dragon_memory",
+"name": "Dragon Memory",
+"type": "memory"
+},
+{
+"id": 653,
+"key": "dark_memory",
+"name": "Dark Memory",
+"type": "memory"
+},
+{
+"id": 654,
+"key": "fairy_memory",
+"name": "Fairy Memory",
+"type": "memory"
+},
+{
+"id": 609,
+"key": "health_wing",
+"name": "Health Wing",
+"type": "hp_wing"
+},
+{
+"id": 610,
+"key": "muscle_wing",
+"name": "Muscle Wing",
+"type": "attack_wing"
+},
+{
+"id": 611,
+"key": "resist_wing",
+"name": "Resist Wing",
+"type": "defense_wing"
+},
+{
+"id": 612,
+"key": "genius_wing",
+"name": "Genius Wing",
+"type": "spatk_wing"
+},
+{
+"id": 613,
+"key": "clever_wing",
+"name": "Clever Wing",
+"type": "spdef_wing"
+},
+{
+"id": 614,
+"key": "swift_wing",
+"name": "Swift Wing",
+"type": "speed_wing"
+},
+{
+"id": 615,
+"key": "pretty_wing",
+"name": "Pretty Wing",
+"type": "sellable"
+},
+{
+"id": 251,
+"key": "odd_keystone",
+"name": "Odd Keystone",
+"type": "sellable"
+},
+{
+"id": 616,
+"key": "bottle_cap",
+"name": "Bottle Cap",
+"type": "sellable"
+},
+{
+"id": 617,
+"key": "gold_bottle_cap",
+"name": "Gold Bottle Cap",
+"type": "sellable"
+},
+{
+"id": 608,
+"key": "ability_capsule",
+"name": "Ability Capsule",
+"type": "ability_gigantamax_modifier"
+},
+{
+"id": 89,
+"key": "dream_mist",
+"name": "Dream Mist",
+"type": "ability_gigantamax_modifier"
+},
+{
+"id": 88,
+"key": "wishing_piece",
+"name": "Wishing Piece",
+"type": "sellable"
+},
+{
+"id": 59,
+"key": "max_powder",
+"name": "Max Powder",
+"type": "ability_gigantamax_modifier"
+},
+{
+"id": 618,
+"key": "red_nectar",
+"name": "Red Nectar",
+"type": "nectar"
+},
+{
+"id": 619,
+"key": "yellow_nectar",
+"name": "Yellow Nectar",
+"type": "nectar"
+},
+{
+"id": 620,
+"key": "pink_nectar",
+"name": "Pink Nectar",
+"type": "nectar"
+},
+{
+"id": 621,
+"key": "purple_nectar",
+"name": "Purple Nectar",
+"type": "nectar"
+},
+{
+"id": 91,
+"key": "link_stone",
+"name": "Link Stone",
+"type": "evolution_stone"
+},
+{
+"id": 99,
+"key": "dusk_stone",
+"name": "Dusk Stone",
+"type": "evolution_stone"
+},
+{
+"id": 100,
+"key": "dawn_stone",
+"name": "Dawn Stone",
+"type": "evolution_stone"
+},
+{
+"id": 101,
+"key": "shiny_stone",
+"name": "Shiny Stone",
+"type": "evolution_stone"
+},
+{
+"id": 102,
+"key": "oval_stone",
+"name": "Oval Stone",
+"type": "evolution_stone"
+},
+{
+"id": 105,
+"key": "ice_stone",
+"name": "Ice Stone",
+"type": "evolution_stone"
+},
+{
+"id": 112,
+"key": "protector",
+"name": "Protector",
+"type": "evolution_item"
+},
+{
+"id": 113,
+"key": "magmarizer",
+"name": "Magmarizer",
+"type": "evolution_item"
+},
+{
+"id": 115,
+"key": "prism_scale",
+"name": "Prism Scale",
+"type": "evolution_item"
+},
+{
+"id": 116,
+"key": "sachet",
+"name": "Sachet",
+"type": "evolution_item"
+},
+{
+"id": 117,
+"key": "whipped_dream",
+"name": "Whipped Dream",
+"type": "evolution_item"
+},
+{
+"id": 230,
+"key": "razor_claw",
+"name": "Razor Claw",
+"type": "evolution_item"
+},
+{
+"id": 231,
+"key": "razor_fang",
+"name": "Razor Fang",
+"type": "evolution_item"
+},
+{
+"id": 232,
+"key": "reaper_cloth",
+"name": "Reaper Cloth",
+"type": "evolution_item"
+},
+{
+"id": 233,
+"key": "dubious_disc",
+"name": "Dubious Disc",
+"type": "evolution_item"
+},
+{
+"id": 234,
+"key": "electirizer",
+"name": "Electirizer",
+"type": "evolution_item"
+},
+{
+"id": 712,
+"key": "sweet_apple",
+"name": "Sweet Apple",
+"type": "evolution_item"
+},
+{
+"id": 713,
+"key": "tart_apple",
+"name": "Tart Apple",
+"type": "evolution_item"
+},
+{
+"id": 714,
+"key": "cracked_pot",
+"name": "Cracked Pot",
+"type": "evolution_item"
+},
+{
+"id": 715,
+"key": "chipped_pot",
+"name": "Chipped Pot",
+"type": "evolution_item"
+},
+{
+"id": 716,
+"key": "strawberry_sweet",
+"name": "Strawberry Sweet",
+"type": "evolution_item"
+},
+{
+"id": 717,
+"key": "berry_sweet",
+"name": "Berry Sweet",
+"type": "evolution_item"
+},
+{
+"id": 718,
+"key": "love_sweet",
+"name": "Love Sweet",
+"type": "evolution_item"
+},
+{
+"id": 719,
+"key": "clover_sweet",
+"name": "Clover Sweet",
+"type": "evolution_item"
+},
+{
+"id": 720,
+"key": "flower_sweet",
+"name": "Flower Sweet",
+"type": "evolution_item"
+},
+{
+"id": 721,
+"key": "ribbon_sweet",
+"name": "Ribbon Sweet",
+"type": "evolution_item"
+},
+{
+"id": 722,
+"key": "star_sweet",
+"name": "Star Sweet",
+"type": "evolution_item"
+},
+{
+"id": 723,
+"key": "galarica_cuff",
+"name": "Galarica Cuff",
+"type": "evolution_item"
+},
+{
+"id": 724,
+"key": "galarica_wreath",
+"name": "Galarica Wreath",
+"type": "evolution_item"
+},
+{
+"id": 726,
+"key": "black_augurite",
+"name": "Black Augurite",
+"type": "evolution_item"
+},
+{
+"id": 727,
+"key": "peat_block",
+"name": "Peat Block",
+"type": "evolution_item"
+},
+{
+"id": 728,
+"key": "hisui_rock",
+"name": "Hisui Rock",
+"type": "evolution_item"
+},
+{
+"id": 535,
+"key": "gracidea",
+"name": "Gracidea",
+"type": "misc"
+},
+{
+"id": 536,
+"key": "dna_splicers",
+"name": "Dna Splicers",
+"type": "misc"
+},
+{
+"id": 537,
+"key": "reveal_glass",
+"name": "Reveal Glass",
+"type": "misc"
+},
+{
+"id": 538,
+"key": "prison_bottle",
+"name": "Prison Bottle",
+"type": "misc"
+},
+{
+"id": 725,
+"key": "reins_of_unity",
+"name": "Reins Of Unity",
+"type": "misc"
+},
+{
+"id": 632,
+"key": "oval_charm",
+"name": "Oval Charm",
+"type": "misc"
+},
+{
+"id": 633,
+"key": "shiny_charm",
+"name": "Shiny Charm",
+"type": "misc"
+},
+{
+"id": 371,
+"key": "catching_charm",
+"name": "Catching Charm",
+"type": "misc"
+},
+{
+"id": 655,
+"key": "rainbow_wing",
+"name": "Rainbow Wing",
+"type": "misc"
+},
+{
+"id": 656,
+"key": "silver_wing",
+"name": "Silver Wing",
+"type": "misc"
+},
+{
+"id": 92,
+"key": "magma_stone",
+"name": "Magma Stone",
+"type": "misc"
+},
+{
+"id": 657,
+"key": "n_solarizer",
+"name": "N Solarizer",
+"type": "misc"
+},
+{
+"id": 658,
+"key": "n_lunarizer",
+"name": "N Lunarizer",
+"type": "misc"
+},
+{
+"id": 659,
+"key": "sun_flute",
+"name": "Sun Flute",
+"type": "misc"
+},
+{
+"id": 660,
+"key": "moon_flute",
+"name": "Moon Flute",
+"type": "misc"
+},
+{
+"id": 661,
+"key": "light_stone",
+"name": "Light Stone",
+"type": "misc"
+},
+{
+"id": 662,
+"key": "dark_stone",
+"name": "Dark Stone",
+"type": "misc"
+},
+{
+"id": 268,
+"key": "dynamax_band",
+"name": "Dynamax Band",
+"type": "misc"
+},
+{
+"id": 663,
+"key": "relic_copper",
+"name": "Relic Copper",
+"type": "relic"
+},
+{
+"id": 664,
+"key": "relic_silver",
+"name": "Relic Silver",
+"type": "relic"
+},
+{
+"id": 665,
+"key": "relic_gold",
+"name": "Relic Gold",
+"type": "relic"
+},
+{
+"id": 666,
+"key": "relic_vase",
+"name": "Relic Vase",
+"type": "relic"
+},
+{
+"id": 667,
+"key": "relic_band",
+"name": "Relic Band",
+"type": "relic"
+},
+{
+"id": 668,
+"key": "relic_statue",
+"name": "Relic Statue",
+"type": "relic"
+},
+{
+"id": 669,
+"key": "relic_crown",
+"name": "Relic Crown",
+"type": "relic"
+},
+{
+"id": 704,
+"key": "eject_pack",
+"name": "Eject Pack",
+"type": "held_item"
+},
+{
+"id": 705,
+"key": "room_service",
+"name": "Room Service",
+"type": "held_item"
+},
+{
+"id": 706,
+"key": "blunder_policy",
+"name": "Blunder Policy",
+"type": "held_item"
+},
+{
+"id": 707,
+"key": "heavy_duty_boots",
+"name": "Heavy Duty Boots",
+"type": "held_item"
+},
+{
+"id": 708,
+"key": "utility_umbrella",
+"name": "Utility Umbrella",
+"type": "held_item"
+},
+{
+"id": 709,
+"key": "throat_spray",
+"name": "Throat Spray",
+"type": "held_item"
+},
+{
+"id": 710,
+"key": "rusted_sword",
+"name": "Rusted Sword",
+"type": "held_item"
+},
+{
+"id": 711,
+"key": "rusted_shield",
+"name": "Rusted Shield",
+"type": "held_item"
+},
+{
+"id": 87,
+"key": "oddish_leaf",
+"name": "Oddish Leaf",
+"type": "misc"
+},
+{
+"id": 118,
+"key": "enigma_berry",
+"name": "Enigma Berry",
+"type": "misc"
+},
+{
+"id": 261,
+"key": "dowsing_machine",
+"name": "Dowsing Machine",
+"type": "misc"
+},
+{
+"id": 266,
+"key": "grubby_hanky",
+"name": "Grubby Hanky",
+"type": "misc"
+},
+{
+"id": 267,
+"key": "uniform",
+"name": "Uniform",
+"type": "misc"
+},
+{
+"id": 270,
+"key": "fashion_case",
+"name": "Fashion Case",
+"type": "misc"
+},
+{
+"id": 273,
+"key": "poke_ball_key_item",
+"name": "Poke Ball Key Item",
+"type": "misc"
+},
+{
+"id": 355,
+"key": "key_card_1",
+"name": "Key Card 1",
+"type": "misc"
+},
+{
+"id": 282,
+"key": "key_card_2",
+"name": "Key Card 2",
+"type": "misc"
+},
+{
+"id": 283,
+"key": "key_card_3",
+"name": "Key Card 3",
+"type": "misc"
+},
+{
+"id": 348,
+"key": "quest_log",
+"name": "Quest Log",
+"type": "misc"
+},
+{
+"id": 351,
+"key": "smelly_socks",
+"name": "Smelly Socks",
+"type": "misc"
+},
+{
+"id": 348,
+"key": "costume_box",
+"name": "Costume Box",
+"type": "misc"
+},
+{
+"id": 119,
+"key": "mega_cuff",
+"name": "Mega Cuff",
+"type": "misc"
+},
+{
+"id": 120,
+"key": "mega_bonnet",
+"name": "Mega Bonnet",
+"type": "misc"
+},
+{
+"id": 527,
+"key": "mega_earing",
+"name": "Mega Earing",
+"type": "misc"
+},
+{
+"id": 528,
+"key": "mega_charm",
+"name": "Mega Charm",
+"type": "misc"
+},
+{
+"id": 529,
+"key": "mega_bracelet",
+"name": "Mega Bracelet",
+"type": "misc"
+},
+{
+"id": 530,
+"key": "mega_anklet",
+"name": "Mega Anklet",
+"type": "misc"
+},
+{
+"id": 531,
+"key": "mega_pendant",
+"name": "Mega Pendant",
+"type": "misc"
+}
+]

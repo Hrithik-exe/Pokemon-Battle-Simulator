@@ -70,7 +70,8 @@
    "sludge_bomb",
    "leech_seed",
    "synthesis"
-  ]
+  ],
+  "item_num": 446
  },
  {
   "id": "charizard_mega_x",
@@ -143,7 +144,8 @@
    "dragon_claw",
    "earthquake",
    "dragon_dance"
-  ]
+  ],
+  "item_num": 447
  },
  {
   "id": "charizard_mega_y",
@@ -216,7 +218,8 @@
    "solar_beam",
    "air_slash",
    "scorching_sands"
-  ]
+  ],
+  "item_num": 448
  },
  {
   "id": "blastoise_mega",
@@ -287,7 +290,8 @@
    "aura_sphere",
    "dark_pulse",
    "shell_smash"
-  ]
+  ],
+  "item_num": 449
  },
  {
   "id": "beedrill_mega",
@@ -360,7 +364,8 @@
    "drill_run",
    "knock_off",
    "u_turn"
-  ]
+  ],
+  "item_num": 450
  },
  {
   "id": "pidgeot_mega",
@@ -433,7 +438,8 @@
    "heat_wave",
    "u_turn",
    "roost"
-  ]
+  ],
+  "item_num": 451
  },
  {
   "id": "alakazam_mega",
@@ -504,7 +510,8 @@
    "focus_blast",
    "shadow_ball",
    "nasty_plot"
-  ]
+  ],
+  "item_num": 452
  },
  {
   "id": "slowbro_mega",
@@ -577,7 +584,8 @@
    "psyshock",
    "nasty_plot",
    "slack_off"
-  ]
+  ],
+  "item_num": 453
  },
  {
   "id": "gengar_mega",
@@ -650,7 +658,8 @@
    "sludge_wave",
    "focus_blast",
    "nasty_plot"
-  ]
+  ],
+  "item_num": 454
  },
  {
   "id": "kangaskhan_mega",
@@ -721,7 +730,8 @@
    "sucker_punch",
    "earthquake",
    "fake_out"
-  ]
+  ],
+  "item_num": 455
  },
  {
   "id": "pinsir_mega",
@@ -793,7 +803,8 @@
    "earthquake",
    "feint",
    "swords_dance"
-  ]
+  ],
+  "item_num": 456
  },
  {
   "id": "gyarados_mega",
@@ -866,7 +877,8 @@
    "crunch",
    "earthquake",
    "dragon_dance"
-  ]
+  ],
+  "item_num": 457
  },
  {
   "id": "aerodactyl_mega",
@@ -939,7 +951,8 @@
    "dual_wingbeat",
    "earthquake",
    "dragon_dance"
-  ]
+  ],
+  "item_num": 458
  },
  {
   "id": "mewtwo_mega_x",
@@ -1011,7 +1024,8 @@
    "power_up_punch",
    "stone_edge",
    "fire_punch"
-  ]
+  ],
+  "item_num": 459
  },
  {
   "id": "mewtwo_mega_y",
@@ -1082,7 +1096,8 @@
    "thunderbolt",
    "aura_sphere",
    "nasty_plot"
-  ]
+  ],
+  "item_num": 460
  },
  {
   "id": "ampharos_mega",
@@ -1154,7 +1169,8 @@
    "focus_blast",
    "dragon_pulse",
    "volt_switch"
-  ]
+  ],
+  "item_num": 461
  },
  {
   "id": "steelix_mega",
@@ -1227,7 +1243,8 @@
    "earthquake",
    "body_press",
    "curse"
-  ]
+  ],
+  "item_num": 462
  },
  {
   "id": "scizor_mega",
@@ -1300,7 +1317,8 @@
    "bullet_punch",
    "swords_dance",
    "roost"
-  ]
+  ],
+  "item_num": 463
  },
  {
   "id": "heracross_mega",
@@ -1373,7 +1391,8 @@
    "close_combat",
    "rock_blast",
    "swords_dance"
-  ]
+  ],
+  "item_num": 464
  },
  {
   "id": "houndoom_mega",
@@ -1446,7 +1465,8 @@
    "fiery_wrath",
    "scorching_sands",
    "nasty_plot"
-  ]
+  ],
+  "item_num": 465
  },
  {
   "id": "tyranitar_mega",
@@ -1519,7 +1539,8 @@
    "crunch",
    "earthquake",
    "dragon_dance"
-  ]
+  ],
+  "item_num": 466
  },
  {
   "id": "sceptile_mega",
@@ -1591,7 +1612,8 @@
    "dual_chop",
    "earthquake",
    "dragon_dance"
-  ]
+  ],
+  "item_num": 467
  },
  {
   "id": "blaziken_mega",
@@ -1664,7 +1686,8 @@
    "low_kick",
    "knock_off",
    "swords_dance"
-  ]
+  ],
+  "item_num": 468
  },
  {
   "id": "swampert_mega",
@@ -1737,7 +1760,8 @@
    "earthquake",
    "ice_punch",
    "rain_dance"
-  ]
+  ],
+  "item_num": 469
  },
  {
   "id": "gardevoir_mega",
@@ -1810,7 +1834,8 @@
    "hyper_voice",
    "mystical_fire",
    "will_o_wisp"
-  ]
+  ],
+  "item_num": 470
  },
  {
   "id": "sableye_mega",
@@ -1883,7 +1908,8 @@
    "fake_out",
    "toxic",
    "recover"
-  ]
+  ],
+  "item_num": 471
  },
  {
   "id": "mawile_mega",
@@ -1956,7 +1982,8 @@
    "sucker_punch",
    "knock_off",
    "swords_dance"
-  ]
+  ],
+  "item_num": 472
  },
  {
   "id": "aggron_mega",
@@ -2028,7 +2055,8 @@
    "earthquake",
    "toxic",
    "stealth_rock"
-  ]
+  ],
+  "item_num": 473
  },
  {
   "id": "medicham_mega",
@@ -2101,7 +2129,8 @@
    "zen_headbutt",
    "ice_punch",
    "fake_out"
-  ]
+  ],
+  "item_num": 474
  },
  {
   "id": "manectric_mega",
@@ -2172,7 +2201,8 @@
    "flamethrower",
    "volt_switch",
    "hidden_power"
-  ]
+  ],
+  "item_num": 475
  },
  {
   "id": "sharpedo_mega",
@@ -2245,7 +2275,8 @@
    "crunch",
    "psychic_fangs",
    "protect"
-  ]
+  ],
+  "item_num": 476
  },
  {
   "id": "camerupt_mega",
@@ -2318,7 +2349,8 @@
    "earth_power",
    "nature_power",
    "stealth_rock"
-  ]
+  ],
+  "item_num": 477
  },
  {
   "id": "altaria_mega",
@@ -2391,7 +2423,8 @@
    "earthquake",
    "dragon_dance",
    "roost"
-  ]
+  ],
+  "item_num": 478
  },
  {
   "id": "banette_mega",
@@ -2462,7 +2495,8 @@
    "gunk_shot",
    "destiny_bond",
    "taunt"
-  ]
+  ],
+  "item_num": 479
  },
  {
   "id": "absol_mega",
@@ -2533,7 +2567,8 @@
    "pursuit",
    "fire_blast",
    "iron_tail"
-  ]
+  ],
+  "item_num": 480
  },
  {
   "id": "glalie_mega",
@@ -2604,7 +2639,8 @@
    "earthquake",
    "explosion",
    "spikes"
-  ]
+  ],
+  "item_num": 481
  },
  {
   "id": "salamence_mega",
@@ -2677,7 +2713,8 @@
    "earthquake",
    "dragon_dance",
    "roost"
-  ]
+  ],
+  "item_num": 482
  },
  {
   "id": "metagross_mega",
@@ -2750,7 +2787,8 @@
    "zen_headbutt",
    "hammer_arm",
    "ice_punch"
-  ]
+  ],
+  "item_num": 483
  },
  {
   "id": "latias_mega",
@@ -2823,7 +2861,8 @@
    "aura_sphere",
    "calm_mind",
    "recover"
-  ]
+  ],
+  "item_num": 484
  },
  {
   "id": "latios_mega",
@@ -2896,7 +2935,8 @@
    "zen_headbutt",
    "earthquake",
    "dragon_dance"
-  ]
+  ],
+  "item_num": 485
  },
  {
   "id": "lopunny_mega",
@@ -2968,7 +3008,8 @@
    "close_combat",
    "play_rough",
    "power_up_punch"
-  ]
+  ],
+  "item_num": 486
  },
  {
   "id": "garchomp_mega",
@@ -3041,7 +3082,8 @@
    "earthquake",
    "crunch",
    "swords_dance"
-  ]
+  ],
+  "item_num": 487
  },
  {
   "id": "lucario_mega",
@@ -3114,7 +3156,8 @@
    "meteor_mash",
    "blaze_kick",
    "swords_dance"
-  ]
+  ],
+  "item_num": 488
  },
  {
   "id": "abomasnow_mega",
@@ -3187,7 +3230,8 @@
    "wood_hammer",
    "earthquake",
    "giga_drain"
-  ]
+  ],
+  "item_num": 489
  },
  {
   "id": "gallade_mega",
@@ -3260,7 +3304,8 @@
    "drain_punch",
    "shadow_sneak",
    "bulk_up"
-  ]
+  ],
+  "item_num": 490
  },
  {
   "id": "audino_mega",
@@ -3332,7 +3377,8 @@
    "calm_mind",
    "wish",
    "protect"
-  ]
+  ],
+  "item_num": 491
  },
  {
   "id": "diancie_mega",
@@ -3405,6 +3451,7 @@
    "moonblast",
    "earth_power",
    "mystical_fire"
-  ]
+  ],
+  "item_num": 492
  }
 ]

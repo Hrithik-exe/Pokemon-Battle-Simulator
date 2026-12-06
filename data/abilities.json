@@ -1,0 +1,1780 @@
+[
+{
+"id": 1,
+"key": "STENCH",
+"name": "Stench",
+"desc": "",
+"engine": true
+},
+{
+"id": 2,
+"key": "DRIZZLE",
+"name": "Drizzle",
+"desc": "",
+"engine": true
+},
+{
+"id": 3,
+"key": "SPEED_BOOST",
+"name": "Speed Boost",
+"desc": "",
+"engine": true
+},
+{
+"id": 4,
+"key": "BATTLE_ARMOR",
+"name": "Battle Armor",
+"desc": "",
+"engine": true
+},
+{
+"id": 5,
+"key": "STURDY",
+"name": "Sturdy",
+"desc": "",
+"engine": true
+},
+{
+"id": 6,
+"key": "DAMP",
+"name": "Damp",
+"desc": "",
+"engine": true
+},
+{
+"id": 7,
+"key": "LIMBER",
+"name": "Limber",
+"desc": "",
+"engine": true
+},
+{
+"id": 8,
+"key": "SAND_VEIL",
+"name": "Sand Veil",
+"desc": "",
+"engine": true
+},
+{
+"id": 9,
+"key": "STATIC",
+"name": "Static",
+"desc": "",
+"engine": true
+},
+{
+"id": 10,
+"key": "VOLT_ABSORB",
+"name": "Volt Absorb",
+"desc": "",
+"engine": true
+},
+{
+"id": 11,
+"key": "WATER_ABSORB",
+"name": "Water Absorb",
+"desc": "",
+"engine": true
+},
+{
+"id": 12,
+"key": "OBLIVIOUS",
+"name": "Oblivious",
+"desc": "",
+"engine": true
+},
+{
+"id": 13,
+"key": "CLOUD_NINE",
+"name": "Cloud Nine",
+"desc": "",
+"engine": true
+},
+{
+"id": 14,
+"key": "COMPOUND_EYES",
+"name": "Compound Eyes",
+"desc": "",
+"engine": true
+},
+{
+"id": 15,
+"key": "INSOMNIA",
+"name": "Insomnia",
+"desc": "",
+"engine": true
+},
+{
+"id": 16,
+"key": "COLOR_CHANGE",
+"name": "Color Change",
+"desc": "",
+"engine": true
+},
+{
+"id": 17,
+"key": "IMMUNITY",
+"name": "Immunity",
+"desc": "",
+"engine": true
+},
+{
+"id": 18,
+"key": "FLASH_FIRE",
+"name": "Flash Fire",
+"desc": "",
+"engine": true
+},
+{
+"id": 19,
+"key": "SHIELD_DUST",
+"name": "Shield Dust",
+"desc": "",
+"engine": true
+},
+{
+"id": 20,
+"key": "OWN_TEMPO",
+"name": "Own Tempo",
+"desc": "",
+"engine": true
+},
+{
+"id": 21,
+"key": "SUCTION_CUPS",
+"name": "Suction Cups",
+"desc": "",
+"engine": true
+},
+{
+"id": 22,
+"key": "INTIMIDATE",
+"name": "Intimidate",
+"desc": "",
+"engine": true
+},
+{
+"id": 23,
+"key": "SHADOW_TAG",
+"name": "Shadow Tag",
+"desc": "",
+"engine": true
+},
+{
+"id": 24,
+"key": "ROUGH_SKIN",
+"name": "Rough Skin",
+"desc": "",
+"engine": true
+},
+{
+"id": 25,
+"key": "WONDER_GUARD",
+"name": "Wonder Guard",
+"desc": "",
+"engine": true
+},
+{
+"id": 26,
+"key": "LEVITATE",
+"name": "Levitate",
+"desc": "",
+"engine": true
+},
+{
+"id": 27,
+"key": "EFFECT_SPORE",
+"name": "Effect Spore",
+"desc": "",
+"engine": true
+},
+{
+"id": 28,
+"key": "SYNCHRONIZE",
+"name": "Synchronize",
+"desc": "",
+"engine": true
+},
+{
+"id": 29,
+"key": "CLEAR_BODY",
+"name": "Clear Body",
+"desc": "",
+"engine": true
+},
+{
+"id": 30,
+"key": "NATURAL_CURE",
+"name": "Natural Cure",
+"desc": "",
+"engine": true
+},
+{
+"id": 31,
+"key": "LIGHTNING_ROD",
+"name": "Lightning Rod",
+"desc": "",
+"engine": true
+},
+{
+"id": 32,
+"key": "SERENE_GRACE",
+"name": "Serene Grace",
+"desc": "",
+"engine": true
+},
+{
+"id": 33,
+"key": "SWIFT_SWIM",
+"name": "Swift Swim",
+"desc": "",
+"engine": true
+},
+{
+"id": 34,
+"key": "CHLOROPHYLL",
+"name": "Chlorophyll",
+"desc": "",
+"engine": true
+},
+{
+"id": 35,
+"key": "ILLUMINATE",
+"name": "Illuminate",
+"desc": "",
+"engine": true
+},
+{
+"id": 36,
+"key": "TRACE",
+"name": "Trace",
+"desc": "",
+"engine": true
+},
+{
+"id": 37,
+"key": "HUGE_POWER",
+"name": "Huge Power",
+"desc": "",
+"engine": true
+},
+{
+"id": 38,
+"key": "POISON_POINT",
+"name": "Poison Point",
+"desc": "",
+"engine": true
+},
+{
+"id": 39,
+"key": "INNER_FOCUS",
+"name": "Inner Focus",
+"desc": "",
+"engine": true
+},
+{
+"id": 40,
+"key": "MAGMA_ARMOR",
+"name": "Magma Armor",
+"desc": "Can't be frozen solid.",
+"engine": true
+},
+{
+"id": 41,
+"key": "WATER_VEIL",
+"name": "Water Veil",
+"desc": "",
+"engine": true
+},
+{
+"id": 42,
+"key": "MAGNET_PULL",
+"name": "Magnet Pull",
+"desc": "",
+"engine": true
+},
+{
+"id": 43,
+"key": "SOUNDPROOF",
+"name": "Soundproof",
+"desc": "",
+"engine": true
+},
+{
+"id": 44,
+"key": "RAIN_DISH",
+"name": "Rain Dish",
+"desc": "",
+"engine": true
+},
+{
+"id": 45,
+"key": "SAND_STREAM",
+"name": "Sand Stream",
+"desc": "",
+"engine": true
+},
+{
+"id": 46,
+"key": "PRESSURE",
+"name": "Pressure",
+"desc": "",
+"engine": true
+},
+{
+"id": 47,
+"key": "THICK_FAT",
+"name": "Thick Fat",
+"desc": "",
+"engine": true
+},
+{
+"id": 48,
+"key": "EARLY_BIRD",
+"name": "Early Bird",
+"desc": "",
+"engine": true
+},
+{
+"id": 49,
+"key": "FLAME_BODY",
+"name": "Flame Body",
+"desc": "",
+"engine": true
+},
+{
+"id": 50,
+"key": "RUN_AWAY",
+"name": "Run Away",
+"desc": "",
+"engine": true
+},
+{
+"id": 51,
+"key": "KEEN_EYE",
+"name": "Keen Eye",
+"desc": "",
+"engine": true
+},
+{
+"id": 52,
+"key": "HYPER_CUTTER",
+"name": "Hyper Cutter",
+"desc": "",
+"engine": true
+},
+{
+"id": 53,
+"key": "PICKUP",
+"name": "Pickup",
+"desc": "",
+"engine": true
+},
+{
+"id": 54,
+"key": "TRUANT",
+"name": "Truant",
+"desc": "",
+"engine": true
+},
+{
+"id": 55,
+"key": "HUSTLE",
+"name": "Hustle",
+"desc": "",
+"engine": true
+},
+{
+"id": 56,
+"key": "CUTE_CHARM",
+"name": "Cute Charm",
+"desc": "",
+"engine": true
+},
+{
+"id": 57,
+"key": "PLUS",
+"name": "Plus",
+"desc": "",
+"engine": true
+},
+{
+"id": 58,
+"key": "MINUS",
+"name": "Minus",
+"desc": "",
+"engine": true
+},
+{
+"id": 59,
+"key": "FORECAST",
+"name": "Forecast",
+"desc": "",
+"engine": true
+},
+{
+"id": 60,
+"key": "STICKY_HOLD",
+"name": "Sticky Hold",
+"desc": "",
+"engine": true
+},
+{
+"id": 61,
+"key": "SHED_SKIN",
+"name": "Shed Skin",
+"desc": "",
+"engine": true
+},
+{
+"id": 62,
+"key": "GUTS",
+"name": "Guts",
+"desc": "",
+"engine": true
+},
+{
+"id": 63,
+"key": "MARVEL_SCALE",
+"name": "Marvel Scale",
+"desc": "",
+"engine": true
+},
+{
+"id": 64,
+"key": "LIQUID_OOZE",
+"name": "Liquid Ooze",
+"desc": "",
+"engine": true
+},
+{
+"id": 65,
+"key": "OVERGROW",
+"name": "Overgrow",
+"desc": "",
+"engine": true
+},
+{
+"id": 66,
+"key": "BLAZE",
+"name": "Blaze",
+"desc": "",
+"engine": true
+},
+{
+"id": 67,
+"key": "TORRENT",
+"name": "Torrent",
+"desc": "",
+"engine": true
+},
+{
+"id": 68,
+"key": "SWARM",
+"name": "Swarm",
+"desc": "",
+"engine": true
+},
+{
+"id": 69,
+"key": "ROCK_HEAD",
+"name": "Rock Head",
+"desc": "",
+"engine": true
+},
+{
+"id": 70,
+"key": "DROUGHT",
+"name": "Drought",
+"desc": "",
+"engine": true
+},
+{
+"id": 71,
+"key": "ARENA_TRAP",
+"name": "Arena Trap",
+"desc": "",
+"engine": true
+},
+{
+"id": 72,
+"key": "TRANSISTOR",
+"name": "Transistor",
+"desc": "Powers up Electric-type moves.",
+"engine": true
+},
+{
+"id": 73,
+"key": "DRAGONS_MAW",
+"name": "Dragon's Maw",
+"desc": "Powers up Dragon-type moves.",
+"engine": true
+},
+{
+"id": 74,
+"key": "NEUTRALIZING_GAS",
+"name": "Neutralizinggas",
+"desc": "",
+"engine": true
+},
+{
+"id": 75,
+"key": "SHELL_ARMOR",
+"name": "Shell Armor",
+"desc": "",
+"engine": true
+},
+{
+"id": 76,
+"key": "HUNGER_SWITCH",
+"name": "Hunger Switch",
+"desc": "Changes form each turn.",
+"engine": true
+},
+{
+"id": 77,
+"key": "UNUSED",
+"name": "Unused",
+"desc": "",
+"engine": false
+},
+{
+"id": 78,
+"key": "SWEET_VEIL",
+"name": "Sweet Veil",
+"desc": "Keeps user and allies awake.",
+"engine": true
+},
+{
+"id": 79,
+"key": "SKILL_LINK",
+"name": "Skill Link",
+"desc": "Multi-hit moves hit five times.",
+"engine": true
+},
+{
+"id": 80,
+"key": "MOTOR_DRIVE",
+"name": "Motor Drive",
+"desc": "Turns electricity into Speed.",
+"engine": true
+},
+{
+"id": 81,
+"key": "MULTISCALE",
+"name": "Multiscale",
+"desc": "Reduces damage at full HP.",
+"engine": true
+},
+{
+"id": 82,
+"key": "TECHNICIAN",
+"name": "Technician",
+"desc": "Boosts weaker moves.",
+"engine": true
+},
+{
+"id": 83,
+"key": "SCRAPPY",
+"name": "Scrappy",
+"desc": "Moves hit Ghost-type Pok\\emon.",
+"engine": true
+},
+{
+"id": 84,
+"key": "SUPER_LUCK",
+"name": "Super Luck",
+"desc": "Critical hits land more often.",
+"engine": true
+},
+{
+"id": 85,
+"key": "SNIPER",
+"name": "Sniper",
+"desc": "Boosts critical hits.",
+"engine": true
+},
+{
+"id": 86,
+"key": "REGENERATOR",
+"name": "Regenerator",
+"desc": "Heals upon switching out.",
+"engine": true
+},
+{
+"id": 87,
+"key": "PRANKSTER",
+"name": "Prankster",
+"desc": "Status moves hit first.",
+"engine": true
+},
+{
+"id": 88,
+"key": "ADAPTABILITY",
+"name": "Adaptability",
+"desc": "Boosts same type attacks.",
+"engine": true
+},
+{
+"id": 89,
+"key": "BIG_PECKS",
+"name": "Big Pecks",
+"desc": "Prevents Defense reduction.",
+"engine": true
+},
+{
+"id": 90,
+"key": "MAGIC_BOUNCE",
+"name": "Magic Bounce",
+"desc": "Reflects status moves.",
+"engine": true
+},
+{
+"id": 91,
+"key": "RECKLESS",
+"name": "Reckless",
+"desc": "Boosts moves with recoil.",
+"engine": true
+},
+{
+"id": 92,
+"key": "SHEER_FORCE",
+"name": "Sheer Force",
+"desc": "Trades added effects for power.",
+"engine": true
+},
+{
+"id": 93,
+"key": "IRON_FIST",
+"name": "Iron Fist",
+"desc": "Boosts punching moves.",
+"engine": true
+},
+{
+"id": 94,
+"key": "RIVALRY",
+"name": "Rivalry",
+"desc": "Ups power against same gender.",
+"engine": true
+},
+{
+"id": 95,
+"key": "SAND_FORCE",
+"name": "Sand Force",
+"desc": "Boosts moves in a sandstorm.",
+"engine": true
+},
+{
+"id": 96,
+"key": "SOLAR_POWER",
+"name": "Solar Power",
+"desc": "Trades HP for power in sunshine.",
+"engine": true
+},
+{
+"id": 97,
+"key": "HEATPROOF",
+"name": "Heatproof",
+"desc": "Heat protection.",
+"engine": true
+},
+{
+"id": 98,
+"key": "DRY_SKIN",
+"name": "Dry Skin",
+"desc": "Prefers the rain to heat.",
+"engine": true
+},
+{
+"id": 99,
+"key": "TINTED_LENS",
+"name": "Tinted Lens",
+"desc": "Boosts \"not very effective\\\" moves.",
+"engine": true
+},
+{
+"id": 100,
+"key": "UNSEEN_FIST",
+"name": "Unseen Fist",
+"desc": "Contact moves bypass Protect.",
+"engine": true
+},
+{
+"id": 101,
+"key": "FILTER",
+"name": "Filter",
+"desc": "",
+"engine": true
+},
+{
+"id": 102,
+"key": "INFILTRATOR",
+"name": "Infiltrator",
+"desc": "Passes through barriers.",
+"engine": true
+},
+{
+"id": 103,
+"key": "DOWNLOAD",
+"name": "Download",
+"desc": "Adjusts power from foe's stats.",
+"engine": true
+},
+{
+"id": 104,
+"key": "POISON_HEAL",
+"name": "Poison Heal",
+"desc": "Restores HP if poisoned.",
+"engine": true
+},
+{
+"id": 105,
+"key": "ICE_BODY",
+"name": "Ice Body",
+"desc": "Slight HP recovery in hail.",
+"engine": true
+},
+{
+"id": 106,
+"key": "MOODY",
+"name": "Moody",
+"desc": "Ups one stat and downs another.",
+"engine": true
+},
+{
+"id": 107,
+"key": "HYDRATION",
+"name": "Hydration",
+"desc": "Heals status problems in rain.",
+"engine": true
+},
+{
+"id": 108,
+"key": "HEALER",
+"name": "Healer",
+"desc": "May heal ally's status problems.",
+"engine": true
+},
+{
+"id": 109,
+"key": "SNOW_CLOAK",
+"name": "Snow Cloak",
+"desc": "Ups evasion in hail.",
+"engine": true
+},
+{
+"id": 110,
+"key": "TANGLED_FEET",
+"name": "Tangled Feet",
+"desc": "Ups evasion if confused.",
+"engine": true
+},
+{
+"id": 111,
+"key": "SNOW_WARNING",
+"name": "Snow Warning",
+"desc": "Summons a hailstorm in battle.",
+"engine": true
+},
+{
+"id": 112,
+"key": "QUICK_FEET",
+"name": "Quick Feet",
+"desc": "Ups Speed if suffering.",
+"engine": true
+},
+{
+"id": 113,
+"key": "SAP_SIPPER",
+"name": "Sap Sipper",
+"desc": "Boosts Attack if hit by Grass.",
+"engine": true
+},
+{
+"id": 114,
+"key": "OVERCOAT",
+"name": "Overcoat",
+"desc": "Immune to weather and powder.",
+"engine": true
+},
+{
+"id": 115,
+"key": "MAGIC_GUARD",
+"name": "Magic Guard",
+"desc": "Only damaged by attacks.",
+"engine": true
+},
+{
+"id": 116,
+"key": "BULLETPROOF",
+"name": "Bulletproof",
+"desc": "Avoids ball and bomb moves.",
+"engine": true
+},
+{
+"id": 117,
+"key": "GALE_WINGS",
+"name": "Gale Wings",
+"desc": "Flying-type moves hit first.",
+"engine": true
+},
+{
+"id": 118,
+"key": "MOXIE",
+"name": "Moxie",
+"desc": "Knockouts boost Attack.",
+"engine": true
+},
+{
+"id": 119,
+"key": "AFTERMATH",
+"name": "Aftermath",
+"desc": "Fainting damages the foe.",
+"engine": true
+},
+{
+"id": 120,
+"key": "CURSED_BODY",
+"name": "Cursed Body",
+"desc": "May disable a foe's move.",
+"engine": true
+},
+{
+"id": 121,
+"key": "GOOEY",
+"name": "Gooey",
+"desc": "Lowers the foe's Speed if hit.",
+"engine": true
+},
+{
+"id": 122,
+"key": "MUMMY",
+"name": "Mummy",
+"desc": "Spreads with contact.",
+"engine": true
+},
+{
+"id": 123,
+"key": "GRIM_NEIGH",
+"name": "Grim Neigh",
+"desc": "Knockouts boost Sp. Atk.",
+"engine": true
+},
+{
+"id": 124,
+"key": "SAND_RUSH",
+"name": "Sand Rush",
+"desc": "Raises Speed in a sandstorm.",
+"engine": true
+},
+{
+"id": 125,
+"key": "ANALYTIC",
+"name": "Analytic",
+"desc": "Moving last boosts power.",
+"engine": true
+},
+{
+"id": 126,
+"key": "NO_GUARD",
+"name": "No Guard",
+"desc": "Ensures that all moves land.",
+"engine": true
+},
+{
+"id": 127,
+"key": "MEGA_LAUNCHER",
+"name": "Mega Launcher",
+"desc": "Boosts aura and pulse moves.",
+"engine": true
+},
+{
+"id": 128,
+"key": "TOUGH_CLAWS",
+"name": "Tough Claws",
+"desc": "Boosts moves that make contact.",
+"engine": true
+},
+{
+"id": 129,
+"key": "STRONG_JAW",
+"name": "Strong Jaw",
+"desc": "Boosts biting moves.",
+"engine": true
+},
+{
+"id": 130,
+"key": "VICTORY_STAR",
+"name": "Victory Star",
+"desc": "Raises own and ally's accuracy.",
+"engine": true
+},
+{
+"id": 131,
+"key": "STORM_DRAIN",
+"name": "Storm Drain",
+"desc": "Draws in water to up Sp. Atk.",
+"engine": true
+},
+{
+"id": 132,
+"key": "DARK_AURA",
+"name": "Dark Aura",
+"desc": "Powers up Dark-type moves.",
+"engine": true
+},
+{
+"id": 133,
+"key": "FAIRY_AURA",
+"name": "Fairy Aura",
+"desc": "Powers up Fairy-type moves.",
+"engine": true
+},
+{
+"id": 134,
+"key": "AURA_BREAK",
+"name": "Aura Break",
+"desc": "Reverses Aura Abilities.",
+"engine": true
+},
+{
+"id": 135,
+"key": "REFRIGERATE",
+"name": "Refrigerate",
+"desc": "Normal moves become Ice.",
+"engine": true
+},
+{
+"id": 136,
+"key": "PIXILATE",
+"name": "Pixilate",
+"desc": "Normal moves become Fairy.",
+"engine": true
+},
+{
+"id": 137,
+"key": "AERILATE",
+"name": "Aerilate",
+"desc": "Normal moves become Flying.",
+"engine": true
+},
+{
+"id": 138,
+"key": "NORMALIZE",
+"name": "Normalize",
+"desc": "All moves become Normal-type.",
+"engine": true
+},
+{
+"id": 139,
+"key": "UNBURDEN",
+"name": "Unburden",
+"desc": "Doubles Speed if item is lost.",
+"engine": true
+},
+{
+"id": 140,
+"key": "SIMPLE",
+"name": "Simple",
+"desc": "Doubles stat changes.",
+"engine": true
+},
+{
+"id": 141,
+"key": "UNAWARE",
+"name": "Unaware",
+"desc": "Ignores foe's stat changes.",
+"engine": true
+},
+{
+"id": 142,
+"key": "DEFIANT",
+"name": "Defiant",
+"desc": "Attack rises when stats fall.",
+"engine": true
+},
+{
+"id": 143,
+"key": "COMPETITIVE",
+"name": "Competitive",
+"desc": "Sp. Atk rises when stats fall.",
+"engine": true
+},
+{
+"id": 144,
+"key": "DEFEATIST",
+"name": "Defeatist",
+"desc": "Gives up at half HP.",
+"engine": true
+},
+{
+"id": 145,
+"key": "SLOW_START",
+"name": "Slow Start",
+"desc": "Takes a while to get going.",
+"engine": true
+},
+{
+"id": 146,
+"key": "TOXIC_BOOST",
+"name": "Toxic Boost",
+"desc": "Attack rises when poisoned.",
+"engine": true
+},
+{
+"id": 147,
+"key": "FLARE_BOOST",
+"name": "Flare Boost",
+"desc": "Sp. Atk rises when burned.",
+"engine": true
+},
+{
+"id": 148,
+"key": "FUR_COAT",
+"name": "Fur Coat",
+"desc": "Halves physical damage.",
+"engine": true
+},
+{
+"id": 149,
+"key": "WONDER_SKIN",
+"name": "Wonder Skin",
+"desc": "Ups status move evasion.",
+"engine": true
+},
+{
+"id": 150,
+"key": "PROTEAN",
+"name": "Protean",
+"desc": "Changes type to match move.",
+"engine": true
+},
+{
+"id": 151,
+"key": "PARENTAL_BOND",
+"name": "Parental Bond",
+"desc": "Moves get a weaker second hit.",
+"engine": true
+},
+{
+"id": 152,
+"key": "MOLD_BREAKER",
+"name": "Mold Breaker",
+"desc": "",
+"engine": true
+},
+{
+"id": 153,
+"key": "ASONE_GRIM",
+"name": "As One",
+"desc": "Both Unnerve and Grim Neigh.",
+"engine": false
+},
+{
+"id": 154,
+"key": "ASONE_CHILLING",
+"name": "As One",
+"desc": "Both Unnerve and Chilling Neigh.",
+"engine": false
+},
+{
+"id": 155,
+"key": "ZEN_MODE",
+"name": "Zen Mode",
+"desc": "Transforms below half HP.",
+"engine": true
+},
+{
+"id": 156,
+"key": "BATTLE_BOND",
+"name": "Battle Bond",
+"desc": "Transforms after a KO.",
+"engine": true
+},
+{
+"id": 157,
+"key": "BEAST_BOOST",
+"name": "Beast Boost",
+"desc": "KOing a foe ups highest stat.",
+"engine": true
+},
+{
+"id": 158,
+"key": "CORROSION",
+"name": "Corrosion",
+"desc": "May poison any type.",
+"engine": true
+},
+{
+"id": 159,
+"key": "DISGUISE",
+"name": "Disguise",
+"desc": "Takes one hit with no damage.",
+"engine": true
+},
+{
+"id": 160,
+"key": "EMERGENCY_EXIT",
+"name": "Emergency Exit",
+"desc": "Switches out below half HP.",
+"engine": true
+},
+{
+"id": 161,
+"key": "FLUFFY",
+"name": "Fluffy",
+"desc": "Halves contact hits. Weak to Fire.",
+"engine": true
+},
+{
+"id": 162,
+"key": "STEELY_SPIRIT",
+"name": "Steely Spirit",
+"desc": "Boosts own and ally Steel moves.",
+"engine": true
+},
+{
+"id": 163,
+"key": "PERISH_BODY",
+"name": "Perish Body",
+"desc": "Gives a perish count on contact.",
+"engine": true
+},
+{
+"id": 164,
+"key": "WANDERING_SPIRIT",
+"name": "Wandering Soul",
+"desc": "Trades Abilities on contact.",
+"engine": true
+},
+{
+"id": 165,
+"key": "POWER_CONSTRUCT",
+"name": "Power Construct",
+"desc": "Transforms below half HP.",
+"engine": true
+},
+{
+"id": 166,
+"key": "PRISM_ARMOR",
+"name": "Prism Armor",
+"desc": "Weakens super effective moves.",
+"engine": true
+},
+{
+"id": 167,
+"key": "RKS_SYSTEM",
+"name": "RKS System",
+"desc": "Changes type to match Memory.",
+"engine": true
+},
+{
+"id": 168,
+"key": "SCHOOLING",
+"name": "Schooling",
+"desc": "Schools up with high HP.",
+"engine": true
+},
+{
+"id": 169,
+"key": "SHADOW_SHIELD",
+"name": "Shadow Shield",
+"desc": "Reduces damage at full HP.",
+"engine": true
+},
+{
+"id": 170,
+"key": "SHIELDS_DOWN",
+"name": "Shields Down",
+"desc": "Lowers shields below half HP.",
+"engine": true
+},
+{
+"id": 171,
+"key": "SLUSH_RUSH",
+"name": "Slush Rush",
+"desc": "Boosts speed in Hail.",
+"engine": true
+},
+{
+"id": 172,
+"key": "SOUL_HEART",
+"name": "Soul-Heart",
+"desc": "Knockouts boost Sp. Atk.",
+"engine": true
+},
+{
+"id": 173,
+"key": "STAMINA",
+"name": "Stamina",
+"desc": "Taking a hit raises Defense.",
+"engine": true
+},
+{
+"id": 174,
+"key": "STEELWORKER",
+"name": "Steelworker",
+"desc": "Powers up Steel-type moves.",
+"engine": true
+},
+{
+"id": 175,
+"key": "FULL_METAL_BODY",
+"name": "Full Metal Body",
+"desc": "",
+"engine": true
+},
+{
+"id": 176,
+"key": "TRIAGE",
+"name": "Triage",
+"desc": "Gives priority to healing moves.",
+"engine": true
+},
+{
+"id": 177,
+"key": "WATER_BUBBLE",
+"name": "Water Bubble",
+"desc": "Ups Water attacks. Prevents burn.",
+"engine": true
+},
+{
+"id": 178,
+"key": "WATER_COMPACTION",
+"name": "Water Compact",
+"desc": "Water-type hits raise Defense.",
+"engine": true
+},
+{
+"id": 179,
+"key": "STALL",
+"name": "Stall",
+"desc": "Often attacks last.",
+"engine": true
+},
+{
+"id": 180,
+"key": "MULTITYPE",
+"name": "Multitype",
+"desc": "Changes type to match held Plate.",
+"engine": true
+},
+{
+"id": 181,
+"key": "ELECTRIC_SURGE",
+"name": "Electric Surge",
+"desc": "Creates an Electric Terrain.",
+"engine": true
+},
+{
+"id": 182,
+"key": "GRASSY_SURGE",
+"name": "Grassy Surge",
+"desc": "Creates a Grassy Terrain.",
+"engine": true
+},
+{
+"id": 183,
+"key": "MISTY_SURGE",
+"name": "Misty Surge",
+"desc": "Creates a Misty Terrain.",
+"engine": true
+},
+{
+"id": 184,
+"key": "PSYCHIC_SURGE",
+"name": "Psychic Surge",
+"desc": "Creates a Psychic Terrain.",
+"engine": true
+},
+{
+"id": 185,
+"key": "SURGE_SURFER",
+"name": "Surge Surfer",
+"desc": "Boosts Speed on Electric Terrain.",
+"engine": true
+},
+{
+"id": 186,
+"key": "GRASS_PELT",
+"name": "Grass Pelt",
+"desc": "Ups Defense on Grassy Terrain.",
+"engine": true
+},
+{
+"id": 187,
+"key": "ANGER_POINT",
+"name": "Anger Point",
+"desc": "Maxes Attack after a critical hit.",
+"engine": true
+},
+{
+"id": 188,
+"key": "ANTICIPATION",
+"name": "Anticipation",
+"desc": "Senses super effective moves.",
+"engine": true
+},
+{
+"id": 189,
+"key": "FOREWARN",
+"name": "Forewarn",
+"desc": "Warns of the foe's strongest move.",
+"engine": true
+},
+{
+"id": 190,
+"key": "FRISK",
+"name": "Frisk",
+"desc": "Reveals the foe's held item.",
+"engine": true
+},
+{
+"id": 191,
+"key": "CONTRARY",
+"name": "Contrary",
+"desc": "Reverses stat changes.",
+"engine": true
+},
+{
+"id": 192,
+"key": "UNNERVE",
+"name": "Unnerve",
+"desc": "Stops the foe from eating Berries.",
+"engine": true
+},
+{
+"id": 193,
+"key": "WEAK_ARMOR",
+"name": "Weak Armor",
+"desc": "Hits up Speed but drop Defense.",
+"engine": true
+},
+{
+"id": 194,
+"key": "HEAVY_METAL",
+"name": "Heavy Metal",
+"desc": "Doubles weight.",
+"engine": true
+},
+{
+"id": 195,
+"key": "LIGHT_METAL",
+"name": "Light Metal",
+"desc": "Halves weight.",
+"engine": true
+},
+{
+"id": 196,
+"key": "STEADFAST",
+"name": "Steadfast",
+"desc": "Flinching raises Speed.",
+"engine": true
+},
+{
+"id": 197,
+"key": "IMPOSTER",
+"name": "Imposter",
+"desc": "Transforms upon entering battle.",
+"engine": true
+},
+{
+"id": 198,
+"key": "JUSTIFIED",
+"name": "Justified",
+"desc": "Dark-type hits raise Attack.",
+"engine": true
+},
+{
+"id": 199,
+"key": "RATTLED",
+"name": "Rattled",
+"desc": "Scary move types raise Speed.",
+"engine": true
+},
+{
+"id": 200,
+"key": "MERCILESS",
+"name": "Merciless",
+"desc": "Critically hits poisoned foes.",
+"engine": true
+},
+{
+"id": 201,
+"key": "AROMA_VEIL",
+"name": "Aroma Veil",
+"desc": "Protects against mental problems.",
+"engine": true
+},
+{
+"id": 202,
+"key": "FLOWER_VEIL",
+"name": "Flower Veil",
+"desc": "Protects Grass-types from status.",
+"engine": true
+},
+{
+"id": 203,
+"key": "LEAF_GUARD",
+"name": "Leaf Guard",
+"desc": "Protects from status when sunny.",
+"engine": true
+},
+{
+"id": 204,
+"key": "KLUTZ",
+"name": "Klutz",
+"desc": "Can't use items.",
+"engine": true
+},
+{
+"id": 205,
+"key": "FLOWER_GIFT",
+"name": "Flower Gift",
+"desc": "Powers up team when sunny.",
+"engine": true
+},
+{
+"id": 206,
+"key": "BAD_DREAMS",
+"name": "Bad Dreams",
+"desc": "Hurts sleeping foes.",
+"engine": true
+},
+{
+"id": 207,
+"key": "PICKPOCKET",
+"name": "Pickpocket",
+"desc": "Steals foe's item when hit.",
+"engine": true
+},
+{
+"id": 208,
+"key": "PORTALPOWER",
+"name": "Portal Power",
+"desc": "Weakens non-contact moves.",
+"engine": false
+},
+{
+"id": 209,
+"key": "POISON_TOUCH",
+"name": "Poison Touch",
+"desc": "Can poison foe on contact.",
+"engine": true
+},
+{
+"id": 210,
+"key": "MAGICIAN",
+"name": "Magician",
+"desc": "Can steal foe's item after attack.",
+"engine": true
+},
+{
+"id": 211,
+"key": "STANCE_CHANGE",
+"name": "Stance Change",
+"desc": "Switches form when attacking.",
+"engine": true
+},
+{
+"id": 212,
+"key": "PRIMORDIAL_SEA",
+"name": "Primordial Sea",
+"desc": "Summons a heavy rainstorm.",
+"engine": true
+},
+{
+"id": 213,
+"key": "DESOLATE_LAND",
+"name": "Desolate Land",
+"desc": "Summons extremely harsh sunlight.",
+"engine": true
+},
+{
+"id": 214,
+"key": "DELTA_STREAM",
+"name": "Delta Stream",
+"desc": "Summons a mysterious air current.",
+"engine": true
+},
+{
+"id": 215,
+"key": "GORILLA_TACTICS",
+"name": "Gorilla Tactics",
+"desc": "Ups Attack, but allows one move.",
+"engine": true
+},
+{
+"id": 216,
+"key": "BERSERK",
+"name": "Berserk",
+"desc": "Ups Sp. Atk below half HP.",
+"engine": true
+},
+{
+"id": 217,
+"key": "LONG_REACH",
+"name": "Long Reach",
+"desc": "Never makes contact.",
+"engine": true
+},
+{
+"id": 218,
+"key": "LIQUID_VOICE",
+"name": "Liquid Voice",
+"desc": "Sound moves become Water-type.",
+"engine": true
+},
+{
+"id": 219,
+"key": "QUICKDRAW",
+"name": "Quick Draw",
+"desc": "Sometimes moves quicker.",
+"engine": false
+},
+{
+"id": 220,
+"key": "INNARDS_OUT",
+"name": "Innards Out",
+"desc": "Fainting damages the foe.",
+"engine": true
+},
+{
+"id": 221,
+"key": "DAZZLING",
+"name": "Dazzling",
+"desc": "Blocks priority moves.",
+"engine": true
+},
+{
+"id": 222,
+"key": "GLUTTONY",
+"name": "Gluttony",
+"desc": "Eats Berries early.",
+"engine": true
+},
+{
+"id": 223,
+"key": "HONEY_GATHER",
+"name": "Honey Gather",
+"desc": "Picks up Honey after battle.",
+"engine": true
+},
+{
+"id": 224,
+"key": "FRIEND_GUARD",
+"name": "Friend Guard",
+"desc": "Reduces damage done to allies.",
+"engine": true
+},
+{
+"id": 225,
+"key": "HARVEST",
+"name": "Harvest",
+"desc": "Can regain consumed Berries.",
+"engine": true
+},
+{
+"id": 226,
+"key": "TELEPATHY",
+"name": "Telepathy",
+"desc": "Protects from allies' moves.",
+"engine": true
+},
+{
+"id": 227,
+"key": "ILLUSION",
+"name": "Illusion",
+"desc": "Enters battle disguised.",
+"engine": true
+},
+{
+"id": 228,
+"key": "CHEEK_POUCH",
+"name": "Cheek Pouch",
+"desc": "Eating Berries restores HP.",
+"engine": true
+},
+{
+"id": 229,
+"key": "SYMBIOSIS",
+"name": "Symbiosis",
+"desc": "Gives item to ally after use.",
+"engine": true
+},
+{
+"id": 230,
+"key": "STAKEOUT",
+"name": "Stakeout",
+"desc": "Doubles damage on replacements.",
+"engine": true
+},
+{
+"id": 231,
+"key": "COMATOSE",
+"name": "Comatose",
+"desc": "Acts as if asleep.",
+"engine": true
+},
+{
+"id": 232,
+"key": "DANCER",
+"name": "Dancer",
+"desc": "Copies dance moves.",
+"engine": true
+},
+{
+"id": 233,
+"key": "BATTERY",
+"name": "Battery",
+"desc": "Powers up allies.",
+"engine": true
+},
+{
+"id": 234,
+"key": "RECEIVER",
+"name": "Receiver",
+"desc": "Takes over a KOed ally's Ability.",
+"engine": true
+},
+{
+"id": 235,
+"key": "CURIOUS_MEDICINE",
+"name": "Odd Medicine",
+"desc": "Resets ally's stat changes. //Unbound Custom Abilities//",
+"engine": true
+},
+{
+"id": 236,
+"key": "NEUROFORCE",
+"name": "Neuroforce",
+"desc": "Powers up super effective hits.",
+"engine": true
+},
+{
+"id": 237,
+"key": "GALVANIZE",
+"name": "Galvanize",
+"desc": "Normal moves become Electric. //Sword and Shield Abilities.",
+"engine": true
+},
+{
+"id": 238,
+"key": "INTREPID_SWORD",
+"name": "Intrepid Sword",
+"desc": "Ups Attack on entry.",
+"engine": true
+},
+{
+"id": 239,
+"key": "DAUNTLESS_SHIELD",
+"name": "Valiant Shield",
+"desc": "Ups Defense on entry.",
+"engine": true
+},
+{
+"id": 240,
+"key": "BALL_FETCH",
+"name": "Ball Fetch",
+"desc": "Fetches first failed Pok\\e Ball.",
+"engine": true
+},
+{
+"id": 241,
+"key": "COTTON_DOWN",
+"name": "Cotton Down",
+"desc": "Lowers everyone's Speed when hit.",
+"engine": true
+},
+{
+"id": 242,
+"key": "MIRROR_ARMOR",
+"name": "Mirror Armor",
+"desc": "Bounces back stat decreases.",
+"engine": true
+},
+{
+"id": 243,
+"key": "GULP_MISSILE",
+"name": "Gulp Missile",
+"desc": "Spits prey if hit after a swim.",
+"engine": true
+},
+{
+"id": 244,
+"key": "STALWART",
+"name": "Stalwart",
+"desc": "Moves ignore redirection.",
+"engine": true
+},
+{
+"id": 245,
+"key": "STEAM_ENGINE",
+"name": "Steam Engine",
+"desc": "Fire and Water hits boost Speed.",
+"engine": true
+},
+{
+"id": 246,
+"key": "PUNK_ROCK",
+"name": "Punk Rock",
+"desc": "Ups and resists sound moves.",
+"engine": true
+},
+{
+"id": 247,
+"key": "SAND_SPIT",
+"name": "Sand Spit",
+"desc": "Creates a sandstorm when hit.",
+"engine": true
+},
+{
+"id": 248,
+"key": "ICE_SCALES",
+"name": "Ice Scales",
+"desc": "Halves special damage.",
+"engine": true
+},
+{
+"id": 249,
+"key": "RIPEN",
+"name": "Ripen",
+"desc": "Doubles Berry effects.",
+"engine": true
+},
+{
+"id": 250,
+"key": "ICE_FACE",
+"name": "Ice Face",
+"desc": "Free physical hit. Hail renews.",
+"engine": true
+},
+{
+"id": 251,
+"key": "POWER_SPOT",
+"name": "Power Spot",
+"desc": "Powers up ally moves.",
+"engine": true
+},
+{
+"id": 252,
+"key": "MIMICRY",
+"name": "Mimicry",
+"desc": "Changes type with terrain.",
+"engine": true
+},
+{
+"id": 253,
+"key": "SCREEN_CLEANER",
+"name": "Screen Cleaner",
+"desc": "Screens are removed on entry.",
+"engine": true
+},
+{
+"id": 254,
+"key": "PASTEL_VEIL",
+"name": "Pastel Veil",
+"desc": "Protects team from poison.",
+"engine": true
+}
+]
